@@ -21,9 +21,7 @@ readonly class GetWorkCategoriesQuery implements QueryInterface
     /**
      * @param int[] $ids
      */
-    private function __construct(
-        public array $ids
-    ) {}
+    private function __construct(public array $ids) {}
 
     /**
      * @param int[] $ids

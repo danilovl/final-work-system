@@ -13,7 +13,10 @@
 namespace App\Domain\WorkCategory\Form\Factory;
 
 use App\Application\Constant\ControllerMethodConstant;
-use App\Infrastructure\Exception\{ConstantNotFoundException, RuntimeException};
+use App\Infrastructure\Exception\{
+    ConstantNotFoundException,
+    RuntimeException
+};
 use App\Domain\WorkCategory\Entity\WorkCategory;
 use App\Domain\WorkCategory\Form\WorkCategoryForm;
 use App\Domain\WorkCategory\Model\WorkCategoryModel;
@@ -56,10 +59,11 @@ class WorkCategoryFormFactory
                     throw new RuntimeException('Work category is null.');
                 }
 
+                $action = $this->router->generate('work_category_edit_ajax', [
+                    'id' => $this->hashidsService->encode($workCategory->getId())
+                ]);
                 $parameters = [
-                    'action' => $this->router->generate('work_category_edit_ajax', [
-                        'id' => $this->hashidsService->encode($workCategory->getId())
-                    ]),
+                    'action' => $action,
                     'method' => Request::METHOD_POST
                 ];
 

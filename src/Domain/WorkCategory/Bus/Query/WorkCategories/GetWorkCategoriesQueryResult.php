@@ -19,7 +19,5 @@ readonly class GetWorkCategoriesQueryResult
     /**
      * @param WorkCategory[] $workCategories
      */
-    public function __construct(
-        public array $workCategories
-    ) {}
+    public function __construct(public array $workCategories) {}
 }
