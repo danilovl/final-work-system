@@ -21,12 +21,16 @@ use Symfony\Component\HttpFoundation\{
     Request,
     Response
 };
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 readonly class ResetPasswordController
 {
     public function __construct(
+        #[Lazy]
         private ResetPasswordRequestHandle $passwordRequestHandle,
+        #[Lazy]
         private ResetPasswordCheckEmailHandle $resetPasswordCheckEmailHandle,
+        #[Lazy]
         private ResetPasswordResetHandle $resetPasswordResetHandle
     ) {}
 
