@@ -58,7 +58,8 @@ class DomainDependencyRule implements Rule
             return [];
         }
 
-        $sourceDomain = $this->getDomain($namespace . '\\');
+        $namespacePrefix = $namespace . '\\';
+        $sourceDomain = $this->getDomain($namespacePrefix);
         if ($sourceDomain === null) {
             return [];
         }
