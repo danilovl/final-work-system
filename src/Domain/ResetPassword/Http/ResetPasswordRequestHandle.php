@@ -30,7 +30,10 @@ use Symfony\Component\HttpFoundation\{
     RedirectResponse
 };
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\User\Bus\Query\UserByEmail\{GetUserByEmailQuery, GetUserByEmailQueryResult};
+use App\Domain\User\Bus\Query\UserByEmail\{
+    GetUserByEmailQuery,
+    GetUserByEmailQueryResult
+};
 
 readonly class ResetPasswordRequestHandle
 {

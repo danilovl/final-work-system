@@ -29,7 +29,8 @@ readonly class ResetPasswordCheckEmailHandle
 
     public function __invoke(): Response
     {
-        if (!$this->requestService->getSession()->get('reset_password_check_email')) {
+        $resetPasswordCheckEmail = $this->requestService->getSession()->get('reset_password_check_email');
+        if (!$resetPasswordCheckEmail) {
             return $this->requestService->redirectToRoute('reset_password_forgot_request');
         }
 

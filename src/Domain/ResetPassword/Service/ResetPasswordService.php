@@ -74,7 +74,8 @@ readonly class ResetPasswordService
             throw new TooManyPasswordRequestsException($availableAt);
         }
 
-        $expiresAt = new DateTimeImmutable(sprintf('+%d seconds', $this->resetRequestLifetime));
+        $expiresAtModifier = sprintf('+%d seconds', $this->resetRequestLifetime);
+        $expiresAt = new DateTimeImmutable($expiresAtModifier);
 
         $resetPasswordTokenModel = $this->createToken($expiresAt, $user);
 
