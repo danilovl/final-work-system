@@ -29,8 +29,10 @@ class GetEventMiddlewareTest extends TestCase
     public function testAttributeHandleSuccess(): void
     {
         $request = new Request;
-        $request->request->set('start', (new DateTimeImmutable('now -1 minute'))->format(DateFormatConstant::DATE_TIME->value));
-        $request->request->set('end', (new DateTimeImmutable)->format(DateFormatConstant::DATE_TIME->value));
+        $start = (new DateTimeImmutable('now -1 minute'))->format(DateFormatConstant::DATE_TIME->value);
+        $end = (new DateTimeImmutable)->format(DateFormatConstant::DATE_TIME->value);
+        $request->request->set('start', $start);
+        $request->request->set('end', $end);
 
         $controllerEvent = $this->getMockControllerEvent($request);
         $result = $this->getEventMiddleware->__invoke($controllerEvent);
@@ -41,8 +43,10 @@ class GetEventMiddlewareTest extends TestCase
     public function testHandleFailsDateForm(): void
     {
         $request = new Request;
-        $request->request->set('start', (new DateTimeImmutable('now -1 minute'))->format(DateFormatConstant::DATABASE->value));
-        $request->request->set('end', (new DateTimeImmutable)->format(DateFormatConstant::DATABASE->value));
+        $start = (new DateTimeImmutable('now -1 minute'))->format(DateFormatConstant::DATABASE->value);
+        $end = (new DateTimeImmutable)->format(DateFormatConstant::DATABASE->value);
+        $request->request->set('start', $start);
+        $request->request->set('end', $end);
 
         $controllerEvent = $this->getMockControllerEvent($request);
         $this->getEventMiddleware->__invoke($controllerEvent);
@@ -53,8 +57,10 @@ class GetEventMiddlewareTest extends TestCase
     public function testAttributeHandleFailsDateStart(): void
     {
         $request = new Request;
-        $request->request->set('start', (new DateTimeImmutable)->format(DateFormatConstant::DATE_TIME->value));
-        $request->request->set('end', (new DateTimeImmutable('now -1 minute'))->format(DateFormatConstant::DATE_TIME->value));
+        $start = (new DateTimeImmutable)->format(DateFormatConstant::DATE_TIME->value);
+        $end = (new DateTimeImmutable('now -1 minute'))->format(DateFormatConstant::DATE_TIME->value);
+        $request->request->set('start', $start);
+        $request->request->set('end', $end);
 
         $controllerEvent = $this->getMockControllerEvent($request);
         $this->getEventMiddleware->__invoke($controllerEvent);

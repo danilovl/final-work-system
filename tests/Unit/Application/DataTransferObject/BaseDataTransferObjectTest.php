@@ -15,7 +15,8 @@ namespace App\Tests\Unit\Application\DataTransferObject;
 use App\Application\Exception\PropertyNotExistException;
 use App\Tests\Mock\Unit\Application\DataTransferObject\{
     DataTransferObjectWithConstructor,
-    DataTransferObjectWithoutConstructor};
+    DataTransferObjectWithoutConstructor
+};
 use PHPUnit\Framework\TestCase;
 
 class BaseDataTransferObjectTest extends TestCase
@@ -34,9 +35,10 @@ class BaseDataTransferObjectTest extends TestCase
     {
         $this->expectException(PropertyNotExistException::class);
 
-        DataTransferObjectWithoutConstructor::createFromArray([
+        $data = [
             'data' => null
-        ]);
+        ];
+        DataTransferObjectWithoutConstructor::createFromArray($data);
     }
 
     public function testToJson(): void

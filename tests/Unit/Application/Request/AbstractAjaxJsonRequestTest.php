@@ -74,10 +74,12 @@ class AbstractAjaxJsonRequestTest extends TestCase
 
             protected function getConstraints(): Collection
             {
-                return new Collection([
+                $fields = [
                     'start' => [new NotBlank],
                     'end' => [new NotBlank]
-                ]);
+                ];
+
+                return new Collection($fields);
             }
 
             protected function sendJsonResponse(
@@ -109,10 +111,12 @@ class AbstractAjaxJsonRequestTest extends TestCase
 
             protected function getConstraints(): Collection
             {
-                return new Collection([
+                $fields = [
                     'start' => [new NotBlank],
                     'end' => [new NotBlank]
-                ]);
+                ];
+
+                return new Collection($fields);
             }
 
             protected function handle(Request $request): bool
@@ -141,10 +145,12 @@ class AbstractAjaxJsonRequestTest extends TestCase
 
             protected function getConstraints(): Collection
             {
-                return new Collection([
+                $fields = [
                     'start' => [new NotBlank],
                     'end' => [new NotBlank]
-                ]);
+                ];
+
+                return new Collection($fields);
             }
 
             protected function sendJsonResponse(
@@ -168,10 +174,12 @@ class AbstractAjaxJsonRequestTest extends TestCase
 
             protected function getConstraints(): Collection
             {
-                return new Collection([
+                $fields = [
                     'start' => [new NotBlank],
                     'end' => [new NotBlank]
-                ]);
+                ];
+
+                return new Collection($fields);
             }
 
             protected function handle(Request $request): array

@@ -31,10 +31,11 @@ class MenuItemTest extends TestCase
         $menuItem->setName('parent');
 
         $menuItemParent = new MenuItem('parent');
-        $menuItemParent->setChildren([
+        $children = [
             'home' => new MenuItem('home'),
             'child' => new MenuItem('child'),
-        ]);
+        ];
+        $menuItemParent->setChildren($children);
 
         $menuItem->setParent($menuItemParent);
         $menuItem->setName('home');
@@ -106,10 +107,11 @@ class MenuItemTest extends TestCase
     public function testMenuItemAttributes(): void
     {
         $menuItem = new MenuItem('home');
-        $menuItem->setAttributes([
+        $attributes = [
             'class' => 'menu-item',
             'data-id' => 123
-        ]);
+        ];
+        $menuItem->setAttributes($attributes);
 
         $this->assertEquals(['class' => 'menu-item', 'data-id' => 123], $menuItem->getAttributes());
 

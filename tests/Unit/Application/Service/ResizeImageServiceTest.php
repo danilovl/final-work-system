@@ -23,8 +23,9 @@ class ResizeImageServiceTest extends TestCase
 
     protected function setUp(): void
     {
+        $imagePath = __DIR__ . '/../../../Mock/image/test_jpg.jpg';
         /** @var string $contents */
-        $contents = file_get_contents(__DIR__ . '/../../../Mock/image/test_jpg.jpg');
+        $contents = file_get_contents($imagePath);
 
         $this->originImage = base64_encode($contents);
     }

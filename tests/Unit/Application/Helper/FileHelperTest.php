@@ -24,9 +24,13 @@ class FileHelperTest extends TestCase
         $this->testDir = __DIR__ . '/testDir';
         mkdir($this->testDir);
 
-        file_put_contents($this->testDir . '/file2.txt', 'File 2');
-        mkdir($this->testDir . '/subDir');
-        file_put_contents($this->testDir . '/subDir/file3.txt', 'File 3');
+        $file2Path = $this->testDir . '/file2.txt';
+        $subDirPath = $this->testDir . '/subDir';
+        $file3Path = $this->testDir . '/subDir/file3.txt';
+
+        file_put_contents($file2Path, 'File 2');
+        mkdir($subDirPath);
+        file_put_contents($file3Path, 'File 3');
     }
 
     protected function tearDown(): void

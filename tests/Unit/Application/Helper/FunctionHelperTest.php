@@ -28,14 +28,6 @@ class FunctionHelperTest extends TestCase
         $this->assertEquals($length, $passwordLength);
     }
 
-    public static function provideRandomPasswordCases(): Generator
-    {
-        yield [1];
-        yield [2];
-        yield [20];
-        yield [100];
-    }
-
     #[DataProvider('provideCompareSimpleTwoArrayCases')]
     public function testCompareSimpleTwoArray(array $one, array $two, bool $isValid): void
     {
@@ -44,27 +36,12 @@ class FunctionHelperTest extends TestCase
         $this->assertEquals($compare, $isValid);
     }
 
-    public static function provideCompareSimpleTwoArrayCases(): Generator
-    {
-        yield [[1, 2, 3], [2, 1, 3], true];
-        yield [['a', 'b', 'c'], ['b', 'a', 'c'], true];
-        yield [['a', 'b', 'c'], ['a', 'b', 'b', 'c'], false];
-        yield [[1, 2, 3], ['a', 'b', 'c'], false];
-    }
-
     #[DataProvider('provideCheckIntersectTwoArrayCases')]
     public function testCheckIntersectTwoArray(array $one, array $two, bool $isValid): void
     {
         $check = FunctionHelper::checkIntersectTwoArray($one, $two);
 
         $this->assertEquals($check, $isValid);
-    }
-
-    public static function provideCheckIntersectTwoArrayCases(): Generator
-    {
-        yield [[2, 2, 2], [2, 2, 3], true];
-        yield [[2, 2, 2], [2, 2, 2], true];
-        yield [[2, 2, 2], [3, 3, 3], false];
     }
 
     #[DataProvider('provideSanitizeFileNameCases')]
@@ -76,6 +53,29 @@ class FunctionHelperTest extends TestCase
         $sanitizeFileName = FunctionHelper::sanitizeFileName($dangerousFilename, $platform);
 
         $this->assertEquals($sanitizeFileName, $result);
+    }
+
+    public static function provideRandomPasswordCases(): Generator
+    {
+        yield [1];
+        yield [2];
+        yield [20];
+        yield [100];
+    }
+
+    public static function provideCompareSimpleTwoArrayCases(): Generator
+    {
+        yield [[1, 2, 3], [2, 1, 3], true];
+        yield [['a', 'b', 'c'], ['b', 'a', 'c'], true];
+        yield [['a', 'b', 'c'], ['a', 'b', 'b', 'c'], false];
+        yield [[1, 2, 3], ['a', 'b', 'c'], false];
+    }
+
+    public static function provideCheckIntersectTwoArrayCases(): Generator
+    {
+        yield [[2, 2, 2], [2, 2, 3], true];
+        yield [[2, 2, 2], [2, 2, 2], true];
+        yield [[2, 2, 2], [3, 3, 3], false];
     }
 
     public static function provideSanitizeFileNameCases(): Generator
