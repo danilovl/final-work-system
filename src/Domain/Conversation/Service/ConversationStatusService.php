@@ -20,9 +20,18 @@ use App\Domain\User\Entity\User;
 use App\Infrastructure\Service\EntityManagerService;
 use Symfony\Contracts\Service\ResetInterface;
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\ConversationMessageStatus\Bus\Query\ConversationIdsByUserType\{GetConversationIdsByUserTypeQuery, GetConversationIdsByUserTypeQueryResult};
-use App\Domain\ConversationMessageStatus\Bus\Query\MessageTypesByConversationUser\{GetMessageTypesByConversationUserQuery, GetMessageTypesByConversationUserQueryResult};
-use App\Domain\ConversationMessageStatus\Bus\Query\ConversationMessageStatusByMessageUser\{GetConversationMessageStatusByMessageUserQuery, GetConversationMessageStatusByMessageUserQueryResult};
+use App\Domain\ConversationMessageStatus\Bus\Query\ConversationIdsByUserType\{
+    GetConversationIdsByUserTypeQuery,
+    GetConversationIdsByUserTypeQueryResult
+};
+use App\Domain\ConversationMessageStatus\Bus\Query\MessageTypesByConversationUser\{
+    GetMessageTypesByConversationUserQuery,
+    GetMessageTypesByConversationUserQueryResult
+};
+use App\Domain\ConversationMessageStatus\Bus\Query\ConversationMessageStatusByMessageUser\{
+    GetConversationMessageStatusByMessageUserQuery,
+    GetConversationMessageStatusByMessageUserQueryResult
+};
 
 class ConversationStatusService implements ResetInterface
 {
@@ -103,7 +112,8 @@ class ConversationStatusService implements ResetInterface
 
         $unreadConversationIds = [];
         foreach ($conversationIds as $conversationId) {
-            $unreadConversationIds[(int) $conversationId] = true;
+            $unreadConversationId = (int) $conversationId;
+            $unreadConversationIds[$unreadConversationId] = true;
         }
 
         $this->unreadConversationIds[$userId] = $unreadConversationIds;
@@ -131,7 +141,8 @@ class ConversationStatusService implements ResetInterface
 
         $messageTypeIds = [];
         foreach ($rows as $row) {
-            $messageTypeIds[(int) $row['messageId']] = (int) $row['typeId'];
+            $messageId = (int) $row['messageId'];
+            $messageTypeIds[$messageId] = (int) $row['typeId'];
         }
 
         $this->messageTypeIds[$userId][$conversationId] = $messageTypeIds;

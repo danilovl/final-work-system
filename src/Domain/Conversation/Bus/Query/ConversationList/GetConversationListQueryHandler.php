@@ -24,9 +24,18 @@ use App\Domain\ConversationType\Entity\ConversationType;
 use Danilovl\ParameterBundle\Interfaces\ParameterServiceInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\ConversationMessage\Bus\Query\LastByConversationIds\{GetLastByConversationIdsQuery, GetLastByConversationIdsQueryResult};
-use App\Domain\ConversationMessage\Bus\Query\CountsByConversationIds\{GetCountsByConversationIdsQuery, GetCountsByConversationIdsQueryResult};
-use App\Domain\ConversationMessage\Bus\Query\ConversationIdsByParticipantAndSearch\{GetConversationIdsByParticipantAndSearchQuery, GetConversationIdsByParticipantAndSearchQueryResult};
+use App\Domain\ConversationMessage\Bus\Query\LastByConversationIds\{
+    GetLastByConversationIdsQuery,
+    GetLastByConversationIdsQueryResult
+};
+use App\Domain\ConversationMessage\Bus\Query\CountsByConversationIds\{
+    GetCountsByConversationIdsQuery,
+    GetCountsByConversationIdsQueryResult
+};
+use App\Domain\ConversationMessage\Bus\Query\ConversationIdsByParticipantAndSearch\{
+    GetConversationIdsByParticipantAndSearchQuery,
+    GetConversationIdsByParticipantAndSearchQueryResult
+};
 
 #[AsMessageHandler]
 readonly class GetConversationListQueryHandler

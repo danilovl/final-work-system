@@ -46,7 +46,12 @@ class CommentForm extends AbstractType
         $user = $options['user'];
         $event = $options['event'];
 
-        $builder->addEventSubscriber(new EventCommentSubscriber($user, $event));
+        $eventCommentSubscriber = new EventCommentSubscriber(
+            user: $user,
+            event: $event
+        );
+
+        $builder->addEventSubscriber($eventCommentSubscriber);
     }
 
     #[Override]

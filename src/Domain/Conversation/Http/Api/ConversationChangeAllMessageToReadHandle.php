@@ -12,8 +12,14 @@
 
 namespace App\Domain\Conversation\Http\Api;
 
-use App\Infrastructure\Interfaces\Bus\{CommandBusInterface, QueryBusInterface};
-use App\Domain\ConversationMessage\Bus\Query\HasUnreadMessagesByRecipient\{GetHasUnreadMessagesByRecipientQuery, GetHasUnreadMessagesByRecipientQueryResult};
+use App\Infrastructure\Interfaces\Bus\{
+    CommandBusInterface,
+    QueryBusInterface
+};
+use App\Domain\ConversationMessage\Bus\Query\HasUnreadMessagesByRecipient\{
+    GetHasUnreadMessagesByRecipientQuery,
+    GetHasUnreadMessagesByRecipientQueryResult
+};
 use App\Domain\ConversationMessageStatus\Bus\Command\UpdateAllToStatus\UpdateAllToStatusCommand;
 use App\Infrastructure\Service\EntityManagerService;
 use App\Domain\ConversationMessageStatusType\Constant\ConversationMessageStatusTypeConstant;

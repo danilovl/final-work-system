@@ -96,22 +96,26 @@ class ConversationVariationService implements ResetInterface
             }
         };
 
-        if (UserRoleHelper::isAuthor($user)) {
+        $isAuthor = UserRoleHelper::isAuthor($user);
+        if ($isAuthor) {
             $userWorks = $this->getUserWorks($user, WorkUserTypeConstant::AUTHOR->value, null, $workStatus);
             $addWorks($userWorks);
         }
 
-        if (UserRoleHelper::isOpponent($user)) {
+        $isOpponent = UserRoleHelper::isOpponent($user);
+        if ($isOpponent) {
             $userWorks = $this->getUserWorks($user, WorkUserTypeConstant::OPPONENT->value, null, $workStatus);
             $addWorks($userWorks);
         }
 
-        if (UserRoleHelper::isConsultant($user)) {
+        $isConsultant = UserRoleHelper::isConsultant($user);
+        if ($isConsultant) {
             $userWorks = $this->getUserWorks($user, WorkUserTypeConstant::CONSULTANT->value, null, $workStatus);
             $addWorks($userWorks);
         }
 
-        if (UserRoleHelper::isSupervisor($user)) {
+        $isSupervisor = UserRoleHelper::isSupervisor($user);
+        if ($isSupervisor) {
             $userWorks = $this->getUserWorks($user, WorkUserTypeConstant::SUPERVISOR->value, null, $workStatus);
             $addWorks($userWorks);
         }
@@ -137,28 +141,44 @@ class ConversationVariationService implements ResetInterface
             }
         };
 
-        if (WorkRoleHelper::isAuthor($work, $user)) {
+        $isWorkAuthor = WorkRoleHelper::isAuthor(
+            work: $work,
+            user: $user
+        );
+        if ($isWorkAuthor) {
             [$a, $s, $o, $c] = $this->getVariationType(WorkUserTypeConstant::AUTHOR->value);
 
             $workUsers = $this->getWorkUsers($work, $a, $s, $o, $c);
             $addConversationUser($workUsers);
         }
 
-        if (WorkRoleHelper::isOpponent($work, $user)) {
+        $isWorkOpponent = WorkRoleHelper::isOpponent(
+            work: $work,
+            user: $user
+        );
+        if ($isWorkOpponent) {
             [$a, $s, $o, $c] = $this->getVariationType(WorkUserTypeConstant::OPPONENT->value);
 
             $workUsers = $this->getWorkUsers($work, $a, $s, $o, $c);
             $addConversationUser($workUsers);
         }
 
-        if (WorkRoleHelper::isSupervisor($work, $user)) {
+        $isWorkSupervisor = WorkRoleHelper::isSupervisor(
+            work: $work,
+            user: $user
+        );
+        if ($isWorkSupervisor) {
             [$a, $s, $o, $c] = $this->getVariationType(WorkUserTypeConstant::SUPERVISOR->value);
 
             $workUsers = $this->getWorkUsers($work, $a, $s, $o, $c);
             $addConversationUser($workUsers);
         }
 
-        if (WorkRoleHelper::isConsultant($work, $user)) {
+        $isWorkConsultant = WorkRoleHelper::isConsultant(
+            work: $work,
+            user: $user
+        );
+        if ($isWorkConsultant) {
             [$a, $s, $o, $c] = $this->getVariationType(WorkUserTypeConstant::CONSULTANT->value);
 
             $workUsers = $this->getWorkUsers($work, $a, $s, $o, $c);

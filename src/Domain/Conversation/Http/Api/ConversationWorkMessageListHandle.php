@@ -21,7 +21,10 @@ use Symfony\Component\HttpFoundation\{
     Request
 };
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\ConversationMessage\Bus\Query\ConversationMessageQueryByWorkUser\{GetConversationMessageQueryByWorkUserQuery, GetConversationMessageQueryByWorkUserQueryResult};
+use App\Domain\ConversationMessage\Bus\Query\ConversationMessageQueryByWorkUser\{
+    GetConversationMessageQueryByWorkUserQuery,
+    GetConversationMessageQueryByWorkUserQueryResult
+};
 use App\Infrastructure\Service\PaginatorService;
 use Danilovl\ParameterBundle\Interfaces\ParameterServiceInterface;
 use Knp\Component\Pager\PaginatorInterface;

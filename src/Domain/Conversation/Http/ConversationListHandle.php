@@ -26,8 +26,14 @@ use Symfony\Component\HttpFoundation\{
     Request,
     Response
 };
-use App\Domain\ConversationType\Bus\Query\ConversationTypeList\{GetConversationTypeListQuery, GetConversationTypeListQueryResult};
-use App\Domain\ConversationMessage\Bus\Query\HasUnreadMessagesByRecipient\{GetHasUnreadMessagesByRecipientQuery, GetHasUnreadMessagesByRecipientQueryResult};
+use App\Domain\ConversationType\Bus\Query\ConversationTypeList\{
+    GetConversationTypeListQuery,
+    GetConversationTypeListQueryResult
+};
+use App\Domain\ConversationMessage\Bus\Query\HasUnreadMessagesByRecipient\{
+    GetHasUnreadMessagesByRecipientQuery,
+    GetHasUnreadMessagesByRecipientQueryResult
+};
 
 readonly class ConversationListHandle
 {

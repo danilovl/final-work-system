@@ -12,8 +12,14 @@
 
 namespace App\Domain\Conversation\Http;
 
-use App\Infrastructure\Interfaces\Bus\{CommandBusInterface, QueryBusInterface};
-use App\Domain\ConversationType\Bus\Query\ConversationTypeList\{GetConversationTypeListQuery, GetConversationTypeListQueryResult};
+use App\Infrastructure\Interfaces\Bus\{
+    CommandBusInterface,
+    QueryBusInterface
+};
+use App\Domain\ConversationType\Bus\Query\ConversationTypeList\{
+    GetConversationTypeListQuery,
+    GetConversationTypeListQueryResult
+};
 use App\Domain\Conversation\Bus\Command\CreateConversation\CreateConversationCommand;
 use App\Infrastructure\Service\{
     RequestService,
@@ -30,7 +36,10 @@ use Symfony\Component\HttpFoundation\{
     Request,
     Response
 };
-use App\Domain\ConversationMessage\Bus\Query\HasUnreadMessagesByRecipient\{GetHasUnreadMessagesByRecipientQuery, GetHasUnreadMessagesByRecipientQueryResult};
+use App\Domain\ConversationMessage\Bus\Query\HasUnreadMessagesByRecipient\{
+    GetHasUnreadMessagesByRecipientQuery,
+    GetHasUnreadMessagesByRecipientQueryResult
+};
 
 readonly class ConversationCreateHandle
 {
@@ -53,7 +62,8 @@ readonly class ConversationCreateHandle
 
         ConversationHelper::usortCzechArray($conversationParticipants, $user);
 
-        if (UserRoleHelper::isSupervisor($user)) {
+        $isSupervisor = UserRoleHelper::isSupervisor($user);
+        if ($isSupervisor) {
             $conversationParticipants = ConversationHelper::groupConversationsByCategorySorting($conversationParticipants);
         }
 

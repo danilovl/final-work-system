@@ -76,8 +76,10 @@ class ConversationRuntime
     }
 
     #[AsTwigFunction('conversation_message_read_date_recipient')]
-    public function getMessageReadDateByRecipient(ConversationMessage $conversationMessage, User $user): ?DateTimeImmutable
-    {
+    public function getMessageReadDateByRecipient(
+        ConversationMessage $conversationMessage,
+        User $user
+    ): ?DateTimeImmutable {
         /** @var Conversation $conversation */
         $conversation = $this->entityManagerService->getReference(
             Conversation::class,

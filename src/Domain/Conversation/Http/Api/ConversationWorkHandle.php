@@ -64,6 +64,7 @@ readonly class ConversationWorkHandle
         $recipient = ConversationHelper::getRecipient($conversation, $user);
 
         $recipientDto = null;
+
         if ($recipient !== null) {
             $recipientDto = $this->objectToDtoMapper->map($recipient, UserDTO::class);
         }
@@ -71,6 +72,7 @@ readonly class ConversationWorkHandle
         $isRead = $this->conversationStatusService->isConversationRead($conversation, $user);
 
         $workDto = null;
+
         if ($conversation->getWork() !== null) {
             $workDto = $this->objectToDtoMapper->map(
                 $conversation->getWork(),

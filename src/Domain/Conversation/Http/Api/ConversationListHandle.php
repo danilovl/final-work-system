@@ -61,6 +61,7 @@ readonly class ConversationListHandle
             $lastMessage = $result->lastMessages[$conversation->getId()];
 
             $lastMessageDto = null;
+
             if ($lastMessage !== null) {
                 $ownerDto = $this->objectToDtoMapper->map($lastMessage->getOwner(), UserDTO::class);
 
@@ -74,6 +75,7 @@ readonly class ConversationListHandle
             $recipient = ConversationHelper::getRecipient($conversation, $user);
 
             $recipientDto = null;
+
             if ($recipient !== null) {
                 $recipientDto = $this->objectToDtoMapper->map($recipient, UserDTO::class);
             }
@@ -81,6 +83,7 @@ readonly class ConversationListHandle
             $isRead = $this->conversationStatusService->isConversationRead($conversation, $user);
 
             $workDto = null;
+
             if ($conversation->getWork() !== null) {
                 $workDto = $this->objectToDtoMapper->map($conversation->getWork(), WorkDTO::class);
             }

@@ -40,6 +40,7 @@ readonly class EventCommentSubscriber implements EventSubscriberInterface
     public function preSetData(FormEvent $formEvent): void
     {
         $form = $formEvent->getForm();
+
         if (!$this->event->isOwner($this->user) && $this->event->getStart() < new DateTimeImmutable) {
             $form->remove('content');
         }

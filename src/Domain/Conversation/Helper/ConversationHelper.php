@@ -77,6 +77,7 @@ class ConversationHelper
                 /** @var WorkCategory $category */
                 foreach ($categories as $category) {
                     $categoryName = $category->getName();
+
                     if ($category->getSorting()) {
                         $categoryName = sprintf('%s: %s', $category->getSorting(), $categoryName);
                         if (isset($categoryGroupWithSorting[$categoryName]) === false) {

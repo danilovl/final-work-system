@@ -16,7 +16,10 @@ use App\Domain\Conversation\Service\MessageHighlightService;
 use Danilovl\ParameterBundle\Interfaces\ParameterServiceInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\ConversationMessage\Bus\Query\MessagesByConversation\{GetMessagesByConversationQuery, GetMessagesByConversationQueryResult};
+use App\Domain\ConversationMessage\Bus\Query\MessagesByConversation\{
+    GetMessagesByConversationQuery,
+    GetMessagesByConversationQueryResult
+};
 
 #[AsMessageHandler]
 readonly class GetConversationLastMessageQueryHandler
@@ -38,6 +41,7 @@ readonly class GetConversationLastMessageQueryHandler
         /** @var GetMessagesByConversationQueryResult $getMessagesByConversationQueryResult */
         $getMessagesByConversationQueryResult = $this->queryBus->handle($getMessagesByConversationQuery);
         $conversationMessages = $getMessagesByConversationQueryResult->messages;
+
         if ($query->search) {
             $this->messageHighlightService->addHighlight($conversationMessages, $query->search);
         }

@@ -30,8 +30,10 @@ readonly class ConversationCreateMessageHandle
         private CommandBusInterface $commandBus
     ) {}
 
-    public function __invoke(Conversation $conversation, ConversationMessageInput $conversationMessageInput): JsonResponse
-    {
+    public function __invoke(
+        Conversation $conversation,
+        ConversationMessageInput $conversationMessageInput
+    ): JsonResponse {
         $user = $this->userService->getUser();
 
         $conversationMessageModel = new ConversationMessageModel;

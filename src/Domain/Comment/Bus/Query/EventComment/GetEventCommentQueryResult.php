@@ -16,7 +16,5 @@ use App\Domain\Comment\Entity\Comment;
 
 readonly class GetEventCommentQueryResult
 {
-    public function __construct(
-        public ?Comment $comment
-    ) {}
+    public function __construct(public ?Comment $comment) {}
 }
