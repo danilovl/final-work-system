@@ -19,7 +19,5 @@ readonly class GetConversationTypeListQueryResult
     /**
      * @param ConversationType[] $conversationTypes
      */
-    public function __construct(
-        public array $conversationTypes
-    ) {}
+    public function __construct(public array $conversationTypes) {}
 }
