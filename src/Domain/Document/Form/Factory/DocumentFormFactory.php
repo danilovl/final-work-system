@@ -13,7 +13,10 @@
 namespace App\Domain\Document\Form\Factory;
 
 use App\Application\Constant\ControllerMethodConstant;
-use App\Infrastructure\Exception\{ConstantNotFoundException, RuntimeException};
+use App\Infrastructure\Exception\{
+    ConstantNotFoundException,
+    RuntimeException
+};
 use App\Domain\Document\Form\{
     DocumentForm,
     DocumentSearchForm
@@ -30,11 +33,26 @@ use Symfony\Component\Form\{
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\RouterInterface;
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\Work\Bus\Query\ActiveSupervisors\{GetActiveSupervisorsQuery, GetActiveSupervisorsQueryResult};
-use App\Domain\MediaMimeType\Bus\Query\MediaMimeTypeList\{GetMediaMimeTypeListQuery, GetMediaMimeTypeListQueryResult};
-use App\Domain\MediaCategory\Bus\Query\MediaCategoryListByOwner\{GetMediaCategoryListByOwnerQuery, GetMediaCategoryListByOwnerQueryResult};
-use App\Domain\MediaMimeType\Bus\Query\MediaMimeTypeListByOwner\{GetMediaMimeTypeListByOwnerQuery, GetMediaMimeTypeListByOwnerQueryResult};
-use App\Domain\MediaCategory\Bus\Query\MediaCategoryListByOwners\{GetMediaCategoryListByOwnersQuery, GetMediaCategoryListByOwnersQueryResult};
+use App\Domain\Work\Bus\Query\ActiveSupervisors\{
+    GetActiveSupervisorsQuery,
+    GetActiveSupervisorsQueryResult
+};
+use App\Domain\MediaMimeType\Bus\Query\MediaMimeTypeList\{
+    GetMediaMimeTypeListQuery,
+    GetMediaMimeTypeListQueryResult
+};
+use App\Domain\MediaCategory\Bus\Query\MediaCategoryListByOwner\{
+    GetMediaCategoryListByOwnerQuery,
+    GetMediaCategoryListByOwnerQueryResult
+};
+use App\Domain\MediaMimeType\Bus\Query\MediaMimeTypeListByOwner\{
+    GetMediaMimeTypeListByOwnerQuery,
+    GetMediaMimeTypeListByOwnerQueryResult
+};
+use App\Domain\MediaCategory\Bus\Query\MediaCategoryListByOwners\{
+    GetMediaCategoryListByOwnersQuery,
+    GetMediaCategoryListByOwnersQueryResult
+};
 
 class DocumentFormFactory
 {
@@ -80,10 +98,12 @@ class DocumentFormFactory
                     throw new RuntimeException('Media must not be null for edit');
                 }
 
+                $action = $this->router->generate('document_edit', [
+                    'id' => $this->hashIds->encode($media->getId())
+                ]);
+
                 $parameters = [
-                    'action' => $this->router->generate('document_edit', [
-                        'id' => $this->hashIds->encode($media->getId())
-                    ]),
+                    'action' => $action,
                     'method' => Request::METHOD_POST,
                     'user' => $user,
                     'uploadMedia' => false,
@@ -106,10 +126,12 @@ class DocumentFormFactory
                     throw new RuntimeException('Media must not be null for edit ajax');
                 }
 
+                $action = $this->router->generate('document_edit_ajax', [
+                    'id' => $this->hashIds->encode($media->getId())
+                ]);
+
                 $parameters = [
-                    'action' => $this->router->generate('document_edit_ajax', [
-                        'id' => $this->hashIds->encode($media->getId())
-                    ]),
+                    'action' => $action,
                     'method' => Request::METHOD_POST,
                     'user' => $user,
                     'uploadMedia' => false,

@@ -25,7 +25,10 @@ use Symfony\Component\HttpFoundation\{
     Request,
     Response
 };
-use App\Domain\Work\Bus\Query\ActiveSupervisors\{GetActiveSupervisorsQuery, GetActiveSupervisorsQueryResult};
+use App\Domain\Work\Bus\Query\ActiveSupervisors\{
+    GetActiveSupervisorsQuery,
+    GetActiveSupervisorsQueryResult
+};
 
 readonly class DocumentListHandle
 {

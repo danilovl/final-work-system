@@ -11,7 +11,10 @@ use App\Domain\MediaType\Constant\MediaTypeConstant;
 use App\Domain\MediaType\Entity\MediaType;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\Media\Bus\Query\MediaQueryByUserFilter\{GetMediaQueryByUserFilterQuery, GetMediaQueryByUserFilterQueryResult};
+use App\Domain\Media\Bus\Query\MediaQueryByUserFilter\{
+    GetMediaQueryByUserFilterQuery,
+    GetMediaQueryByUserFilterQueryResult
+};
 
 #[AsMessageHandler]
 readonly class GetDocumentListQueryHandler
