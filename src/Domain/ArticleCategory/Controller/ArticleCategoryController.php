@@ -23,12 +23,15 @@ use Symfony\Component\HttpFoundation\{
     Request,
     Response
 };
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 readonly class ArticleCategoryController
 {
     public function __construct(
         private AuthorizationCheckerService $authorizationCheckerService,
+        #[Lazy]
         private ArticleCategoryListHandle $articleCategoryListHandle,
+        #[Lazy]
         private ArticleCategoryArticleListHandle $articleCategoryArticleListHandle
     ) {}
 
