@@ -25,14 +25,19 @@ use Symfony\Component\HttpFoundation\{
     JsonResponse,
     Request
 };
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 readonly class EventAddressController
 {
     public function __construct(
         private AuthorizationCheckerService $authorizationCheckerService,
+        #[Lazy]
         private EventAddressCreateHandle $eventAddressCreateHandle,
+        #[Lazy]
         private EventAddressEditHandle $eventAddressEditHandle,
+        #[Lazy]
         private EventAddressDeleteHandle $eventAddressDeleteHandle,
+        #[Lazy]
         private EventAddressSwitchSkypeHandle $eventAddressSwitchSkypeHandle
     ) {}
 

@@ -27,15 +27,21 @@ use Symfony\Component\HttpFoundation\{
     Request,
     Response
 };
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 readonly class EventAddressController
 {
     public function __construct(
         private AuthorizationCheckerService $authorizationCheckerService,
+        #[Lazy]
         private EventAddressListHandle $eventAddressListHandle,
+        #[Lazy]
         private EventAddressCreateHandle $eventAddressCreateHandle,
+        #[Lazy]
         private EventAddressDetailHandle $eventAddressDetailHandle,
+        #[Lazy]
         private EventAddressEditHandle $eventAddressEditHandle,
+        #[Lazy]
         private EventAddressDeleteHandle $eventAddressDeleteHandle
     ) {}
 
