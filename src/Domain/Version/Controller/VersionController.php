@@ -31,14 +31,19 @@ use Symfony\Component\HttpFoundation\{
     Response,
     BinaryFileResponse
 };
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 readonly class VersionController
 {
     public function __construct(
         private AuthorizationCheckerService $authorizationCheckerService,
+        #[Lazy]
         private VersionCreateHandle $versionCreateHandle,
+        #[Lazy]
         private VersionEditHandle $versionEditHandle,
+        #[Lazy]
         private VersionDetailContentHandle $versionDetailContentHandle,
+        #[Lazy]
         private VersionDownloadHandle $versionDownloadHandle
     ) {}
 
