@@ -23,6 +23,8 @@ use Symfony\Component\HttpKernel\KernelEvents;
 
 readonly class RequestListener implements EventSubscriberInterface
 {
+    private const string UPDATE_INTERVAL = '-5 minutes';
+
     public function __construct(
         private UserService $userService,
         private EntityManagerService $entityManagerService,
@@ -55,7 +57,15 @@ readonly class RequestListener implements EventSubscriberInterface
             return;
         }
 
-        $user->setLastRequestedAt(new DateTimeImmutable);
+        $now = new DateTimeImmutable;
+        $lastRequestedAt = $user->getLastRequestedAt();
+        $updateBefore = $now->modify(self::UPDATE_INTERVAL);
+
+        if ($lastRequestedAt !== null && $lastRequestedAt > $updateBefore) {
+            return;
+        }
+
+        $user->setLastRequestedAt($now);
         $this->entityManagerService->flush();
     }
 }
