@@ -57,6 +57,7 @@ The project follows DDD; code in `src/` is split into three layers:
 - **Sorting**: add `addOrderBy('<alias>.id', $order)` to every sort by a non-unique field, otherwise pagination is unstable.
 - **Iterating large tables** while modifying data — by key (`id > :lastId ORDER BY id`), not via `OFFSET`.
 - **Custom hydration**: `setHydrationMode(Entity::class)` (`danilovl/doctrine-entity-dto`) creates unmanaged objects with incomplete associations — for logic that needs associations, get the entity via `EntityManagerService::getReference()`.
+  - Hydration modes are registered only for the entities listed in `entityDTO` in `config/packages/danilovl_doctrine_entity_dto.yaml` (no `getAllMetadata()` on every kernel boot). A new entity used with `setHydrationMode(Entity::class)` must be added to that list, otherwise the query fails at runtime with an unknown hydration mode.
 - **Query optimization**: templates and output do not change — the result before and after is compared 1:1.
 
 ## PHP Standards and Code Style
