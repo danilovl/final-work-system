@@ -16,7 +16,5 @@ use App\Domain\ApiUser\Entity\ApiUser;
 
 readonly class GetApiUserByKeyQueryResult
 {
-    public function __construct(
-        public ?ApiUser $apiUser
-    ) {}
+    public function __construct(public ?ApiUser $apiUser) {}
 }

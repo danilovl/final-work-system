@@ -18,9 +18,7 @@ use Symfony\Component\Messenger\Attribute\AsMessage;
 #[AsMessage('sync')]
 readonly class GetApiUserByKeyQuery implements QueryInterface
 {
-    private function __construct(
-        public string $apiKey
-    ) {}
+    private function __construct(public string $apiKey) {}
 
     public static function create(string $apiKey): self
     {
