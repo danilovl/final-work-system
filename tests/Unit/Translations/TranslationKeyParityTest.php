@@ -36,11 +36,14 @@ class TranslationKeyParityTest extends TestCase
             $keysByLocale[$locale] = $this->flattenKeys($translations);
         }
 
-        $allKeys = array_unique(array_merge(...array_values($keysByLocale)));
+        $localeKeyLists = array_values($keysByLocale);
+        $mergedKeys = array_merge(...$localeKeyLists);
+        $allKeys = array_unique($mergedKeys);
         sort($allKeys);
 
         foreach ($keysByLocale as $locale => $keys) {
-            $missingKeys = array_values(array_diff($allKeys, $keys));
+            $missingKeyMap = array_diff($allKeys, $keys);
+            $missingKeys = array_values($missingKeyMap);
             $message = sprintf('Locale "%s" of domain "%s" misses keys.', $locale, $domain);
 
             $this->assertSame([], $missingKeys, $message);
