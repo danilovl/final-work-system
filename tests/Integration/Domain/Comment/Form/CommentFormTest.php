@@ -32,27 +32,6 @@ class CommentFormTest extends KernelTestCase
         $this->formFactory = $kernel->getContainer()->get('form.factory');
     }
 
-    private function getUserMock(int $id): User
-    {
-        $user = $this->createStub(User::class);
-        $user->method('getId')
-            ->willReturn($id);
-
-        return $user;
-    }
-
-    private function getEventMock(bool $isOwner, string $dateTime): Event
-    {
-        $event = $this->createStub(Event::class);
-        $event->method('getStart')
-            ->willReturn(new DateTimeImmutable($dateTime));
-
-        $event->method('isOwner')
-            ->willReturn($isOwner);
-
-        return $event;
-    }
-
     #[DataProvider('provideSubmitValidDataCases')]
     public function testSubmitValidData(
         bool $isOwner,
@@ -90,5 +69,26 @@ class CommentFormTest extends KernelTestCase
         yield [true, 1, '2016-04-06 10:00:00', ['content' => 'text'], true];
         yield [false, 2, '2016-04-06 10:00:00', [], false];
         yield [false, 2, '2099-04-06 10:00:00', ['content' => 'text'], true];
+    }
+
+    private function getUserMock(int $id): User
+    {
+        $user = $this->createStub(User::class);
+        $user->method('getId')
+            ->willReturn($id);
+
+        return $user;
+    }
+
+    private function getEventMock(bool $isOwner, string $dateTime): Event
+    {
+        $event = $this->createStub(Event::class);
+        $event->method('getStart')
+            ->willReturn(new DateTimeImmutable($dateTime));
+
+        $event->method('isOwner')
+            ->willReturn($isOwner);
+
+        return $event;
     }
 }

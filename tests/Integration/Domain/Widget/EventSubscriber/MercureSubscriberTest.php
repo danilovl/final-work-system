@@ -66,7 +66,7 @@ class MercureSubscriberTest extends KernelTestCase
         $this->loginUser($kernel, $user);
     }
 
-    public function testOnMessageCreateUnreadConversationMessageWidget(): void
+    public function testOnMessageCreateUnreadWidget(): void
     {
         $this->expectNotToPerformAssertions();
 

@@ -25,7 +25,7 @@ class ResettableServicesTest extends KernelTestCase
 {
     private const string SOURCE_DIR = __DIR__ . '/../../../../src';
 
-    public function testEveryResettableServiceIsResetBetweenRequests(): void
+    public function testResettableServicesAreReset(): void
     {
         $servicesResetter = static::getContainer()->get('services_resetter');
         $this->assertInstanceOf(ServicesResetter::class, $servicesResetter);
@@ -38,7 +38,8 @@ class ResettableServicesTest extends KernelTestCase
         $resettableClasses = $this->findResettableClasses();
         $this->assertNotEmpty($resettableClasses);
 
-        $notResetClasses = array_values(array_diff($resettableClasses, $resetServiceIds));
+        $notResetClassMap = array_diff($resettableClasses, $resetServiceIds);
+        $notResetClasses = array_values($notResetClassMap);
 
         $this->assertSame([], $notResetClasses);
     }

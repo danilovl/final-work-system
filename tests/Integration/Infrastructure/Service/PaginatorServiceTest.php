@@ -48,10 +48,11 @@ class PaginatorServiceTest extends KernelTestCase
 
     public function testCreatePaginationRequest(): void
     {
-        $request = new Request(query: [
+        $query = [
             'page' => 2,
             'limit' => 20
-        ]);
+        ];
+        $request = new Request(query: $query);
 
         $pagination = $this->paginatorService->createPaginationRequest(
             request: $request,

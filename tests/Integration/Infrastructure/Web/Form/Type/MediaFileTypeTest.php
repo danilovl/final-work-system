@@ -29,10 +29,12 @@ class MediaFileTypeTest extends KernelTestCase
         $kernel = self::bootKernel();
         $formFactory = $kernel->getContainer()->get('form.factory');
 
+        $mediaOptions = [
+            'mimeTypes' => ['image/jpeg']
+        ];
+
         $this->form = $formFactory->createBuilder(options: ['csrf_protection' => false])
-            ->add('uploadMedia', MediaFileType::class, [
-                'mimeTypes' => ['image/jpeg']
-            ])
+            ->add('uploadMedia', MediaFileType::class, $mediaOptions)
             ->getForm();
     }
 
