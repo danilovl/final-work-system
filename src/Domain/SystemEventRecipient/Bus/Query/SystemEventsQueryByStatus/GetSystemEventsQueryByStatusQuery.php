@@ -19,9 +19,7 @@ use Symfony\Component\Messenger\Attribute\AsMessage;
 #[AsMessage('sync')]
 readonly class GetSystemEventsQueryByStatusQuery implements QueryInterface
 {
-    private function __construct(
-        public SystemEventRepositoryDTO $systemEventRepositoryDTO
-    ) {}
+    private function __construct(public SystemEventRepositoryDTO $systemEventRepositoryDTO) {}
 
     public static function create(SystemEventRepositoryDTO $systemEventRepositoryDTO): self
     {

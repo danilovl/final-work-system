@@ -19,7 +19,5 @@ readonly class GetUnreadSystemEventsByRecipientQueryResult
     /**
      * @param SystemEventRecipient[] $systemEventRecipients
      */
-    public function __construct(
-        public array $systemEventRecipients
-    ) {}
+    public function __construct(public array $systemEventRecipients) {}
 }

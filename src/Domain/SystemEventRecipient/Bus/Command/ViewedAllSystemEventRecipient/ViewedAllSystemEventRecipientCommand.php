@@ -19,9 +19,7 @@ use Symfony\Component\Messenger\Attribute\AsMessage;
 #[AsMessage('sync')]
 readonly class ViewedAllSystemEventRecipientCommand implements CommandInterface
 {
-    private function __construct(
-        public User $recipient
-    ) {}
+    private function __construct(public User $recipient) {}
 
     public static function create(User $recipient): self
     {
