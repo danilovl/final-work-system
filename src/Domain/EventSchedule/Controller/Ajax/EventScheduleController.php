@@ -23,12 +23,15 @@ use Symfony\Component\HttpFoundation\{
     Request,
     JsonResponse
 };
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 readonly class EventScheduleController
 {
     public function __construct(
         private AuthorizationCheckerService $authorizationCheckerService,
+        #[Lazy]
         private EventScheduleCloneHandle $eventScheduleCloneHandle,
+        #[Lazy]
         private EventScheduleDeleteHandle $eventScheduleDeleteHandle
     ) {}
 

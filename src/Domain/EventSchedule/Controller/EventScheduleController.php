@@ -28,16 +28,23 @@ use Symfony\Component\HttpFoundation\{
     Request,
     Response
 };
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 readonly class EventScheduleController
 {
     public function __construct(
         private AuthorizationCheckerService $authorizationCheckerService,
+        #[Lazy]
         private EventScheduleCreateHandle $eventScheduleCreateHandle,
+        #[Lazy]
         private EventScheduleListHandle $eventScheduleListHandle,
+        #[Lazy]
         private EventScheduleDetailHandle $eventScheduleDetailHandle,
+        #[Lazy]
         private EventScheduleEditHandle $eventScheduleEditHandle,
+        #[Lazy]
         private EventScheduleCloneHandle $eventScheduleCloneHandle,
+        #[Lazy]
         private EventScheduleDeleteHandle $eventScheduleDeleteHandle
     ) {}
 
