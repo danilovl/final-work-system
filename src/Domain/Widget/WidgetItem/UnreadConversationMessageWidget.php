@@ -46,6 +46,13 @@ class UnreadConversationMessageWidget extends BaseWidget
         $getTotalUnreadMessagesByUserQueryResult = $this->queryBus->handle($getTotalUnreadMessagesByUserQuery);
         $countUnreadConversationMessage = $getTotalUnreadMessagesByUserQueryResult->count;
 
+        if ($countUnreadConversationMessage === 0) {
+            return [
+                'countUnreadConversationMessage' => $countUnreadConversationMessage,
+                'unreadConversationMessages' => []
+            ];
+        }
+
         $getUnreadMessagesByUserQuery = GetUnreadMessagesByUserQuery::create(
             user: $user,
             limit: self::COUNT_VIEW

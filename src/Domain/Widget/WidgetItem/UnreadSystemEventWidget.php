@@ -46,6 +46,13 @@ class UnreadSystemEventWidget extends BaseWidget
         $getTotalUnreadSystemEventsByRecipientQueryResult = $this->queryBus->handle($getTotalUnreadSystemEventsByRecipientQuery);
         $countUnreadSystemEventMessage = $getTotalUnreadSystemEventsByRecipientQueryResult->count;
 
+        if ($countUnreadSystemEventMessage === 0) {
+            return [
+                'countUnreadSystemEventMessage' => $countUnreadSystemEventMessage,
+                'systemEventRecipients' => []
+            ];
+        }
+
         $getUnreadSystemEventsByRecipientQuery = GetUnreadSystemEventsByRecipientQuery::create(
             user: $user,
             limit: self::COUNT_VIEW
