@@ -47,7 +47,12 @@ class EventScheduleTemplateTimeValidator extends ConstraintValidator
             return;
         }
 
-        if (CompareHelper::compareDateTime($start, $end, CompareConstant::MORE)) {
+        $isStartMoreEnd = CompareHelper::compareDateTime(
+            first: $start,
+            second: $end,
+            condition: CompareConstant::MORE
+        );
+        if ($isStartMoreEnd) {
             $this->context
                 ->buildViolation('app.form.validation.date_start_more_end')
                 ->setTranslationDomain('messages')
@@ -74,7 +79,12 @@ class EventScheduleTemplateTimeValidator extends ConstraintValidator
                 }
         }
 
-        if (CompareHelper::compareDateTime($start, $end, CompareConstant::EQUAL)) {
+        $isStartEqualEnd = CompareHelper::compareDateTime(
+            first: $start,
+            second: $end,
+            condition: CompareConstant::EQUAL
+        );
+        if ($isStartEqualEnd) {
             $this->context
                 ->buildViolation('This value should not be equal to {{ compared_value }}.')
                 ->setParameter('{{ compared_value }}', $start->format('H:i'))
@@ -82,7 +92,12 @@ class EventScheduleTemplateTimeValidator extends ConstraintValidator
                 ->addViolation();
         }
 
-        if (CompareHelper::compareDateTime($start, $end, CompareConstant::MORE)) {
+        $isStartMoreEnd = CompareHelper::compareDateTime(
+            first: $start,
+            second: $end,
+            condition: CompareConstant::MORE
+        );
+        if ($isStartMoreEnd) {
             $this->context
                 ->buildViolation('This value should be greater than {{ compared_value }}.')
                 ->setParameter('{{ compared_value }}', $start->format('H:i'))
