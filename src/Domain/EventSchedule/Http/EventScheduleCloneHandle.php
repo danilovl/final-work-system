@@ -65,10 +65,12 @@ readonly class EventScheduleCloneHandle
         }
 
         if ($request->isXmlHttpRequest()) {
+            $action = $this->router->generate('event_schedule_clone_ajax', [
+                'id' => $this->hashidsService->encode($eventSchedule->getId())
+            ]);
+
             $form = $this->formFactory->create(EventScheduleCloneForm::class, null, [
-                'action' => $this->router->generate('event_schedule_clone_ajax', [
-                    'id' => $this->hashidsService->encode($eventSchedule->getId())
-                ]),
+                'action' => $action,
                 'method' => Request::METHOD_POST
             ]);
         }
