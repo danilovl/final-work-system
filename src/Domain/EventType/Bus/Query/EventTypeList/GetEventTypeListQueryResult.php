@@ -19,7 +19,5 @@ readonly class GetEventTypeListQueryResult
     /**
      * @param EventType[] $eventTypes
      */
-    public function __construct(
-        public array $eventTypes
-    ) {}
+    public function __construct(public array $eventTypes) {}
 }

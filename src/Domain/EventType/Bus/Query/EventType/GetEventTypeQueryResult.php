@@ -16,7 +16,5 @@ use App\Domain\EventType\Entity\EventType;
 
 readonly class GetEventTypeQueryResult
 {
-    public function __construct(
-        public ?EventType $eventType
-    ) {}
+    public function __construct(public ?EventType $eventType) {}
 }
