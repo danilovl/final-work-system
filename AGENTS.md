@@ -12,7 +12,9 @@
 The project follows DDD; code in `src/` is split into three layers:
 
 - **Domain/**: business logic by domain (`Work`, `Task`, `Conversation`, `ConversationMessage`, `Event`, `Media`, `User`, `SystemEvent`, etc.).
-  - `Controller/`: `readonly` controllers only accept `Request` and entities and delegate the work to `Http/XxxHandle` via `->__invoke(...)`. API — `Controller/Api/`, AJAX — `Controller/Ajax/`.
+  - `Controller/`: `readonly` controllers delegate the work to `Http/XxxHandle` via `->__invoke(...)`. API — `Controller/Api/`, AJAX — `Controller/Ajax/`.
+    - Action method arguments are only request data: `Request`, request objects, entities and route parameters. Services (handles, facades, buses, etc.) are injected only through the constructor — no service injection into action methods and no `#[AsController]`.
+    - In a controller with several actions, every constructor dependency that is not used by all actions (handles, other heavy services) is marked with `#[Lazy]` (`Symfony\Component\DependencyInjection\Attribute\Lazy`), so only the dependencies of the called action are created.
   - `Http/`: invokable request handling classes (`readonly class XxxHandle`), API — `Http/Api/`, AJAX — `Http/Ajax/`.
   - `Bus/Command/<Name>/` and `Bus/Query/<Name>/`: commands and queries with handlers (`XxxCommand` + `XxxHandler`, `GetXxxQuery` + `GetXxxQueryHandler` + `GetXxxQueryResult`); buses `command.bus` and `query.bus`.
   - `Entity/`: Doctrine entities mapped with attributes; shared fields come from traits in `Application/Traits/Entity` (`IdTrait`, `CreateUpdateAbleTrait`, etc.).
@@ -62,6 +64,7 @@ The project follows DDD; code in `src/` is split into three layers:
 - Every file starts with `<?php declare(strict_types=1);` and the project license header.
 - Strict typing of properties, parameters, return values; typed constants (`private const int LIMIT = 500;`).
 - `readonly class` for services, facades, controllers and handlers; if a class needs mutable state, `readonly` is put on the constructor properties.
+- `#[Lazy]` on a constructor dependency that is expensive to create and is used only under a condition (e.g. `S3Client` in `S3ClientService` — not needed on a cache hit). Do not put it on cheap shared services that are created on every request anyway (`UserService`, `AuthorizationCheckerService`, buses, `EntityManagerService`).
 - **Imports**: grouped from the same namespace (`use Symfony\Component\HttpFoundation\{Request, Response};`), global classes — via `use` (`use DateTimeImmutable;`, `use SortDirection;`).
 - **Dates**: only `DateTimeImmutable` and `Types::*_IMMUTABLE`; in forms `'input' => 'datetime_immutable'`.
 - `new ArrayCollection`, `new DateTimeImmutable` without empty parentheses.
