@@ -28,14 +28,19 @@ use Symfony\Component\HttpFoundation\{
     RedirectResponse,
     Request
 };
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 readonly class EventController
 {
     public function __construct(
         private AuthorizationCheckerService $authorizationCheckerService,
+        #[Lazy]
         private EventGetEventHandle $eventGetEventHandle,
+        #[Lazy]
         private EventEditHandle $eventEditHandle,
+        #[Lazy]
         private EventDeleteHandle $eventDeleteHandle,
+        #[Lazy]
         private EventSwitchToSkypeHandle $eventSwitchToSkypeHandle
     ) {}
 

@@ -38,17 +38,24 @@ use Symfony\Component\HttpFoundation\{
     JsonResponse
 };
 use Symfony\Component\Validator\Validator\ValidatorInterface;
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 #[OA\Tag(name: 'Event')]
 readonly class EventController
 {
     public function __construct(
         private AuthorizationCheckerService $authorizationCheckerService,
+        #[Lazy]
         private EventListHandle $eventListHandle,
+        #[Lazy]
         private EventListOwnerHandle $eventListOwnerHandle,
+        #[Lazy]
         private EventCreateHandle $eventCreateHandle,
+        #[Lazy]
         private EventDeleteHandle $eventDeleteHandle,
+        #[Lazy]
         private EventDetailHandler $eventDetailApiHandle,
+        #[Lazy]
         private ValidatorInterface $validator
     ) {}
 
