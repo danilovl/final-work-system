@@ -24,7 +24,10 @@ use App\Domain\EmailNotification\Factory\EmailNotificationFactory;
 use App\Domain\EmailNotification\Messenger\EmailNotificationMessage;
 use App\Domain\EmailNotification\Model\EmailNotificationModel;
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\User\Bus\Query\UserByEmail\{GetUserByEmailQuery, GetUserByEmailQueryResult};
+use App\Domain\User\Bus\Query\UserByEmail\{
+    GetUserByEmailQuery,
+    GetUserByEmailQueryResult
+};
 use Danilovl\ParameterBundle\Interfaces\ParameterServiceInterface;
 use Symfony\Component\Messenger\{
     Envelope,
@@ -108,7 +111,8 @@ class BaseEmailNotificationSubscriber
         array $templateParameters = []
     ): string {
         $templatePath = $this->getTemplate($locale, $template);
-        if (!$this->twigRenderService->getLoader()->exists($templatePath)) {
+        $isTemplateExists = $this->twigRenderService->getLoader()->exists($templatePath);
+        if (!$isTemplateExists) {
             $locale = $this->sureExistTemplateLocale;
         }
 

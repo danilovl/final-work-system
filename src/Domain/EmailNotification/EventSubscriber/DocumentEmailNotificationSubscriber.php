@@ -30,7 +30,10 @@ use App\Domain\Work\Constant\WorkUserTypeConstant;
 use Danilovl\ParameterBundle\Interfaces\ParameterServiceInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
-use App\Domain\Work\Bus\Query\ActiveAuthors\{GetActiveAuthorsQuery, GetActiveAuthorsQueryResult};
+use App\Domain\Work\Bus\Query\ActiveAuthors\{
+    GetActiveAuthorsQuery,
+    GetActiveAuthorsQueryResult
+};
 
 class DocumentEmailNotificationSubscriber extends BaseEmailNotificationSubscriber implements EventSubscriberInterface
 {

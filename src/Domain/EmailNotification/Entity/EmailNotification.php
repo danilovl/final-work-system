@@ -98,6 +98,7 @@ class EmailNotification
     public function setSuccess(bool $success): void
     {
         $this->success = $success;
+
         if ($success) {
             $this->sendedAt = new DateTimeImmutable;
         }
