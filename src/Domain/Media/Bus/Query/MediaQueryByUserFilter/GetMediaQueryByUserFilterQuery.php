@@ -19,9 +19,7 @@ use Symfony\Component\Messenger\Attribute\AsMessage;
 #[AsMessage('sync')]
 readonly class GetMediaQueryByUserFilterQuery implements QueryInterface
 {
-    private function __construct(
-        public MediaRepositoryDTO $mediaRepositoryDTO
-    ) {}
+    private function __construct(public MediaRepositoryDTO $mediaRepositoryDTO) {}
 
     public static function create(MediaRepositoryDTO $mediaRepositoryDTO): self
     {

@@ -13,9 +13,18 @@
 namespace App\Domain\Media\Bus\Command\SaveUserProfileImage;
 
 use App\Infrastructure\Exception\RuntimeException;
-use App\Infrastructure\Interfaces\Bus\{CommandHandlerInterface, QueryBusInterface};
-use App\Domain\MediaType\Bus\Query\MediaType\{GetMediaTypeQuery, GetMediaTypeQueryResult};
-use App\Domain\MediaMimeType\Bus\Query\MediaMimeTypeByName\{GetMediaMimeTypeByNameQuery, GetMediaMimeTypeByNameQueryResult};
+use App\Infrastructure\Interfaces\Bus\{
+    CommandHandlerInterface,
+    QueryBusInterface
+};
+use App\Domain\MediaType\Bus\Query\MediaType\{
+    GetMediaTypeQuery,
+    GetMediaTypeQueryResult
+};
+use App\Domain\MediaMimeType\Bus\Query\MediaMimeTypeByName\{
+    GetMediaMimeTypeByNameQuery,
+    GetMediaMimeTypeByNameQueryResult
+};
 use App\Domain\MediaType\Constant\MediaTypeConstant;
 use App\Domain\MediaType\Entity\MediaType;
 use App\Domain\Media\Entity\Media;
@@ -50,6 +59,7 @@ readonly class SaveUserProfileImageHandler implements CommandHandlerInterface
             /** @var MediaType $mediaType */
 
             $media = new Media;
+
             if ($command->name !== null) {
                 $media->setName($command->name);
             }

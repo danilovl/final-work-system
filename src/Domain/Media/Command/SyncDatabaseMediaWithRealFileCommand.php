@@ -27,7 +27,10 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\Finder\Finder;
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\MediaType\Bus\Query\MediaTypeList\{GetMediaTypeListQuery, GetMediaTypeListQueryResult};
+use App\Domain\MediaType\Bus\Query\MediaTypeList\{
+    GetMediaTypeListQuery,
+    GetMediaTypeListQueryResult
+};
 
 #[AsCommand(name: 'app:sync-database-media-with-real-file', description: 'Sync database media with real file')]
 class SyncDatabaseMediaWithRealFileCommand
@@ -81,7 +84,8 @@ class SyncDatabaseMediaWithRealFileCommand
             }
         }
 
-        $io->success(sprintf('%d media were deleted', $count));
+        $message = sprintf('%d media were deleted', $count);
+        $io->success($message);
     }
 
     private function syncMediaFile(SymfonyStyle $io): void
@@ -111,7 +115,8 @@ class SyncDatabaseMediaWithRealFileCommand
             }
         }
 
-        $io->success(sprintf('%d files were deleted', $count));
+        $message = sprintf('%d files were deleted', $count);
+        $io->success($message);
     }
 
     private function syncMediaTypeFolder(OutputInterface $output, SymfonyStyle $io): void

@@ -81,9 +81,11 @@ class MediaQueryBuilder extends BaseQueryBuilder
 
     public function whereByNameLike(string $name): self
     {
+        $searchName = '%' . $name . '%';
+
         $this->queryBuilder
             ->andWhere('media.name LIKE :m_name')
-            ->setParameter('m_name', '%' . $name . '%');
+            ->setParameter('m_name', $searchName);
 
         return $this;
     }

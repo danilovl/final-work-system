@@ -21,7 +21,10 @@ use Doctrine\ORM\Event\{
     PreUpdateEventArgs
 };
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\MediaMimeType\Bus\Query\MediaMimeTypeByName\{GetMediaMimeTypeByNameQuery, GetMediaMimeTypeByNameQueryResult};
+use App\Domain\MediaMimeType\Bus\Query\MediaMimeTypeByName\{
+    GetMediaMimeTypeByNameQuery,
+    GetMediaMimeTypeByNameQueryResult
+};
 
 readonly class MediaUploadListener
 {

@@ -17,7 +17,10 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\MediaType\Bus\Query\MediaTypeList\{GetMediaTypeListQuery, GetMediaTypeListQueryResult};
+use App\Domain\MediaType\Bus\Query\MediaTypeList\{
+    GetMediaTypeListQuery,
+    GetMediaTypeListQueryResult
+};
 
 #[AsCommand(name: 'app:s3-create-buckets', description: 'Create s3 buckets.')]
 class S3CreateBucketCommand
@@ -43,13 +46,15 @@ class S3CreateBucketCommand
 
             $doesBucketExist = $this->s3ClientService->doesBucketExist($folder);
             if ($doesBucketExist) {
-                $io->info(sprintf('Bucket "%s" already exists, skipping', $folder));
+                $message = sprintf('Bucket "%s" already exists, skipping', $folder);
+                $io->info($message);
 
                 continue;
             }
 
             $this->s3ClientService->createBucket($folder);
-            $io->success(sprintf('Created bucket "%s"', $folder));
+            $message = sprintf('Created bucket "%s"', $folder);
+            $io->success($message);
         }
 
         return Command::SUCCESS;

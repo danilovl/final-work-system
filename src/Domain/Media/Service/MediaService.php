@@ -49,6 +49,7 @@ class MediaService
         $extension = $media->getMimeType()->getExtension();
 
         $fileName = sprintf('%s.%s', $name, $extension);
+
         if ($media->getType()->getId() === MediaTypeConstant::WORK_VERSION->value) {
             $type = $media->getWork() ? $media->getWork()->getType()->getShortcut() : '';
             $fileName = sprintf('%s_%s_%s.%s', $date, $type, $name, $extension);

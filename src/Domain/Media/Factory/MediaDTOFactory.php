@@ -26,13 +26,15 @@ readonly class MediaDTOFactory
         $type = $media->getType();
         $work = $media->getWork();
 
+        $typeDTO = new MediaTypeDTO(
+            id: $type->getId(),
+            name: $type->getName(),
+            description: $type->getDescription()
+        );
+
         return new MediaDTO(
             id: $media->getId(),
-            type: new MediaTypeDTO(
-                id: $type->getId(),
-                name: $type->getName(),
-                description: $type->getDescription()
-            ),
+            type: $typeDTO,
             name: $media->getName(),
             description: $media->getDescription(),
             mediaName: $media->getMediaName(),

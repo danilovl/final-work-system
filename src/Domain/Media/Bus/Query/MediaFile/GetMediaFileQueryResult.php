@@ -16,7 +16,5 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 readonly class GetMediaFileQueryResult
 {
-    public function __construct(
-        public BinaryFileResponse $response
-    ) {}
+    public function __construct(public BinaryFileResponse $response) {}
 }

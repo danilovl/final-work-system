@@ -19,9 +19,7 @@ use Symfony\Component\Messenger\Attribute\AsMessage;
 #[AsMessage('sync')]
 readonly class GetMediaFileQuery implements QueryInterface
 {
-    private function __construct(
-        public Media $media
-    ) {}
+    private function __construct(public Media $media) {}
 
     public static function create(Media $media): self
     {
