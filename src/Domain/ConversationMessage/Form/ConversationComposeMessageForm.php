@@ -79,7 +79,8 @@ class ConversationComposeMessageForm extends AbstractType
                 'empty_data' => ''
             ]);
 
-        if (!UserRoleHelper::isSupervisor($user)) {
+        $isSupervisor = UserRoleHelper::isSupervisor($user);
+        if (!$isSupervisor) {
             $builder->remove('name');
         }
     }

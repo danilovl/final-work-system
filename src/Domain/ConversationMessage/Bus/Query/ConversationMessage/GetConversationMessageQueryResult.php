@@ -16,7 +16,5 @@ use App\Domain\ConversationMessage\Entity\ConversationMessage;
 
 readonly class GetConversationMessageQueryResult
 {
-    public function __construct(
-        public ConversationMessage $conversationMessage
-    ) {}
+    public function __construct(public ConversationMessage $conversationMessage) {}
 }

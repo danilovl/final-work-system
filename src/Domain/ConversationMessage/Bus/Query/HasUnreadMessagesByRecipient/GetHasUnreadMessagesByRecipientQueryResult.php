@@ -14,7 +14,5 @@ namespace App\Domain\ConversationMessage\Bus\Query\HasUnreadMessagesByRecipient;
 
 readonly class GetHasUnreadMessagesByRecipientQueryResult
 {
-    public function __construct(
-        public bool $hasUnread
-    ) {}
+    public function __construct(public bool $hasUnread) {}
 }

@@ -17,7 +17,5 @@ readonly class GetCountsByConversationIdsQueryResult
     /**
      * @param array<int, int> $counts
      */
-    public function __construct(
-        public array $counts
-    ) {}
+    public function __construct(public array $counts) {}
 }

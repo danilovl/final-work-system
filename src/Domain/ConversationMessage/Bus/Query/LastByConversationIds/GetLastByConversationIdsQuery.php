@@ -18,9 +18,7 @@ use Symfony\Component\Messenger\Attribute\AsMessage;
 #[AsMessage('sync')]
 readonly class GetLastByConversationIdsQuery implements QueryInterface
 {
-    private function __construct(
-        public array $conversationIds
-    ) {}
+    private function __construct(public array $conversationIds) {}
 
     public static function create(array $conversationIds): self
     {

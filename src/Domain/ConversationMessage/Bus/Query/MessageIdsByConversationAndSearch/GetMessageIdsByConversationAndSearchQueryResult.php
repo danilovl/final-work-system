@@ -17,7 +17,5 @@ readonly class GetMessageIdsByConversationAndSearchQueryResult
     /**
      * @param int[] $ids
      */
-    public function __construct(
-        public array $ids
-    ) {}
+    public function __construct(public array $ids) {}
 }

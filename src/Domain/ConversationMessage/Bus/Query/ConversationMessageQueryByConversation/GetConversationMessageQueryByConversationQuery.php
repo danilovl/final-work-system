@@ -19,9 +19,7 @@ use Symfony\Component\Messenger\Attribute\AsMessage;
 #[AsMessage('sync')]
 readonly class GetConversationMessageQueryByConversationQuery implements QueryInterface
 {
-    private function __construct(
-        public Conversation $conversation
-    ) {}
+    private function __construct(public Conversation $conversation) {}
 
     public static function create(Conversation $conversation): self
     {

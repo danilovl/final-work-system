@@ -32,13 +32,15 @@ readonly class WorkConversationMessageDTOFactory
         foreach ($message->getStatuses() as $status) {
             $type = $status->getType();
 
+            $statusTypeDto = new ConversationMessageStatusTypeDTO(
+                id: $type->getId(),
+                name: $type->getName(),
+                description: $type->getDescription()
+            );
+
             $statuses[] = new ConversationMessageStatusDTO(
                 id: $status->getId(),
-                type: new ConversationMessageStatusTypeDTO(
-                    id: $type->getId(),
-                    name: $type->getName(),
-                    description: $type->getDescription()
-                ),
+                type: $statusTypeDto,
                 user: $this->workDetailDTOFactory->createUser($status->getUser())
             );
         }

@@ -19,7 +19,5 @@ readonly class GetLastByConversationIdsQueryResult
     /**
      * @param array<int, ConversationMessage|null> $messages
      */
-    public function __construct(
-        public array $messages
-    ) {}
+    public function __construct(public array $messages) {}
 }

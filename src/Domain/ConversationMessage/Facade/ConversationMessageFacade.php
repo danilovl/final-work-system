@@ -86,6 +86,7 @@ readonly class ConversationMessageFacade
     public function getCountsByConversationIds(array $conversationIds): array
     {
         $counts = array_fill_keys($conversationIds, 0);
+
         if (count($conversationIds) === 0) {
             return $counts;
         }
@@ -97,7 +98,8 @@ readonly class ConversationMessageFacade
             ->getArrayResult();
 
         foreach ($rows as $row) {
-            $counts[(int) $row['conversationId']] = (int) $row['messageCount'];
+            $conversationId = (int) $row['conversationId'];
+            $counts[$conversationId] = (int) $row['messageCount'];
         }
 
         return $counts;
@@ -110,6 +112,7 @@ readonly class ConversationMessageFacade
     public function getLastByConversationIds(array $conversationIds): array
     {
         $lastMessages = array_fill_keys($conversationIds, null);
+
         if (count($conversationIds) === 0) {
             return $lastMessages;
         }

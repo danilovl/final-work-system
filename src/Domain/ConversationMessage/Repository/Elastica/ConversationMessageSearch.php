@@ -121,7 +121,13 @@ readonly class ConversationMessageSearch
                     'composite' => [
                         'size' => self::SIZE,
                         'sources' => [
-                            [self::CONVERSATION_SOURCE => ['terms' => ['field' => 'conversation.id']]]
+                            [
+                                self::CONVERSATION_SOURCE => [
+                                    'terms' => [
+                                        'field' => 'conversation.id'
+                                    ]
+                                ]
+                            ]
                         ]
                     ]
                 ]

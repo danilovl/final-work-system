@@ -14,7 +14,5 @@ namespace App\Domain\ConversationMessage\Bus\Query\TotalUnreadMessagesByUser;
 
 readonly class GetTotalUnreadMessagesByUserQueryResult
 {
-    public function __construct(
-        public int $count
-    ) {}
+    public function __construct(public int $count) {}
 }

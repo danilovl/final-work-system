@@ -19,7 +19,5 @@ readonly class GetMessagesByConversationQueryResult
     /**
      * @param ConversationMessage[] $messages
      */
-    public function __construct(
-        public array $messages
-    ) {}
+    public function __construct(public array $messages) {}
 }

@@ -16,7 +16,5 @@ use Doctrine\ORM\Query;
 
 readonly class GetConversationMessageQueryByConversationQueryResult
 {
-    public function __construct(
-        public Query $query
-    ) {}
+    public function __construct(public Query $query) {}
 }
