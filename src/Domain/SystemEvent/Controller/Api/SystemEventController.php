@@ -25,14 +25,18 @@ use Symfony\Component\HttpFoundation\{
     Request,
     JsonResponse
 };
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 #[OA\Tag(name: 'SystemEvent')]
 readonly class SystemEventController
 {
     public function __construct(
+        #[Lazy]
         private SystemEventTypeEventsHandle $systemEventTypeEventsHandle,
         private AuthorizationCheckerService $authorizationCheckerService,
+        #[Lazy]
         private SystemEventViewedHandle $systemEventViewedHandle,
+        #[Lazy]
         private SystemEventViewedAllHandle $systemEventViewedAllHandle
     ) {}
 

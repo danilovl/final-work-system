@@ -20,12 +20,15 @@ use App\Domain\SystemEvent\Http\Ajax\{
 };
 use App\Domain\SystemEventRecipient\Entity\SystemEventRecipient;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 readonly class SystemEventController
 {
     public function __construct(
         private AuthorizationCheckerService $authorizationCheckerService,
+        #[Lazy]
         private SystemEventViewedHandle $systemEventViewedHandle,
+        #[Lazy]
         private SystemEventViewedAllHandle $systemEventViewedAllHandle
     ) {}
 
