@@ -28,16 +28,23 @@ use Symfony\Component\HttpFoundation\{
     Response,
     RedirectResponse
 };
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 readonly class WorkController
 {
     public function __construct(
         private AuthorizationCheckerService $authorizationCheckerService,
+        #[Lazy]
         private WorkCreateHandle $workCreateHandle,
+        #[Lazy]
         private WorkDetailHandle $workDetailHandle,
+        #[Lazy]
         private WorkListHandle $workListHandle,
+        #[Lazy]
         private WorkEditHandle $workEditHandle,
+        #[Lazy]
         private WorkEditAuthorHandle $workEditAuthorHandle,
+        #[Lazy]
         private WorkDeleteHandle $workDeleteHandle
     ) {}
 

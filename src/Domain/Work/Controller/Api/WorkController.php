@@ -36,14 +36,18 @@ use Symfony\Component\HttpFoundation\{
     Request,
     JsonResponse
 };
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 #[OA\Tag(name: 'Work')]
 readonly class WorkController
 {
     public function __construct(
         private AuthorizationCheckerService $authorizationCheckerService,
+        #[Lazy]
         private WorkListHandle $workListHandle,
+        #[Lazy]
         private WorkDetailHandle $workDetailHandle,
+        #[Lazy]
         private WorkCreateHandle $workCreateHandle
     ) {}
 
