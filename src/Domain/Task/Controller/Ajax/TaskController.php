@@ -32,17 +32,25 @@ use Symfony\Component\HttpFoundation\{
     Request,
     JsonResponse
 };
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 readonly class TaskController
 {
     public function __construct(
         private AuthorizationCheckerService $authorizationCheckerService,
+        #[Lazy]
         private TaskCreateHandle $taskCreateHandle,
+        #[Lazy]
         private TaskCreateSeveralHandle $taskCreateSeveralHandle,
+        #[Lazy]
         private TaskEditHandle $taskEditHandle,
+        #[Lazy]
         private TaskChangeStatusHandle $taskChangeStatusHandle,
+        #[Lazy]
         private TaskNotifyCompleteHandle $taskNotifyCompleteHandle,
+        #[Lazy]
         private TaskDeleteHandle $taskDeleteHandle,
+        #[Lazy]
         private TaskCompleteAllHandle $taskCompleteAllHandle
     ) {}
 

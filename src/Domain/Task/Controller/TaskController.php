@@ -29,14 +29,19 @@ use Symfony\Component\HttpFoundation\{
     Request,
     Response
 };
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 readonly class TaskController
 {
     public function __construct(
         private AuthorizationCheckerService $authorizationCheckerService,
+        #[Lazy]
         private TaskListHandle $taskListHandle,
+        #[Lazy]
         private TaskCreateHandle $taskCreateHandle,
+        #[Lazy]
         private TaskCreateSeveralHandle $taskCreateSeveralHandle,
+        #[Lazy]
         private TaskEditHandle $taskEditHandle
     ) {}
 

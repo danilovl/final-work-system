@@ -51,6 +51,7 @@ use App\Domain\Work\Bus\Query\Work\{
     GetWorkQueryResult
 };
 use App\Infrastructure\Exception\EntityNotFoundException;
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 #[OA\Tag(name: 'Task')]
 readonly class TaskController
@@ -58,14 +59,23 @@ readonly class TaskController
     public function __construct(
         private AuthorizationCheckerService $authorizationCheckerService,
         private QueryBusInterface $queryBus,
+        #[Lazy]
         private TaskListOwnerHandle $taskListHandle,
+        #[Lazy]
         private TaskListSolverHandle $taskListSolverHandle,
+        #[Lazy]
         private TaskDetailApiPlatformHandle $taskDetailApiPlatformHandle,
+        #[Lazy]
         private TaskDetailHandle $taskDetailHandle,
+        #[Lazy]
         private TaskListWorkHandle $taskListWorkHandle,
+        #[Lazy]
         private TaskChangeStatusHandle $taskChangeStatusHandle,
+        #[Lazy]
         private TaskNotifyCompleteHandle $taskNotifyCompleteHandle,
+        #[Lazy]
         private TaskDeleteHandle $taskDeleteHandle,
+        #[Lazy]
         private TaskCreateHandle $taskCreateHandle
     ) {}
 
