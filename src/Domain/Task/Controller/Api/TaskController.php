@@ -46,7 +46,10 @@ use App\Domain\Work\Entity\Work;
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\Work\Bus\Query\Work\{GetWorkQuery, GetWorkQueryResult};
+use App\Domain\Work\Bus\Query\Work\{
+    GetWorkQuery,
+    GetWorkQueryResult
+};
 use App\Infrastructure\Exception\EntityNotFoundException;
 
 #[OA\Tag(name: 'Task')]

@@ -14,7 +14,5 @@ namespace App\Domain\Task\Bus\Query\ActiveTasksPreload;
 
 readonly class GetActiveTasksPreloadQueryResult
 {
-    public function __construct(
-        public bool $isPreloaded
-    ) {}
+    public function __construct(public bool $isPreloaded) {}
 }

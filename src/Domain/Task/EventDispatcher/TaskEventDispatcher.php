@@ -87,7 +87,9 @@ readonly class TaskEventDispatcher
 
                 break;
             default:
-                throw new RuntimeException(sprintf('Type event "%s" for onTaskChangeStatus not exist', $type));
+                $message = sprintf('Type event "%s" for onTaskChangeStatus not exist', $type);
+
+                throw new RuntimeException($message);
         }
 
         $this->asyncService->add(function () use ($genericEvent, $notificationEvent): void {

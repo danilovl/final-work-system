@@ -59,7 +59,8 @@ final class TaskRemindDeadlineCommand
             $offset += self::LIMIT;
         }
 
-        $io->success(sprintf('Task deadline reminds create for %d tasks', $count));
+        $message = sprintf('Task deadline reminds create for %d tasks', $count);
+        $io->success($message);
 
         return Command::SUCCESS;
     }

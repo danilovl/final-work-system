@@ -18,9 +18,7 @@ use Symfony\Component\Messenger\Attribute\AsMessage;
 #[AsMessage('sync')]
 readonly class GetActiveTasksPreloadQuery implements QueryInterface
 {
-    private function __construct(
-        public array $works
-    ) {}
+    private function __construct(public array $works) {}
 
     public static function create(array $works): self
     {

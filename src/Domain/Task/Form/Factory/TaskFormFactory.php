@@ -13,7 +13,10 @@
 namespace App\Domain\Task\Form\Factory;
 
 use App\Application\Constant\ControllerMethodConstant;
-use App\Infrastructure\Exception\{ConstantNotFoundException, RuntimeException};
+use App\Infrastructure\Exception\{
+    ConstantNotFoundException,
+    RuntimeException
+};
 use App\Domain\Task\DTO\Form\Factory\TaskFormFactoryDTO;
 use App\Domain\Task\Form\{
     TaskForm,
@@ -53,10 +56,11 @@ class TaskFormFactory
                     throw new RuntimeException('Work must not be null for create ajax');
                 }
 
+                $action = $this->router->generate('task_create_ajax', [
+                    'id' => $this->hashidsService->encode($work->getId())
+                ]);
                 $typeOptions = [
-                    'action' => $this->router->generate('task_create_ajax', [
-                        'id' => $this->hashidsService->encode($work->getId())
-                    ]),
+                    'action' => $action,
                     'method' => Request::METHOD_POST
                 ];
 
@@ -83,11 +87,12 @@ class TaskFormFactory
                     throw new RuntimeException('Task must not be null for edit ajax');
                 }
 
+                $action = $this->router->generate('task_edit_ajax', [
+                    'id_task' => $this->hashidsService->encode($task->getId()),
+                    'id_work' => $this->hashidsService->encode($work->getId())
+                ]);
                 $typeOptions = [
-                    'action' => $this->router->generate('task_edit_ajax', [
-                        'id_task' => $this->hashidsService->encode($task->getId()),
-                        'id_work' => $this->hashidsService->encode($work->getId())
-                    ]),
+                    'action' => $action,
                     'method' => Request::METHOD_POST
                 ];
 

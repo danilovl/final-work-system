@@ -17,7 +17,10 @@ use App\Domain\Task\Model\TaskModel;
 use App\Domain\User\Entity\User;
 use DateTimeImmutable;
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\Work\Bus\Query\Work\{GetWorkQuery, GetWorkQueryResult};
+use App\Domain\Work\Bus\Query\Work\{
+    GetWorkQuery,
+    GetWorkQueryResult
+};
 use App\Infrastructure\Exception\EntityNotFoundException;
 use App\Domain\Work\Entity\Work;
 

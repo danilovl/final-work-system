@@ -33,7 +33,8 @@ readonly class TaskCompleteAllHandle
     {
         $user = $this->userService->getUser();
 
-        if (!$this->taskFacade->isTasksCompleteByOwner($user, false)) {
+        $isTasksComplete = $this->taskFacade->isTasksCompleteByOwner($user, false);
+        if (!$isTasksComplete) {
             return $this->requestService->createAjaxJson(AjaxJsonTypeConstant::SAVE_SUCCESS);
         }
 
