@@ -19,9 +19,7 @@ use Symfony\Component\Messenger\Attribute\AsMessage;
 #[AsMessage('sync')]
 readonly class GetEventQueryByWorkQuery implements QueryInterface
 {
-    private function __construct(
-        public Work $work
-    ) {}
+    private function __construct(public Work $work) {}
 
     public static function create(Work $work): self
     {

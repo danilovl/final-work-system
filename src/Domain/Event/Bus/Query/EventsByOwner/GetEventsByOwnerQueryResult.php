@@ -19,7 +19,5 @@ readonly class GetEventsByOwnerQueryResult
     /**
      * @param Event[] $events
      */
-    public function __construct(
-        public array $events
-    ) {}
+    public function __construct(public array $events) {}
 }

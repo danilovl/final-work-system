@@ -16,7 +16,5 @@ use Doctrine\ORM\Query;
 
 readonly class GetEventQueryByWorkQueryResult
 {
-    public function __construct(
-        public Query $query
-    ) {}
+    public function __construct(public Query $query) {}
 }

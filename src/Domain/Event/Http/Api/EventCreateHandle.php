@@ -22,8 +22,14 @@ use Danilovl\ObjectDtoMapper\Service\ObjectToDtoMapperInterface;
 use DateTimeZone;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\EventType\Bus\Query\EventType\{GetEventTypeQuery, GetEventTypeQueryResult};
-use App\Domain\EventAddress\Bus\Query\EventAddress\{GetEventAddressQuery, GetEventAddressQueryResult};
+use App\Domain\EventType\Bus\Query\EventType\{
+    GetEventTypeQuery,
+    GetEventTypeQueryResult
+};
+use App\Domain\EventAddress\Bus\Query\EventAddress\{
+    GetEventAddressQuery,
+    GetEventAddressQueryResult
+};
 
 readonly class EventCreateHandle
 {
@@ -48,6 +54,7 @@ readonly class EventCreateHandle
         }
 
         $eventAddress = null;
+
         if ($input->addressId !== null) {
             $getEventAddressQuery = GetEventAddressQuery::create($input->addressId);
             /** @var GetEventAddressQueryResult $getEventAddressQueryResult */

@@ -12,8 +12,14 @@
 
 namespace App\Domain\Event\Http;
 
-use App\Infrastructure\Interfaces\Bus\{CommandBusInterface, QueryBusInterface};
-use App\Domain\EventParticipant\Bus\Query\EventParticipantsByUserEvent\{GetEventParticipantsByUserEventQuery, GetEventParticipantsByUserEventQueryResult};
+use App\Infrastructure\Interfaces\Bus\{
+    CommandBusInterface,
+    QueryBusInterface
+};
+use App\Domain\EventParticipant\Bus\Query\EventParticipantsByUserEvent\{
+    GetEventParticipantsByUserEventQuery,
+    GetEventParticipantsByUserEventQueryResult
+};
 use App\Infrastructure\Service\{
     EntityManagerService,
     RequestService,
@@ -84,10 +90,12 @@ readonly class EventEditHandle
         }
 
         if ($request->isXmlHttpRequest()) {
+            $action = $this->router->generate('event_edit_ajax', [
+                'id' => $this->hashidsService->encode($event->getId())
+            ]);
+
             $form = $this->formFactory->create(EventForm::class, $eventModel, [
-                'action' => $this->router->generate('event_edit_ajax', [
-                    'id' => $this->hashidsService->encode($event->getId())
-                ]),
+                'action' => $action,
                 'method' => Request::METHOD_POST,
                 'addresses' => $user->getEventAddressOwner(),
                 'participants' => $eventParticipantArray

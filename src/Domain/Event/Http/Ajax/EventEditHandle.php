@@ -14,8 +14,14 @@ namespace App\Domain\Event\Http\Ajax;
 
 use App\Infrastructure\Constant\AjaxJsonTypeConstant;
 use App\Application\Helper\FormValidationMessageHelper;
-use App\Infrastructure\Interfaces\Bus\{CommandBusInterface, QueryBusInterface};
-use App\Domain\EventParticipant\Bus\Query\EventParticipantsByUserEvent\{GetEventParticipantsByUserEventQuery, GetEventParticipantsByUserEventQueryResult};
+use App\Infrastructure\Interfaces\Bus\{
+    CommandBusInterface,
+    QueryBusInterface
+};
+use App\Domain\EventParticipant\Bus\Query\EventParticipantsByUserEvent\{
+    GetEventParticipantsByUserEventQuery,
+    GetEventParticipantsByUserEventQueryResult
+};
 use App\Infrastructure\Service\{
     EntityManagerService,
     RequestService

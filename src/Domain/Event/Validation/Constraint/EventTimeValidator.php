@@ -12,7 +12,10 @@
 
 namespace App\Domain\Event\Validation\Constraint;
 
-use App\Infrastructure\Constant\{CompareConstant, DateFormatConstant};
+use App\Infrastructure\Constant\{
+    CompareConstant,
+    DateFormatConstant
+};
 use App\Infrastructure\Helper\CompareHelper;
 use App\Domain\Event\Model\EventModel;
 use App\Domain\EventType\Constant\EventTypeConstant;
@@ -59,7 +62,12 @@ class EventTimeValidator extends ConstraintValidator
                 }
         }
 
-        if (CompareHelper::compareDateTime($value->start, $value->end, CompareConstant::EQUAL)) {
+        $isStartEqualEnd = CompareHelper::compareDateTime(
+            first: $value->start,
+            second: $value->end,
+            condition: CompareConstant::EQUAL
+        );
+        if ($isStartEqualEnd) {
             $this->context
                 ->buildViolation('This value should not be equal to {{ compared_value }}.')
                 ->setParameter('{{ compared_value }}', $value->start->format(DateFormatConstant::DATE_TIME->value))
@@ -67,7 +75,12 @@ class EventTimeValidator extends ConstraintValidator
                 ->addViolation();
         }
 
-        if (CompareHelper::compareDateTime($value->start, $value->end, CompareConstant::MORE)) {
+        $isStartMoreEnd = CompareHelper::compareDateTime(
+            first: $value->start,
+            second: $value->end,
+            condition: CompareConstant::MORE
+        );
+        if ($isStartMoreEnd) {
             $this->context
                 ->buildViolation('This value should be greater than {{ compared_value }}.')
                 ->setParameter('{{ compared_value }}', $value->start->format(DateFormatConstant::DATE_TIME->value))

@@ -19,9 +19,7 @@ use Symfony\Component\Messenger\Attribute\AsMessage;
 #[AsMessage('sync')]
 readonly class CreateEventCommand implements CommandInterface
 {
-    private function __construct(
-        public EventModel $eventModel
-    ) {}
+    private function __construct(public EventModel $eventModel) {}
 
     public static function create(EventModel $eventModel): self
     {

@@ -24,7 +24,10 @@ use Symfony\Component\HttpFoundation\{
     JsonResponse
 };
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\EventCalendar\Bus\Query\UserEventsCalendar\{GetUserEventsCalendarQuery, GetUserEventsCalendarQueryResult};
+use App\Domain\EventCalendar\Bus\Query\UserEventsCalendar\{
+    GetUserEventsCalendarQuery,
+    GetUserEventsCalendarQueryResult
+};
 
 readonly class EventGetEventHandle
 {
