@@ -56,10 +56,11 @@ class UserGroupFormFactory
                     throw new RuntimeException('Group is null.');
                 }
 
+                $action = $this->router->generate('user_group_edit_ajax', [
+                    'id' => $this->hashidsService->encode($group->getId())
+                ]);
                 $parameters = [
-                    'action' => $this->router->generate('user_group_edit_ajax', [
-                        'id' => $this->hashidsService->encode($group->getId())
-                    ]),
+                    'action' => $action,
                     'method' => Request::METHOD_POST
                 ];
 
