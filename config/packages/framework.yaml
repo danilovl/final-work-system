@@ -11,6 +11,9 @@ framework:
       - action_form
   php_errors:
     log: true
+  exceptions:
+    Symfony\Component\HttpKernel\Exception\HttpExceptionInterface:
+      log_level: error
   cache:
     pools:
       doctrine.redis_adapter:

@@ -77,14 +77,14 @@ security:
     # Work pages
     - { path: ^/(%locales%)/work/author/list,                                      roles: [ROLE_STUDENT] }
     - { path: ^/(%locales%)/work/(\w+)/task/notify/(complete|active)/(\w+)/ajax,   roles: [ROLE_STUDENT] }
-    - { path: ^/(%locales%)/work/(\w+)/version/create,                             roles: [ROLE_STUDENT, ROLE_SUPERVISOR] }
-    - { path: ^/(%locales%)/work/(\w+)/version/detail/,                            roles: [ROLE_STUDENT, ROLE_SUPERVISOR] }
-    - { path: ^/(%locales%)/work/(\w+)/version/edit/(\w+),                         roles: [ROLE_STUDENT, ROLE_SUPERVISOR] }
-    - { path: ^/(%locales%)/work/(\w+)/version/download/,                          roles: [ROLE_STUDENT, ROLE_SUPERVISOR, ROLE_OPPONENT] }
-    - { path: ^/(%locales%)/work/(\w+)/version/delete/(\w+),                       roles: [ROLE_STUDENT, ROLE_SUPERVISOR] }
+    - { path: ^/(%locales%)/work/(\w+)/version/create,                             allow_if: "is_granted('ROLE_STUDENT') or is_granted('ROLE_SUPERVISOR')" }
+    - { path: ^/(%locales%)/work/(\w+)/version/detail/,                            allow_if: "is_granted('ROLE_STUDENT') or is_granted('ROLE_SUPERVISOR')" }
+    - { path: ^/(%locales%)/work/(\w+)/version/edit/(\w+),                         allow_if: "is_granted('ROLE_STUDENT') or is_granted('ROLE_SUPERVISOR')" }
+    - { path: ^/(%locales%)/work/(\w+)/version/download/,                          allow_if: "is_granted('ROLE_STUDENT') or is_granted('ROLE_SUPERVISOR') or is_granted('ROLE_OPPONENT')" }
+    - { path: ^/(%locales%)/work/(\w+)/version/delete/(\w+),                       allow_if: "is_granted('ROLE_STUDENT') or is_granted('ROLE_SUPERVISOR')" }
     - { path: ^/(%locales%)/work/(\w+)/task/change/(complete|active)/(\w+)/ajax,   roles: [ROLE_SUPERVISOR] }
     - { path: ^/(%locales%)/work/(\w+)/tasks/change-all-to-complete/ajax,          roles: [ROLE_SUPERVISOR] }
-    - { path: ^/(%locales%)/work/detail/(\w+),                                     roles: [ROLE_STUDENT, ROLE_OPPONENT, ROLE_SUPERVISOR ] }
+    - { path: ^/(%locales%)/work/detail/(\w+),                                     allow_if: "is_granted('ROLE_STUDENT') or is_granted('ROLE_OPPONENT') or is_granted('ROLE_SUPERVISOR')" }
     - { path: ^/(%locales%)/work/task/create,           roles: [ROLE_SUPERVISOR] }
     - { path: ^/(%locales%)/work/task/create-several,   roles: [ROLE_SUPERVISOR] }
     - { path: ^/(%locales%)/work/task/list,             roles: [ROLE_SUPERVISOR] }
@@ -102,13 +102,13 @@ security:
     - { path: ^/(%locales%)/document/list/owner,          roles: [ROLE_SUPERVISOR] }
     - { path: ^/(%locales%)/document/change/active/ajax,  roles: [ROLE_SUPERVISOR] }
     - { path: ^/(%locales%)/document/category,            roles: [ROLE_SUPERVISOR] }
-    - { path: ^/(%locales%)/document/list,                roles: [ROLE_STUDENT, ROLE_OPPONENT] }
+    - { path: ^/(%locales%)/document/list,                allow_if: "is_granted('ROLE_STUDENT') or is_granted('ROLE_OPPONENT')" }
 
     # Conversation pages
     - { path: ^/(%locales%)/conversation/,        roles: [IS_AUTHENTICATED_FULLY] }
 
     # Event
-    - { path: ^/(%locales%)/event/detail/,        roles:  [ROLE_STUDENT, ROLE_SUPERVISOR] }
+    - { path: ^/(%locales%)/event/detail/,        allow_if: "is_granted('ROLE_STUDENT') or is_granted('ROLE_SUPERVISOR')" }
     - { path: ^/(%locales%)/event/edit/,          roles:  [ROLE_SUPERVISOR] }
     - { path: ^/(%locales%)/event/switch-skype/,  roles:  [ROLE_STUDENT] }
     - { path: ^/(%locales%)/event/delete,         roles:  [ROLE_SUPERVISOR] }
@@ -121,7 +121,7 @@ security:
     - { path: ^/(%locales%)/event/calendar/manage,        roles: [ROLE_SUPERVISOR] }
     - { path: ^/(%locales%)/event/calendar/create,        roles: [ROLE_SUPERVISOR] }
     - { path: ^/(%locales%)/event/calendar/edit,          roles: [ROLE_SUPERVISOR] }
-    - { path: ^/(%locales%)/event/calendar/events,        roles: [ROLE_STUDENT, ROLE_SUPERVISOR] }
+    - { path: ^/(%locales%)/event/calendar/events,        allow_if: "is_granted('ROLE_STUDENT') or is_granted('ROLE_SUPERVISOR')" }
     - { path: ^/(%locales%)/event/calendar/reservation,   roles: [ROLE_STUDENT] }
     - { path: ^/(%locales%)/event/calendar/switch-skype,  roles: [ROLE_STUDENT] }
 
