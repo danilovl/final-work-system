@@ -17,7 +17,5 @@ readonly class GetConversationIdsByUserTypeQueryResult
     /**
      * @param array<int|string> $conversationIds
      */
-    public function __construct(
-        public array $conversationIds
-    ) {}
+    public function __construct(public array $conversationIds) {}
 }

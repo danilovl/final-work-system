@@ -17,7 +17,5 @@ readonly class GetMessageTypesByConversationUserQueryResult
     /**
      * @param array<array{messageId: int|string, typeId: int|string}> $rows
      */
-    public function __construct(
-        public array $rows
-    ) {}
+    public function __construct(public array $rows) {}
 }

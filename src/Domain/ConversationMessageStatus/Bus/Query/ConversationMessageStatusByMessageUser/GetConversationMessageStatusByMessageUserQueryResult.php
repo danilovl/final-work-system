@@ -16,7 +16,5 @@ use App\Domain\ConversationMessageStatus\Entity\ConversationMessageStatus;
 
 readonly class GetConversationMessageStatusByMessageUserQueryResult
 {
-    public function __construct(
-        public ?ConversationMessageStatus $conversationMessageStatus
-    ) {}
+    public function __construct(public ?ConversationMessageStatus $conversationMessageStatus) {}
 }
