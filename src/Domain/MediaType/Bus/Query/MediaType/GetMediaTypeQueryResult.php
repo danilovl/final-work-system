@@ -16,7 +16,5 @@ use App\Domain\MediaType\Entity\MediaType;
 
 readonly class GetMediaTypeQueryResult
 {
-    public function __construct(
-        public ?MediaType $mediaType
-    ) {}
+    public function __construct(public ?MediaType $mediaType) {}
 }

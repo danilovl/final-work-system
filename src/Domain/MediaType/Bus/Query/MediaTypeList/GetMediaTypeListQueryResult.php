@@ -19,7 +19,5 @@ readonly class GetMediaTypeListQueryResult
     /**
      * @param MediaType[] $mediaTypes
      */
-    public function __construct(
-        public array $mediaTypes
-    ) {}
+    public function __construct(public array $mediaTypes) {}
 }
