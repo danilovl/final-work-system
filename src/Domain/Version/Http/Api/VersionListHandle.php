@@ -19,7 +19,10 @@ use Symfony\Component\HttpFoundation\{
     JsonResponse
 };
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\Media\Bus\Query\MediaQueryByWork\{GetMediaQueryByWorkQuery, GetMediaQueryByWorkQueryResult};
+use App\Domain\Media\Bus\Query\MediaQueryByWork\{
+    GetMediaQueryByWorkQuery,
+    GetMediaQueryByWorkQueryResult
+};
 use App\Infrastructure\Service\PaginatorService;
 use Danilovl\ParameterBundle\Interfaces\ParameterServiceInterface;
 use Knp\Component\Pager\PaginatorInterface;

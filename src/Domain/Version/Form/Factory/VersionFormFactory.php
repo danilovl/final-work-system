@@ -13,7 +13,10 @@
 namespace App\Domain\Version\Form\Factory;
 
 use App\Application\Constant\ControllerMethodConstant;
-use App\Infrastructure\Exception\{ConstantNotFoundException, RuntimeException};
+use App\Infrastructure\Exception\{
+    ConstantNotFoundException,
+    RuntimeException
+};
 use App\Domain\Media\Entity\Media;
 use App\Domain\Media\Model\MediaModel;
 use App\Domain\Version\Form\VersionForm;
@@ -26,7 +29,10 @@ use Symfony\Component\Form\{
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\RouterInterface;
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\MediaMimeType\Bus\Query\MediaMimeTypeList\{GetMediaMimeTypeListQuery, GetMediaMimeTypeListQueryResult};
+use App\Domain\MediaMimeType\Bus\Query\MediaMimeTypeList\{
+    GetMediaMimeTypeListQuery,
+    GetMediaMimeTypeListQueryResult
+};
 
 class VersionFormFactory
 {
@@ -64,10 +70,11 @@ class VersionFormFactory
                     throw new RuntimeException('Work must not be null for edit ajax');
                 }
 
+                $action = $this->router->generate('version_create_ajax', [
+                    'id' => $this->hashidsService->encode($work->getId())
+                ]);
                 $parameters = array_merge($parameters, [
-                    'action' => $this->router->generate('version_create_ajax', [
-                        'id' => $this->hashidsService->encode($work->getId())
-                    ]),
+                    'action' => $action,
                     'method' => Request::METHOD_POST,
                     'uploadMedia' => true
                 ]);
@@ -78,11 +85,12 @@ class VersionFormFactory
                     throw new RuntimeException('Work and media must not be null for edit ajax');
                 }
 
+                $action = $this->router->generate('version_edit_ajax', [
+                    'id_work' => $this->hashidsService->encode($work->getId()),
+                    'id_media' => $this->hashidsService->encode($media->getId())
+                ]);
                 $parameters = array_merge($parameters, [
-                    'action' => $this->router->generate('version_edit_ajax', [
-                        'id_work' => $this->hashidsService->encode($work->getId()),
-                        'id_media' => $this->hashidsService->encode($media->getId())
-                    ]),
+                    'action' => $action,
                     'method' => Request::METHOD_POST
                 ]);
 

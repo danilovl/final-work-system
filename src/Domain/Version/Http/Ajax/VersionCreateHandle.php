@@ -14,8 +14,14 @@ namespace App\Domain\Version\Http\Ajax;
 
 use App\Infrastructure\Constant\AjaxJsonTypeConstant;
 use App\Application\Helper\FormValidationMessageHelper;
-use App\Infrastructure\Interfaces\Bus\{CommandBusInterface, QueryBusInterface};
-use App\Domain\MediaMimeType\Bus\Query\MediaMimeTypeList\{GetMediaMimeTypeListQuery, GetMediaMimeTypeListQueryResult};
+use App\Infrastructure\Interfaces\Bus\{
+    CommandBusInterface,
+    QueryBusInterface
+};
+use App\Domain\MediaMimeType\Bus\Query\MediaMimeTypeList\{
+    GetMediaMimeTypeListQuery,
+    GetMediaMimeTypeListQueryResult
+};
 use App\Domain\Version\Bus\Command\CreateVersion\CreateVersionCommand;
 use App\Infrastructure\Service\{
     EntityManagerService,
