@@ -19,7 +19,5 @@ readonly class GetMediaMimeTypeListQueryResult
     /**
      * @param MediaMimeType[]|string[] $mediaMimeTypes
      */
-    public function __construct(
-        public array $mediaMimeTypes
-    ) {}
+    public function __construct(public array $mediaMimeTypes) {}
 }

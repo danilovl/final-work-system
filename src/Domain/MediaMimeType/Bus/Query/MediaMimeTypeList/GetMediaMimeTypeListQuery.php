@@ -18,9 +18,7 @@ use Symfony\Component\Messenger\Attribute\AsMessage;
 #[AsMessage('sync')]
 readonly class GetMediaMimeTypeListQuery implements QueryInterface
 {
-    private function __construct(
-        public bool $onlyKey
-    ) {}
+    private function __construct(public bool $onlyKey) {}
 
     public static function create(bool $onlyKey): self
     {

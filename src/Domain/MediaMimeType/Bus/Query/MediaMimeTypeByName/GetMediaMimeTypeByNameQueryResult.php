@@ -16,7 +16,5 @@ use App\Domain\MediaMimeType\Entity\MediaMimeType;
 
 readonly class GetMediaMimeTypeByNameQueryResult
 {
-    public function __construct(
-        public ?MediaMimeType $mediaMimeType
-    ) {}
+    public function __construct(public ?MediaMimeType $mediaMimeType) {}
 }
