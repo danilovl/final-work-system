@@ -16,7 +16,5 @@ use App\Domain\SystemEventType\Entity\SystemEventType;
 
 readonly class GetSystemEventTypeQueryResult
 {
-    public function __construct(
-        public SystemEventType $systemEventType
-    ) {}
+    public function __construct(public SystemEventType $systemEventType) {}
 }
