@@ -30,14 +30,18 @@ use Symfony\Component\HttpFoundation\{
     Request,
     JsonResponse
 };
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 #[OA\Tag(name: 'User')]
 readonly class UserController
 {
     public function __construct(
         private AuthorizationCheckerService $authorizationCheckerService,
+        #[Lazy]
         private UserDetailHandle $userDetailHandle,
+        #[Lazy]
         private UserListHandle $userListHandle,
+        #[Lazy]
         private UserSearchHandle $userSearchHandle
     ) {}
 

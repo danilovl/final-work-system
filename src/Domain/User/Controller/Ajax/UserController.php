@@ -21,11 +21,14 @@ use Symfony\Component\HttpFoundation\{
     JsonResponse,
     Request
 };
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 readonly class UserController
 {
     public function __construct(
+        #[Lazy]
         private UserCreateHandle $userCreateHandle,
+        #[Lazy]
         private UserEditHandle $userEditHandle
     ) {}
 
