@@ -18,7 +18,10 @@ use App\Domain\EmailNotification\Provider\{
     EmailNotificationAddToQueueProvider,
     EmailNotificationEnableMessengerProvider
 };
-use App\Infrastructure\Interfaces\Bus\{QueryBusInterface, QueryInterface};
+use App\Infrastructure\Interfaces\Bus\{
+    QueryBusInterface,
+    QueryInterface
+};
 use App\Domain\Work\Bus\Query\ActiveAuthors\{
     GetActiveAuthorsQuery,
     GetActiveAuthorsQueryResult
@@ -29,9 +32,9 @@ use App\Domain\Work\Bus\Query\WorkUsers\{
 };
 use App\Domain\Work\Service\WorkService;
 use App\Infrastructure\Service\{
-    TranslatorService
+    TranslatorService,
+    TwigRenderService
 };
-use App\Infrastructure\Service\TwigRenderService;
 use Danilovl\ParameterBundle\Interfaces\ParameterServiceInterface;
 use Danilovl\ParameterBundle\Service\ParameterService;
 use Generator;
@@ -126,14 +129,15 @@ abstract class AbstractBaseEmailNotificationSubscriber extends TestCase
             ->method('dispatch')
             ->willReturn($envelope);
 
-        $parameterBug = new ParameterBag([
+        $parameters = [
             'email_notification' => [
                 'sender' => 'test@example.com',
                 'default_locale' => 'en',
                 'sure_exist_template_locale' => 'en',
                 'translator_domain' => 'email_notification'
             ]
-        ]);
+        ];
+        $parameterBug = new ParameterBag($parameters);
         $this->parameterService = new ParameterService($parameterBug);
 
         $this->isEmailNotificationAddToQueueProvider = true;

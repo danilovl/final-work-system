@@ -59,16 +59,6 @@ class UserEventDispatcherTest extends TestCase
         $this->asyncService->call();
     }
 
-    private function createReturnCallback(array $expectEvents, array $expectNames): Closure
-    {
-        return function (UserGenericEvent $event, string $eventName) use ($expectEvents, $expectNames): UserGenericEvent {
-            $this->assertTrue(in_array(get_class($event), $expectEvents, true));
-            $this->assertTrue(in_array($eventName, $expectNames, true));
-
-            return $event;
-        };
-    }
-
     public static function provideDispatchCases(): Generator
     {
         yield ['onUserCreate', 1,
@@ -88,5 +78,15 @@ class UserEventDispatcherTest extends TestCase
                 Events::USER_EDIT
             ]
         ];
+    }
+
+    private function createReturnCallback(array $expectEvents, array $expectNames): Closure
+    {
+        return function (UserGenericEvent $event, string $eventName) use ($expectEvents, $expectNames): UserGenericEvent {
+            $this->assertTrue(in_array(get_class($event), $expectEvents, true));
+            $this->assertTrue(in_array($eventName, $expectNames, true));
+
+            return $event;
+        };
     }
 }

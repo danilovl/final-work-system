@@ -24,7 +24,7 @@ use App\Domain\EmailNotification\Messenger\{
 use App\Domain\EmailNotification\Provider\EmailNotificationSendProvider;
 use App\Domain\EmailNotification\Service\SendEmailNotificationService;
 use App\Infrastructure\Service\EntityManagerService;
-use PHPUnit\Framework\MockObject\{MockObject};
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
 class EmailNotificationHandlerTest extends TestCase
@@ -137,7 +137,8 @@ class EmailNotificationHandlerTest extends TestCase
             ->expects($this->never())
             ->method('flush');
 
-        $this->expectOutputString('Failed send email to test@example.com. ' . PHP_EOL);
+        $expectedOutput = 'Failed send email to test@example.com. ' . PHP_EOL;
+        $this->expectOutputString($expectedOutput);
         $this->emailNotificationHandler->__invoke($this->emailNotificationMessage);
     }
 

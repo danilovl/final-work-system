@@ -13,7 +13,10 @@
 namespace App\Tests\Unit\Domain\Work\Service;
 
 use App\Domain\User\Entity\User;
-use App\Domain\Work\Service\{UserWorkService, WorkListService};
+use App\Domain\Work\Service\{
+    UserWorkService,
+    WorkListService
+};
 use App\Domain\Work\Constant\WorkUserTypeConstant;
 use App\Domain\Work\Entity\Work;
 use App\Domain\Work\Facade\WorkFacade;

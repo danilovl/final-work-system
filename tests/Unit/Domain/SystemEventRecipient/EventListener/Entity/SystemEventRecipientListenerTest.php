@@ -30,11 +30,14 @@ class SystemEventRecipientListenerTest extends TestCase
         $recipient = new SystemEventRecipient;
         $recipient->setRecipient($user);
 
+        $recipientId = $recipient->getRecipient()->getId();
+        $cacheKey = sprintf(CacheKeyConstant::HOME_PAGE_USER_PAGINATOR->value, $recipientId);
+
         $cacheEventDispatcherService = $this->createMock(CacheEventDispatcher::class);
         $cacheEventDispatcherService
             ->expects($this->once())
             ->method('onClearCacheKey')
-            ->with(sprintf(CacheKeyConstant::HOME_PAGE_USER_PAGINATOR->value, $recipient->getRecipient()->getId()));
+            ->with($cacheKey);
 
         $userCacheEventDispatcher = $this->createMock(UserCacheEventDispatcher::class);
         $userCacheEventDispatcher

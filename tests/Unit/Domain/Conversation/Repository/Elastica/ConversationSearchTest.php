@@ -32,8 +32,8 @@ class ConversationSearchTest extends TestCase
     /**
      * @param int[] $conversationIds
      */
-    #[DataProvider('provideCreateQueryGetIdsByParticipantAndSearchCases')]
-    public function testCreateQueryGetIdsByParticipantAndSearch(
+    #[DataProvider('provideCreateQueryIdsByParticipantCases')]
+    public function testCreateQueryIdsByParticipant(
         User $user,
         array $conversationIds,
         string $search,
@@ -44,7 +44,7 @@ class ConversationSearchTest extends TestCase
         $this->assertEquals($expectedQuery, $result);
     }
 
-    public static function provideCreateQueryGetIdsByParticipantAndSearchCases(): Generator
+    public static function provideCreateQueryIdsByParticipantCases(): Generator
     {
         foreach (['test' => 'test', 'Práce' => 'prace'] as $search => $expectedSearch) {
             $user = new User;

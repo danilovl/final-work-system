@@ -12,7 +12,10 @@
 
 namespace App\Tests\Unit\Domain\Widget\WidgetItem;
 
-use App\Infrastructure\Interfaces\Bus\{QueryBusInterface, QueryInterface};
+use App\Infrastructure\Interfaces\Bus\{
+    QueryBusInterface,
+    QueryInterface
+};
 use App\Domain\ConversationMessage\Bus\Query\TotalUnreadMessagesByUser\{
     GetTotalUnreadMessagesByUserQuery,
     GetTotalUnreadMessagesByUserQueryResult

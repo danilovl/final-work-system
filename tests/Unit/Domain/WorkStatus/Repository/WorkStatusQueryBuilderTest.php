@@ -39,6 +39,20 @@ class WorkStatusQueryBuilderTest extends TestCase
         $this->assertStringContainsString($expectedWhere, $queryBuilder->getDQL());
     }
 
+    public function testGroupByUserIdAndName(): void
+    {
+        $queryBuilder = $this->createQueryBuilder();
+
+        new WorkStatusQueryBuilder($queryBuilder)
+            ->selectUserIdNameAndCount(WorkUserTypeConstant::AUTHOR->value)
+            ->groupByUserIdAndName();
+
+        $dql = $queryBuilder->getDQL();
+
+        $this->assertStringContainsString('IDENTITY(work.author) AS userId', $dql);
+        $this->assertStringContainsString('GROUP BY userId, work_status.name', $dql);
+    }
+
     public static function provideUsersAreBoundByIdCases(): Generator
     {
         yield 'author' => [
@@ -55,20 +69,6 @@ class WorkStatusQueryBuilderTest extends TestCase
             'type' => WorkUserTypeConstant::CONSULTANT->value,
             'expectedWhere' => 'consultant.id IN(:userIds)'
         ];
-    }
-
-    public function testGroupByUserIdAndName(): void
-    {
-        $queryBuilder = $this->createQueryBuilder();
-
-        new WorkStatusQueryBuilder($queryBuilder)
-            ->selectUserIdNameAndCount(WorkUserTypeConstant::AUTHOR->value)
-            ->groupByUserIdAndName();
-
-        $dql = $queryBuilder->getDQL();
-
-        $this->assertStringContainsString('IDENTITY(work.author) AS userId', $dql);
-        $this->assertStringContainsString('GROUP BY userId, work_status.name', $dql);
     }
 
     private function createQueryBuilder(): QueryBuilder

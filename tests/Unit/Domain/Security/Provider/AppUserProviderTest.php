@@ -14,7 +14,10 @@ namespace App\Tests\Unit\Domain\Security\Provider;
 
 use App\Domain\Security\Provider\AppUserProvider;
 use App\Domain\User\Entity\User;
-use App\Infrastructure\Interfaces\Bus\{QueryBusInterface, QueryInterface};
+use App\Infrastructure\Interfaces\Bus\{
+    QueryBusInterface,
+    QueryInterface
+};
 use App\Domain\User\Bus\Query\UserByUsername\{
     GetUserByUsernameQuery,
     GetUserByUsernameQueryResult

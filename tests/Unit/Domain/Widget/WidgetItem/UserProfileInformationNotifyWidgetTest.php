@@ -16,9 +16,9 @@ use App\Domain\User\Entity\User;
 use App\Domain\User\Service\UserService;
 use App\Domain\Widget\WidgetItem\UserProfileInformationNotifyWidget;
 use App\Infrastructure\Service\{
-    TranslatorService
+    TranslatorService,
+    TwigRenderService
 };
-use App\Infrastructure\Service\TwigRenderService;
 use Danilovl\ParameterBundle\Interfaces\ParameterServiceInterface;
 use PHPUnit\Framework\TestCase;
 

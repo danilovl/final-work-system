@@ -31,8 +31,8 @@ class ElasticaCascadeRemoveListenerTest extends TestCase
      * @param array<int, int[]> $conversationMessageIds
      * @param array<string, string[]> $expected
      */
-    #[DataProvider('provideDependentDocumentsAreDeletedAfterFlushCases')]
-    public function testDependentDocumentsAreDeletedAfterFlush(
+    #[DataProvider('provideDependentDocumentsDeletedOnFlushCases')]
+    public function testDependentDocumentsDeletedOnFlush(
         object $entity,
         array $taskIds,
         array $conversationMessageIds,
@@ -50,7 +50,8 @@ class ElasticaCascadeRemoveListenerTest extends TestCase
             conversationMessageIds: $conversationMessageIds
         );
 
-        $listener->preRemove(new PreRemoveEventArgs($entity, $entityManager));
+        $preRemoveEventArgs = new PreRemoveEventArgs($entity, $entityManager);
+        $listener->preRemove($preRemoveEventArgs);
 
         $this->assertSame([], $deleted);
 
@@ -60,7 +61,7 @@ class ElasticaCascadeRemoveListenerTest extends TestCase
         $this->assertSame($expected, $deleted);
     }
 
-    public static function provideDependentDocumentsAreDeletedAfterFlushCases(): Generator
+    public static function provideDependentDocumentsDeletedOnFlushCases(): Generator
     {
         yield 'work removes its tasks, conversations and their messages' => [
             'entity' => self::createWork(1),

@@ -116,8 +116,9 @@ class WorkServiceTest extends TestCase
     public function testGetDeadlineDays(): void
     {
         $deadline = new DateTimeImmutable;
-        $diff = (int) ($deadline)->diff(new DateTimeImmutable)->format('%a');
-        $dayCount = $deadline->diff(new DateTimeImmutable)->invert ? $diff : -$diff;
+        $interval = $deadline->diff(new DateTimeImmutable);
+        $diff = (int) $interval->format('%a');
+        $dayCount = $interval->invert ? $diff : -$diff;
 
         $this->work->setDeadline($deadline);
         $deadlineDays = $this->workService->getDeadlineDays($this->work);

@@ -27,11 +27,6 @@ use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
 
 class EventScheduleTemplateTimeValidatorTest extends ConstraintValidatorTestCase
 {
-    protected function createValidator(): EventScheduleTemplateTimeValidator
-    {
-        return new EventScheduleTemplateTimeValidator;
-    }
-
     public function testNullIsValid(): void
     {
         $this->validator->validate(null, new EventScheduleTemplateTime);
@@ -122,6 +117,11 @@ class EventScheduleTemplateTimeValidatorTest extends ConstraintValidatorTestCase
             ->assertRaised();
     }
 
+    protected function createValidator(): EventScheduleTemplateTimeValidator
+    {
+        return new EventScheduleTemplateTimeValidator;
+    }
+
     private function createModel(
         EventTypeConstant $type,
         string $start,
@@ -137,8 +137,10 @@ class EventScheduleTemplateTimeValidatorTest extends ConstraintValidatorTestCase
         $model->day = 1;
         $model->name = $name;
         $model->address = $address;
-        $model->start = new DateTimeImmutable('1970-01-01 ' . $start);
-        $model->end = new DateTimeImmutable('1970-01-01 ' . $end);
+        $startDateTime = '1970-01-01 ' . $start;
+        $endDateTime = '1970-01-01 ' . $end;
+        $model->start = new DateTimeImmutable($startDateTime);
+        $model->end = new DateTimeImmutable($endDateTime);
 
         return $model;
     }

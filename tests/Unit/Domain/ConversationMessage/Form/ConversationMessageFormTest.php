@@ -29,18 +29,6 @@ class ConversationMessageFormTest extends TypeTestCase
 {
     use ValidatorExtensionTrait;
 
-    private function getUserMock(): MockObject
-    {
-        $user = $this->getMockBuilder(User::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-
-        $user->method('getMessageHeaderFooter')
-            ->willReturn('');
-
-        return $user;
-    }
-
     #[AllowMockObjectsWithoutExpectations]
     #[DataProvider('provideSubmitValidDataCases')]
     public function testSubmitValidData(
@@ -51,9 +39,10 @@ class ConversationMessageFormTest extends TypeTestCase
         $conversationMessageModel->conversation = $this->createStub(Conversation::class);
         $conversationMessageModel->owner = $this->createStub(User::class);
 
-        $form = $this->factory->create(ConversationMessageForm::class, $conversationMessageModel, [
+        $options = [
             'user' => $this->getUserMock()
-        ]);
+        ];
+        $form = $this->factory->create(ConversationMessageForm::class, $conversationMessageModel, $options);
 
         $form->submit($data);
 
@@ -65,5 +54,17 @@ class ConversationMessageFormTest extends TypeTestCase
     {
         yield [['content' => 'text'], true];
         yield [['content' => null], true];
+    }
+
+    private function getUserMock(): MockObject
+    {
+        $user = $this->getMockBuilder(User::class)
+            ->disableOriginalConstructor()
+            ->getMock();
+
+        $user->method('getMessageHeaderFooter')
+            ->willReturn('');
+
+        return $user;
     }
 }

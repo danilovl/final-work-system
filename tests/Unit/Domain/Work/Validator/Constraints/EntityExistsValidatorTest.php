@@ -43,11 +43,6 @@ class EntityExistsValidatorTest extends ConstraintValidatorTestCase
         parent::setUp();
     }
 
-    protected function createValidator(): EntityExistsValidator
-    {
-        return new EntityExistsValidator($this->entityManager);
-    }
-
     public function testUnexpectedTypeException(): void
     {
         $this->expectException(UnexpectedTypeException::class);
@@ -154,5 +149,10 @@ class EntityExistsValidatorTest extends ConstraintValidatorTestCase
             ->setParameter('{{ property }}', 'id')
             ->setParameter('{{ value }}', '1, 2')
             ->assertRaised();
+    }
+
+    protected function createValidator(): EntityExistsValidator
+    {
+        return new EntityExistsValidator($this->entityManager);
     }
 }

@@ -60,16 +60,6 @@ class WorkEventDispatcherTest extends TestCase
         $this->asyncService->call();
     }
 
-    private function createReturnCallback(array $expectEvents, array $expectNames): Closure
-    {
-        return function (WorkGenericEvent|UserGenericEvent $event, string $eventName) use ($expectEvents, $expectNames): WorkGenericEvent|UserGenericEvent {
-            $this->assertTrue(in_array(get_class($event), $expectEvents, true));
-            $this->assertTrue(in_array($eventName, $expectNames, true));
-
-            return $event;
-        };
-    }
-
     public static function provideDispatchCases(): Generator
     {
         yield ['onWorkCreate', 1,
@@ -102,5 +92,15 @@ class WorkEventDispatcherTest extends TestCase
                 Events::WORK_AUTHOR_EDIT
             ]
         ];
+    }
+
+    private function createReturnCallback(array $expectEvents, array $expectNames): Closure
+    {
+        return function (WorkGenericEvent|UserGenericEvent $event, string $eventName) use ($expectEvents, $expectNames): WorkGenericEvent|UserGenericEvent {
+            $this->assertTrue(in_array(get_class($event), $expectEvents, true));
+            $this->assertTrue(in_array($eventName, $expectNames, true));
+
+            return $event;
+        };
     }
 }

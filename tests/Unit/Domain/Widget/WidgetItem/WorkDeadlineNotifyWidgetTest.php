@@ -20,9 +20,9 @@ use App\Domain\Widget\WidgetItem\WorkDeadlineNotifyWidget;
 use App\Domain\Work\Entity\Work;
 use App\Domain\Work\Bus\Query\WorksByAuthorStatus\GetWorksByAuthorStatusQueryResult;
 use App\Infrastructure\Service\{
-    TranslatorService
+    TranslatorService,
+    TwigRenderService
 };
-use App\Infrastructure\Service\TwigRenderService;
 use Danilovl\ParameterBundle\Interfaces\ParameterServiceInterface;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;

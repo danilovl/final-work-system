@@ -24,23 +24,6 @@ use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
 
 class ConversationMessageNameValidatorTest extends ConstraintValidatorTestCase
 {
-    protected function createValidator(): ConversationMessageNameValidator
-    {
-        return new ConversationMessageNameValidator;
-    }
-
-    private function getFormMock(array $data): FormInterface
-    {
-        $conversationComposeMessageModel = new ConversationComposeMessageModel;
-        $conversationComposeMessageModel->conversation = $data['conversation'];
-
-        $mockObject = $this->createStub(FormInterface::class);
-        $mockObject->method('getData')
-            ->willReturn($conversationComposeMessageModel);
-
-        return $mockObject;
-    }
-
     #[DataProvider('provideIsValidCases')]
     public function testIsValid(?string $value, array $data): void
     {
@@ -73,5 +56,22 @@ class ConversationMessageNameValidatorTest extends ConstraintValidatorTestCase
     {
         yield ['', ['conversation' => [1, 2]]];
         yield [null, ['conversation' => [1, 2, 3]]];
+    }
+
+    protected function createValidator(): ConversationMessageNameValidator
+    {
+        return new ConversationMessageNameValidator;
+    }
+
+    private function getFormMock(array $data): FormInterface
+    {
+        $conversationComposeMessageModel = new ConversationComposeMessageModel;
+        $conversationComposeMessageModel->conversation = $data['conversation'];
+
+        $mockObject = $this->createStub(FormInterface::class);
+        $mockObject->method('getData')
+            ->willReturn($conversationComposeMessageModel);
+
+        return $mockObject;
     }
 }

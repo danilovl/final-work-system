@@ -77,7 +77,7 @@ class BaseEmailNotificationSubscriberTest extends AbstractBaseEmailNotificationS
         $this->baseEmailNotificationSubscriber->addEmailNotificationToQueue($emailNotificationMessage);
     }
 
-    public function testAddEmailNotificationToQueueUserNoEnable(): void
+    public function testAddNotificationUserNotEnabled(): void
     {
         $this->bus
             ->expects($this->never())
@@ -96,7 +96,7 @@ class BaseEmailNotificationSubscriberTest extends AbstractBaseEmailNotificationS
         $this->baseEmailNotificationSubscriber->addEmailNotificationToQueue($this->emailNotificationMessage);
     }
 
-    public function testAddEmailNotificationToQueueEnableMessenger(): void
+    public function testAddNotificationEnableMessenger(): void
     {
         $this->expectNotToPerformAssertions();
 

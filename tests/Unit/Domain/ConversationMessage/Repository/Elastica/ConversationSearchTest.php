@@ -32,8 +32,8 @@ class ConversationSearchTest extends TestCase
         $this->conversationMessageSearch = new ConversationMessageSearch($transformedFinder, $index);
     }
 
-    #[DataProvider('provideCreateQueryGetMessageIdsByConversationAndSearchCases')]
-    public function testCreateQueryGetMessageIdsByConversationAndSearch(
+    #[DataProvider('provideCreateQueryMessageIdsCases')]
+    public function testCreateQueryMessageIds(
         Conversation $conversation,
         string $search,
         array $expectedQuery
@@ -43,8 +43,8 @@ class ConversationSearchTest extends TestCase
         $this->assertEquals($expectedQuery, $result);
     }
 
-    #[DataProvider('provideCreateQueryGetConversationIdsByParticipantAndSearchCases')]
-    public function testCreateQueryGetConversationIdsByParticipantAndSearch(
+    #[DataProvider('provideCreateQueryConversationIdsCases')]
+    public function testCreateQueryConversationIds(
         User $user,
         string $search,
         array $expectedQuery
@@ -54,7 +54,7 @@ class ConversationSearchTest extends TestCase
         $this->assertEquals($expectedQuery, $result);
     }
 
-    public static function provideCreateQueryGetMessageIdsByConversationAndSearchCases(): Generator
+    public static function provideCreateQueryMessageIdsCases(): Generator
     {
         foreach (['test' => 'test', 'Zpráva' => 'zprava'] as $search => $expectedSearch) {
             $conversation = new Conversation;
@@ -79,7 +79,7 @@ class ConversationSearchTest extends TestCase
         }
     }
 
-    public static function provideCreateQueryGetConversationIdsByParticipantAndSearchCases(): Generator
+    public static function provideCreateQueryConversationIdsCases(): Generator
     {
         foreach (['test' => 'test', 'Zpráva' => 'zprava'] as $search => $expectedSearch) {
             $user = new User;

@@ -12,7 +12,10 @@
 
 namespace App\Tests\Unit\Domain\SystemEvent\Service;
 
-use App\Infrastructure\Interfaces\Bus\{QueryBusInterface, QueryInterface};
+use App\Infrastructure\Interfaces\Bus\{
+    QueryBusInterface,
+    QueryInterface
+};
 use App\Domain\ConversationMessage\Bus\Query\TotalUnreadMessagesByUser\{
     GetTotalUnreadMessagesByUserQuery,
     GetTotalUnreadMessagesByUserQueryResult
@@ -176,7 +179,8 @@ class HomeDashboardServiceTest extends TestCase
     {
         $work = new Work;
         $work->setId($id);
-        $work->setTitle('Work ' . $id);
+        $title = 'Work ' . $id;
+        $work->setTitle($title);
         $work->setDeadline(new DateTimeImmutable($deadline));
 
         return $work;

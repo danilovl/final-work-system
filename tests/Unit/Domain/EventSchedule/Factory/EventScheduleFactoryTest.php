@@ -60,7 +60,7 @@ class EventScheduleFactoryTest extends TestCase
         $this->assertSame('First', $templates[0]->getName());
     }
 
-    public function testExistingTemplatesAreUpdatedAddedAndRemoved(): void
+    public function testExistingTemplatesAreSynced(): void
     {
         $eventSchedule = new EventSchedule;
         $kept = $this->createTemplate(1, 'Kept');

@@ -43,22 +43,6 @@ class WorkCategoryOwnerValidatorTest extends ConstraintValidatorTestCase
         parent::setUp();
     }
 
-    protected function createValidator(): WorkCategoryOwnerValidator
-    {
-        return new WorkCategoryOwnerValidator(
-            $this->workCategoryFacade,
-            $this->userService
-        );
-    }
-
-    private function createWorkCategory(int $id): WorkCategory
-    {
-        $workCategory = new WorkCategory;
-        $workCategory->setId($id);
-
-        return $workCategory;
-    }
-
     public function testNullIsValid(): void
     {
         $this->validator->validate(null, new WorkCategoryOwner);
@@ -95,13 +79,15 @@ class WorkCategoryOwnerValidatorTest extends ConstraintValidatorTestCase
             ->method('getUser')
             ->willReturn($this->user);
 
+        $workCategories = [
+            $this->createWorkCategory(38),
+            $this->createWorkCategory(39)
+        ];
+
         $this->workCategoryFacade->expects($this->once())
             ->method('findByOwnerAndIds')
             ->with($this->user, [38, 39])
-            ->willReturn([
-                $this->createWorkCategory(38),
-                $this->createWorkCategory(39)
-            ]);
+            ->willReturn($workCategories);
 
         $this->validator->validate([38, 39], new WorkCategoryOwner);
 
@@ -114,13 +100,15 @@ class WorkCategoryOwnerValidatorTest extends ConstraintValidatorTestCase
             ->method('getUser')
             ->willReturn($this->user);
 
+        $workCategories = [
+            $this->createWorkCategory(38),
+            $this->createWorkCategory(39)
+        ];
+
         $this->workCategoryFacade->expects($this->once())
             ->method('findByOwnerAndIds')
             ->with($this->user, [39, 38])
-            ->willReturn([
-                $this->createWorkCategory(38),
-                $this->createWorkCategory(39)
-            ]);
+            ->willReturn($workCategories);
 
         $this->validator->validate([39, 38], new WorkCategoryOwner);
 
@@ -150,16 +138,34 @@ class WorkCategoryOwnerValidatorTest extends ConstraintValidatorTestCase
             ->method('getUser')
             ->willReturn($this->user);
 
+        $workCategories = [
+            $this->createWorkCategory(38)
+        ];
+
         $this->workCategoryFacade->expects($this->once())
             ->method('findByOwnerAndIds')
             ->with($this->user, [38, 39])
-            ->willReturn([
-                $this->createWorkCategory(38)
-            ]);
+            ->willReturn($workCategories);
 
         $constraint = new WorkCategoryOwner;
         $this->validator->validate([38, 39], $constraint);
 
         $this->buildViolation($constraint->message)->assertRaised();
+    }
+
+    protected function createValidator(): WorkCategoryOwnerValidator
+    {
+        return new WorkCategoryOwnerValidator(
+            $this->workCategoryFacade,
+            $this->userService
+        );
+    }
+
+    private function createWorkCategory(int $id): WorkCategory
+    {
+        $workCategory = new WorkCategory;
+        $workCategory->setId($id);
+
+        return $workCategory;
     }
 }

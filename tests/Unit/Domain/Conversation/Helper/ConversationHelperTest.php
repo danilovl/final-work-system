@@ -45,6 +45,21 @@ class ConversationHelperTest extends TestCase
         $this->assertSame($expectedRecipientId, $recipient?->getId());
     }
 
+    public function testGetRecipientTooManyParticipants(): void
+    {
+        $conversation = $this->createConversation(
+            type: ConversationTypeConstant::WORK->value,
+            participantIds: [1, 2, 3]
+        );
+
+        $this->expectException(LogicException::class);
+
+        ConversationHelper::getRecipient(
+            conversation: $conversation,
+            user: $this->createUser(1)
+        );
+    }
+
     public static function provideGetRecipientCases(): Generator
     {
         yield 'work conversation returns other participant' => [
@@ -74,21 +89,6 @@ class ConversationHelperTest extends TestCase
             'userId' => 1,
             'expectedRecipientId' => null
         ];
-    }
-
-    public function testGetRecipientThrowsOnMoreThanTwoParticipants(): void
-    {
-        $conversation = $this->createConversation(
-            type: ConversationTypeConstant::WORK->value,
-            participantIds: [1, 2, 3]
-        );
-
-        $this->expectException(LogicException::class);
-
-        ConversationHelper::getRecipient(
-            conversation: $conversation,
-            user: $this->createUser(1)
-        );
     }
 
     /**

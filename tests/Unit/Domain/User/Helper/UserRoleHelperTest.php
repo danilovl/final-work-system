@@ -24,10 +24,11 @@ class UserRoleHelperTest extends TestCase
     protected function setUp(): void
     {
         $this->user = new User;
-        $this->user->setRoles([
+        $roles = [
             UserRoleConstant::ADMIN->value,
             UserRoleConstant::SUPERVISOR->value,
-        ]);
+        ];
+        $this->user->setRoles($roles);
     }
 
     public function testIsAuthorSupervisorOpponentConsultant(): void

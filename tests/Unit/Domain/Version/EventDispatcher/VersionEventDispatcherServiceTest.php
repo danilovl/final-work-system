@@ -59,16 +59,6 @@ class VersionEventDispatcherServiceTest extends TestCase
         $this->asyncService->call();
     }
 
-    private function createReturnCallback(array $expectEvents, array $expectNames): Closure
-    {
-        return function (VersionGenericEvent $event, string $eventName) use ($expectEvents, $expectNames): VersionGenericEvent {
-            $this->assertTrue(in_array(get_class($event), $expectEvents, true));
-            $this->assertTrue(in_array($eventName, $expectNames, true));
-
-            return $event;
-        };
-    }
-
     public static function provideDispatchCases(): Generator
     {
         yield ['onVersionCreate', 1,
@@ -88,5 +78,15 @@ class VersionEventDispatcherServiceTest extends TestCase
                 Events::WORK_VERSION_EDIT
             ]
         ];
+    }
+
+    private function createReturnCallback(array $expectEvents, array $expectNames): Closure
+    {
+        return function (VersionGenericEvent $event, string $eventName) use ($expectEvents, $expectNames): VersionGenericEvent {
+            $this->assertTrue(in_array(get_class($event), $expectEvents, true));
+            $this->assertTrue(in_array($eventName, $expectNames, true));
+
+            return $event;
+        };
     }
 }

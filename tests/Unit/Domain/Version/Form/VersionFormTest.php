@@ -27,15 +27,17 @@ class VersionFormTest extends TypeTestCase
     {
         $mediaModel = new MediaModel;
 
-        $form = $this->factory->create(VersionForm::class, $mediaModel, [
+        $options = [
             'mimeTypes' => ['image/png'],
             'uploadMedia' => true
-        ]);
+        ];
+        $form = $this->factory->create(VersionForm::class, $mediaModel, $options);
 
-        $form->submit([
+        $submittedData = [
             'name' => 'Test Name',
             'description' => 'Test Description'
-        ]);
+        ];
+        $form->submit($submittedData);
 
         $this->assertTrue($form->isSynchronized());
 
