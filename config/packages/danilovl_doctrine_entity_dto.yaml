@@ -1,6 +1,13 @@
 danilovl_doctrine_entity_dto:
   isEnableEntityDTO: true
   isEnableEntityRuntimeNameDTO: true
+  entityDTO:
+    - App\Domain\Conversation\Entity\Conversation
+    - App\Domain\ConversationMessage\Entity\ConversationMessage
+    - App\Domain\Event\Entity\Event
+    - App\Domain\Media\Entity\Media
+    - App\Domain\Task\Entity\Task
+    - App\Domain\User\Entity\User
 
-  isEnableScalarDTO: true
-  isAsScalarDTO: true
+  isEnableScalarDTO: false
+  isAsScalarDTO: false
