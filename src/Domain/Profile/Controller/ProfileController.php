@@ -27,15 +27,22 @@ use Symfony\Component\HttpFoundation\{
     RedirectResponse,
     BinaryFileResponse
 };
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 readonly class ProfileController
 {
     public function __construct(
+        #[Lazy]
         private ProfileShowHandle $profileShowHandle,
+        #[Lazy]
         private ProfileEditHandle $profileEditHandle,
+        #[Lazy]
         private ProfileChangeImageHandle $profileChangeImageHandle,
+        #[Lazy]
         private ProfileDeleteImageHandle $profileDeleteImageHandle,
+        #[Lazy]
         private ProfileChangePasswordHandle $profileChangePasswordHandle,
+        #[Lazy]
         private ProfileImageHandle $profileImageHandle
     ) {}
 

@@ -22,12 +22,15 @@ use Symfony\Component\HttpFoundation\{
     JsonResponse,
     BinaryFileResponse
 };
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 #[OA\Tag(name: 'User')]
 readonly class ProfileController
 {
     public function __construct(
+        #[Lazy]
         private ProfileImageHandle $profileImageHandle,
+        #[Lazy]
         private ProfileChangePasswordHandle $profileChangePasswordHandle
     ) {}
 
