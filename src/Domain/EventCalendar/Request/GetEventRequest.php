@@ -12,7 +12,10 @@
 
 namespace App\Domain\EventCalendar\Request;
 
-use App\Infrastructure\Constant\{DateFormatConstant, FlashTypeConstant};
+use App\Infrastructure\Constant\{
+    DateFormatConstant,
+    FlashTypeConstant
+};
 use App\Infrastructure\Helper\DateHelper;
 use App\Application\Request\AbstractAjaxJsonRequest;
 use App\Infrastructure\Service\TranslatorService;

@@ -33,7 +33,10 @@ use Symfony\Component\Routing\RouterInterface;
 use Webmozart\Assert\Assert;
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
 use App\Domain\Work\Bus\Query\UserWorks\UserWorksQueryTrait;
-use App\Domain\Event\Bus\Query\EventsByOwner\{GetEventsByOwnerQuery, GetEventsByOwnerQueryResult};
+use App\Domain\Event\Bus\Query\EventsByOwner\{
+    GetEventsByOwnerQuery,
+    GetEventsByOwnerQueryResult
+};
 
 class EventCalendarFacade
 {
@@ -185,7 +188,8 @@ class EventCalendarFacade
                                 continue;
                             }
                         } else {
-                            if (DateHelper::actualDay() > $supervisorAppointment->getStart()->format(DateFormatConstant::DATABASE->value)) {
+                            $appointmentStart = $supervisorAppointment->getStart()->format(DateFormatConstant::DATABASE->value);
+                            if (DateHelper::actualDay() > $appointmentStart) {
                                 continue;
                             }
                             $event['reservation_url'] = $this->router->generate('event_calendar_reservation_ajax', [

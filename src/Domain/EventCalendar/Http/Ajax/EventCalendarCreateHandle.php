@@ -22,7 +22,10 @@ use App\Infrastructure\Service\{
 };
 use App\Domain\Event\EventDispatcher\EventEventDispatcher;
 use App\Domain\EventCalendar\Facade\EventCalendarFacade;
-use App\Infrastructure\Interfaces\Bus\{CommandBusInterface, QueryBusInterface};
+use App\Infrastructure\Interfaces\Bus\{
+    CommandBusInterface,
+    QueryBusInterface
+};
 use App\Domain\Event\Bus\Command\CreateEvent\CreateEventCommand;
 use App\Domain\Event\Entity\Event;
 use App\Domain\Event\Form\EventForm;

@@ -27,7 +27,10 @@ use App\Domain\WorkStatus\Entity\WorkStatus;
 use App\Infrastructure\Service\EntityManagerService;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\EventType\Bus\Query\EventTypeList\{GetEventTypeListQuery, GetEventTypeListQueryResult};
+use App\Domain\EventType\Bus\Query\EventTypeList\{
+    GetEventTypeListQuery,
+    GetEventTypeListQueryResult
+};
 use App\Domain\Work\Bus\Query\UserWorks\UserWorksQueryTrait;
 
 readonly class EventCalendarManageCreateDataHandle

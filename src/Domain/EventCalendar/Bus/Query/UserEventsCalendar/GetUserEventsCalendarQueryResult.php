@@ -17,7 +17,5 @@ readonly class GetUserEventsCalendarQueryResult
     /**
      * @param array $events
      */
-    public function __construct(
-        public array $events
-    ) {}
+    public function __construct(public array $events) {}
 }
