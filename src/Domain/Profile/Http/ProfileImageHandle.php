@@ -18,7 +18,10 @@ use Symfony\Component\HttpFoundation\{
     BinaryFileResponse
 };
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\Media\Bus\Query\MediaFile\{GetMediaFileQuery, GetMediaFileQueryResult};
+use App\Domain\Media\Bus\Query\MediaFile\{
+    GetMediaFileQuery,
+    GetMediaFileQueryResult
+};
 
 readonly class ProfileImageHandle
 {

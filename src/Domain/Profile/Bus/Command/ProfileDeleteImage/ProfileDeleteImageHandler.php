@@ -17,9 +17,7 @@ use App\Infrastructure\Service\EntityManagerService;
 
 readonly class ProfileDeleteImageHandler implements CommandHandlerInterface
 {
-    public function __construct(
-        private EntityManagerService $entityManagerService
-    ) {}
+    public function __construct(private EntityManagerService $entityManagerService) {}
 
     public function __invoke(ProfileDeleteImageCommand $command): void
     {

@@ -14,7 +14,10 @@ namespace App\Domain\Profile\Bus\Command\ProfileCreateImageWebCamera;
 
 use App\Infrastructure\Exception\RuntimeException;
 use App\Application\Helper\FileHelper;
-use App\Infrastructure\Interfaces\Bus\{CommandBusInterface, CommandHandlerInterface};
+use App\Infrastructure\Interfaces\Bus\{
+    CommandBusInterface,
+    CommandHandlerInterface
+};
 use App\Application\Service\ResizeImageService;
 use App\Domain\Media\Bus\Command\SaveUserProfileImage\SaveUserProfileImageCommand;
 use App\Domain\Media\Entity\Media;
@@ -52,9 +55,11 @@ readonly class ProfileCreateImageWebCameraHandler implements CommandHandlerInter
             base64_decode($imageData)
         );
 
+        $originalName = sprintf('%s-%s.%s', 'web-camera-profile-image', uniqid(), $pngExtension);
+
         $uploadMedia = new UploadedFile(
             $tmpFilePath,
-            sprintf('%s-%s.%s', 'web-camera-profile-image', uniqid(), $pngExtension),
+            $originalName,
             MediaMimeTypeTypeConstant::PNG['mimeType'],
             null,
             true
