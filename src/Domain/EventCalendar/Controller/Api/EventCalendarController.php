@@ -37,16 +37,22 @@ use Symfony\Component\HttpKernel\Attribute\{
     MapRequestPayload
 };
 use OpenApi\Attributes as OA;
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 #[OA\Tag(name: 'EventCalendar')]
 readonly class EventCalendarController
 {
     public function __construct(
         private AuthorizationCheckerService $authorizationCheckerService,
+        #[Lazy]
         private EventCalendarGetEventHandle $eventCalendarGetEventHandle,
+        #[Lazy]
         private EventCalendarUserReservationWorksHandle $eventCalendarUserReservationWorksHandle,
+        #[Lazy]
         private EventCalendarUserReservationWorkHandle $eventCalendarUserReservationWorkHandle,
+        #[Lazy]
         private EventCalendarManageCreateDataHandle $eventCalendarManageCreateDataHandle,
+        #[Lazy]
         private EventCalendarManageCreateEventHandle $eventCalendarManageCreateEventHandle
     ) {}
 

@@ -31,16 +31,19 @@ use Symfony\Component\HttpFoundation\{
     Request,
     JsonResponse
 };
-use Symfony\Component\HttpKernel\Attribute\AsController;
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
-#[AsController]
 readonly class EventCalendarController
 {
     public function __construct(
         private AuthorizationCheckerService $authorizationCheckerService,
+        #[Lazy]
         private EventCalendarGetEventHandle $eventCalendarGetEventHandle,
+        #[Lazy]
         private EventCalendarCreateHandle $eventCalendarCreateHandle,
+        #[Lazy]
         private EventCalendarEventReservationHandle $eventCalendarEventReservationHandle,
+        #[Lazy]
         private EventCalendarEditHandle $eventCalendarEditHandle
     ) {}
 

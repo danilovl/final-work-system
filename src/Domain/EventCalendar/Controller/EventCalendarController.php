@@ -17,11 +17,14 @@ use App\Domain\EventCalendar\Http\{
     EventCalendarReservationHandle
 };
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 readonly class EventCalendarController
 {
     public function __construct(
+        #[Lazy]
         private EventCalendarReservationHandle $eventCalendarReservationHandle,
+        #[Lazy]
         private EventCalendarManageHandle $eventCalendarManageHandle
     ) {}
 
