@@ -19,7 +19,5 @@ readonly class GetEventParticipantsByUserEventQueryResult
     /**
      * @param EventParticipant[] $eventParticipants
      */
-    public function __construct(
-        public array $eventParticipants
-    ) {}
+    public function __construct(public array $eventParticipants) {}
 }
