@@ -42,7 +42,8 @@ class LoggableHandlerTest extends TestCase
             ->expects($this->once())
             ->method('persistAndFlush');
 
-        $this->expectOutputString('Success create log for class "" and username "". ' . PHP_EOL);
+        $expectedOutput = 'Success create log for class "" and username "". ' . PHP_EOL;
+        $this->expectOutputString($expectedOutput);
         $this->loggableHandler->__invoke($loggableMessage);
     }
 }

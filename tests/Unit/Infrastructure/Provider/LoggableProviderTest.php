@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 class LoggableProviderTest extends TestCase
 {
-    public function testIsEnableReturnsTrueWhenLoggableEnabled(): void
+    public function testIsEnableWhenLoggableEnabled(): void
     {
         $parameterServiceMock = $this->createMock(ParameterServiceInterface::class);
 
@@ -22,7 +22,7 @@ class LoggableProviderTest extends TestCase
         $this->assertTrue($loggableProvider->isEnable());
     }
 
-    public function testIsEnableReturnsFalseWhenLoggableDisabled(): void
+    public function testIsEnableWhenLoggableDisabled(): void
     {
         $parameterServiceMock = $this->createMock(ParameterServiceInterface::class);
 

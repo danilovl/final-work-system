@@ -41,9 +41,10 @@ class RequestListenerTest extends TestCase
         $this->seoPageService = $this->createMock(SeoPageService::class);
         $this->listener = new RequestListener($this->seoPageService);
 
-        $request = new Request(attributes: [
+        $attributes = [
             '_seo' => ['title' => 'test'],
-        ]);
+        ];
+        $request = new Request(attributes: $attributes);
 
         $event = new RequestEvent(
             $this->createStub(KernelInterface::class),
@@ -63,9 +64,10 @@ class RequestListenerTest extends TestCase
         $this->seoPageService = $this->createMock(SeoPageService::class);
         $this->listener = new RequestListener($this->seoPageService);
 
-        $request = new Request(attributes: [
+        $attributes = [
             '_seo' => ['title' => 'test'],
-        ]);
+        ];
+        $request = new Request(attributes: $attributes);
 
         $event = new RequestEvent(
             $this->createStub(KernelInterface::class),
@@ -85,9 +87,10 @@ class RequestListenerTest extends TestCase
         $this->seoPageService = $this->createMock(SeoPageService::class);
         $this->listener = new RequestListener($this->seoPageService);
 
-        $request = new Request(attributes: [
+        $attributes = [
             '_seo' => ['title' => 'test'],
-        ]);
+        ];
+        $request = new Request(attributes: $attributes);
 
         $event = new RequestEvent(
             $this->createStub(KernelInterface::class),

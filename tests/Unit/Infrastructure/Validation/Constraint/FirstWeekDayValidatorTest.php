@@ -28,20 +28,6 @@ class FirstWeekDayValidatorTest extends ConstraintValidatorTestCase
 {
     private const string MESSAGE = 'It is not first day of the week';
 
-    protected function createValidator(): FirstWeekDayValidator
-    {
-        return new FirstWeekDayValidator($this->getTransMock());
-    }
-
-    private function getTransMock(): TranslatorService
-    {
-        $translator = $this->createStub(TranslatorService::class);
-        $translator->method('trans')
-            ->willReturn(self::MESSAGE);
-
-        return $translator;
-    }
-
     #[DataProvider('provideValidateSuccessCases')]
     public function testValidateSuccess(string $startDate): void
     {
@@ -100,5 +86,19 @@ class FirstWeekDayValidatorTest extends ConstraintValidatorTestCase
         yield ['2019-02-14'];
         yield ['2019-03-21'];
         yield ['2019-04-11'];
+    }
+
+    protected function createValidator(): FirstWeekDayValidator
+    {
+        return new FirstWeekDayValidator($this->getTransMock());
+    }
+
+    private function getTransMock(): TranslatorService
+    {
+        $translator = $this->createStub(TranslatorService::class);
+        $translator->method('trans')
+            ->willReturn(self::MESSAGE);
+
+        return $translator;
     }
 }

@@ -221,7 +221,7 @@ class ApiExceptionListenerTest extends TestCase
         $this->logger = $this->createMock(LoggerInterface::class);
         $this->listener = new ApiExceptionListener('prod', $this->logger);
 
-        $violations = new ConstraintViolationList([
+        $violationItems = [
             new ConstraintViolation(
                 message: 'Error 1',
                 messageTemplate: null,
@@ -238,7 +238,8 @@ class ApiExceptionListenerTest extends TestCase
                 propertyPath: 'property2',
                 invalidValue: null
             )
-        ]);
+        ];
+        $violations = new ConstraintViolationList($violationItems);
 
         $validationException = new ValidationFailedException('Validation failed', $violations);
         $exception = new Exception(

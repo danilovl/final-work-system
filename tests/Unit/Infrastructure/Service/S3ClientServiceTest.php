@@ -70,32 +70,14 @@ class S3ClientServiceTest extends TestCase
         );
     }
 
-    public static function provideGetObjectCases(): Generator
-    {
-        yield 'into memory' => [
-            'saveAs' => null,
-            'expectedArgs' => [
-                'Bucket' => 'bucket',
-                'Key' => 'key'
-            ]
-        ];
-
-        yield 'into file' => [
-            'saveAs' => '/tmp/file',
-            'expectedArgs' => [
-                'Bucket' => 'bucket',
-                'Key' => 'key',
-                'SaveAs' => '/tmp/file'
-            ]
-        ];
-    }
-
     public function testGetObjectS3Exception(): void
     {
+        $exception = new S3Exception('message', new Command('name'));
+
         $this->s3Client
             ->expects($this->once())
             ->method('getObject')
-            ->willThrowException(new S3Exception('message', new Command('name')));
+            ->willThrowException($exception);
 
         $result = $this->s3ClientService->getObject('test', 'test');
 
@@ -136,7 +118,7 @@ class S3ClientServiceTest extends TestCase
         $this->assertTrue($isExistSecond);
     }
 
-    public function testDoesObjectExistUsesAppCacheBetweenRequests(): void
+    public function testDoesObjectExistUsesAppCache(): void
     {
         $this->s3Client
             ->expects($this->once())
@@ -196,19 +178,6 @@ class S3ClientServiceTest extends TestCase
         $this->assertTrue($isExistNextRequest);
     }
 
-    public static function provideDoesObjectExistCacheClearedCases(): Generator
-    {
-        yield 'put object' => [
-            'method' => 'putObject',
-            'arguments' => ['test', 'test', 'test']
-        ];
-
-        yield 'delete object' => [
-            'method' => 'deleteObject',
-            'arguments' => ['test', 'test']
-        ];
-    }
-
     public function testResetClearsRequestCache(): void
     {
         $this->s3Client
@@ -240,5 +209,38 @@ class S3ClientServiceTest extends TestCase
             ->method('deleteObject');
 
         $this->s3ClientService->deleteObject('test', 'test');
+    }
+
+    public static function provideGetObjectCases(): Generator
+    {
+        yield 'into memory' => [
+            'saveAs' => null,
+            'expectedArgs' => [
+                'Bucket' => 'bucket',
+                'Key' => 'key'
+            ]
+        ];
+
+        yield 'into file' => [
+            'saveAs' => '/tmp/file',
+            'expectedArgs' => [
+                'Bucket' => 'bucket',
+                'Key' => 'key',
+                'SaveAs' => '/tmp/file'
+            ]
+        ];
+    }
+
+    public static function provideDoesObjectExistCacheClearedCases(): Generator
+    {
+        yield 'put object' => [
+            'method' => 'putObject',
+            'arguments' => ['test', 'test', 'test']
+        ];
+
+        yield 'delete object' => [
+            'method' => 'deleteObject',
+            'arguments' => ['test', 'test']
+        ];
     }
 }

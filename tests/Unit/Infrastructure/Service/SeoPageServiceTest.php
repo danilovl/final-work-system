@@ -77,9 +77,10 @@ class SeoPageServiceTest extends TestCase
 
     public function testSetMetas(): void
     {
-        $this->seoPageService->setMetas([
+        $metas = [
             'name' => ['name' => 'meta']
-        ]);
+        ];
+        $this->seoPageService->setMetas($metas);
 
         $result = [
             'name' => ['name' => ['meta', []]]

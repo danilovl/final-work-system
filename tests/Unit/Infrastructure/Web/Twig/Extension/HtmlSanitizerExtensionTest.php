@@ -30,9 +30,10 @@ class HtmlSanitizerExtensionTest extends TestCase
     protected function setUp(): void
     {
         $config = new HtmlSanitizerConfig()->allowSafeElements();
-        $sanitizers = new ServiceLocator([
+        $factories = [
             'default' => static fn (): HtmlSanitizer => new HtmlSanitizer($config)
-        ]);
+        ];
+        $sanitizers = new ServiceLocator($factories);
 
         $this->extension = new HtmlSanitizerExtension(new BaseHtmlSanitizerExtension($sanitizers));
     }

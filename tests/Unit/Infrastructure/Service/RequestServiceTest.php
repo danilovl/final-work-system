@@ -12,7 +12,10 @@
 
 namespace App\Tests\Unit\Infrastructure\Service;
 
-use App\Infrastructure\Constant\{AjaxJsonTypeConstant, FlashTypeConstant};
+use App\Infrastructure\Constant\{
+    AjaxJsonTypeConstant,
+    FlashTypeConstant
+};
 use App\Infrastructure\Exception\ConstantNotFoundException;
 use App\Infrastructure\Service\{
     RequestService,

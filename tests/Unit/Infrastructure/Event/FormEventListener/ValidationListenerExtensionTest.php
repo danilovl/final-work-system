@@ -132,7 +132,7 @@ class ValidationListenerExtensionTest extends TestCase
         $this->simulatePostSubmitEvent($event);
     }
 
-    public function testOnPostSubmitWithInvalidFormAndCreateOperationType(): void
+    public function testOnPostSubmitInvalidCreate(): void
     {
         $this->requestFlashEventDispatcher = $this->createMock(RequestFlashEventDispatcher::class);
         $this->validationListenerExtension = new ValidationListenerExtension($this->requestFlashEventDispatcher);
@@ -169,7 +169,7 @@ class ValidationListenerExtensionTest extends TestCase
         $this->simulatePostSubmitEvent($event);
     }
 
-    public function testOnPostSubmitWithInvalidFormAndEditOperationType(): void
+    public function testOnPostSubmitInvalidEdit(): void
     {
         $this->requestFlashEventDispatcher = $this->createMock(RequestFlashEventDispatcher::class);
         $this->validationListenerExtension = new ValidationListenerExtension($this->requestFlashEventDispatcher);
@@ -206,7 +206,7 @@ class ValidationListenerExtensionTest extends TestCase
         $this->simulatePostSubmitEvent($event);
     }
 
-    public function testOnPostSubmitWithInvalidFormAndDeleteOperationType(): void
+    public function testOnPostSubmitInvalidDelete(): void
     {
         $this->requestFlashEventDispatcher = $this->createMock(RequestFlashEventDispatcher::class);
         $this->validationListenerExtension = new ValidationListenerExtension($this->requestFlashEventDispatcher);
@@ -243,7 +243,7 @@ class ValidationListenerExtensionTest extends TestCase
         $this->simulatePostSubmitEvent($event);
     }
 
-    public function testOnPostSubmitWithInvalidFormAndNoOperationTypeWithNullId(): void
+    public function testOnPostSubmitInvalidNoTypeNullId(): void
     {
         $this->requestFlashEventDispatcher = $this->createMock(RequestFlashEventDispatcher::class);
         $this->validationListenerExtension = new ValidationListenerExtension($this->requestFlashEventDispatcher);
@@ -287,7 +287,7 @@ class ValidationListenerExtensionTest extends TestCase
         $this->simulatePostSubmitEvent($event);
     }
 
-    public function testOnPostSubmitWithInvalidFormAndNoOperationTypeWithId(): void
+    public function testOnPostSubmitInvalidNoTypeWithId(): void
     {
         $this->requestFlashEventDispatcher = $this->createMock(RequestFlashEventDispatcher::class);
         $this->validationListenerExtension = new ValidationListenerExtension($this->requestFlashEventDispatcher);
@@ -331,7 +331,7 @@ class ValidationListenerExtensionTest extends TestCase
         $this->simulatePostSubmitEvent($event);
     }
 
-    public function testOnPostSubmitWithInvalidFormAndNoOperationTypeWithNonObjectData(): void
+    public function testOnPostSubmitInvalidNoTypeNonObject(): void
     {
         $this->requestFlashEventDispatcher = $this->createMock(RequestFlashEventDispatcher::class);
         $this->validationListenerExtension = new ValidationListenerExtension($this->requestFlashEventDispatcher);
