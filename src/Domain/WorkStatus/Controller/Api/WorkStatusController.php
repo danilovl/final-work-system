@@ -21,9 +21,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 #[OA\Tag(name: 'Work Status')]
 readonly class WorkStatusController
 {
-    public function __construct(
-        private WorkStatusListHandle $workStatusListHandle
-    ) {}
+    public function __construct(private WorkStatusListHandle $workStatusListHandle) {}
 
     #[OA\Get(
         path: '/api/key/work-statuses',

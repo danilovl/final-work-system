@@ -58,7 +58,8 @@ class WorkStatusQueryBuilder extends BaseQueryBuilder
 
     public function selectUserIdNameAndCount(string $type): self
     {
-        $this->queryBuilder->select(sprintf('IDENTITY(work.%s) AS userId, work_status.name, COUNT(work.id) as count', $type));
+        $select = sprintf('IDENTITY(work.%s) AS userId, work_status.name, COUNT(work.id) as count', $type);
+        $this->queryBuilder->select($select);
 
         return $this;
     }
@@ -68,9 +69,12 @@ class WorkStatusQueryBuilder extends BaseQueryBuilder
      */
     public function byUsersAndType(string $type, array $userIds): self
     {
+        $joinField = 'work.' . $type;
+        $userIdField = $type . '.id';
+
         $this->queryBuilder
-            ->leftJoin('work.' . $type, $type)
-            ->andWhere($this->queryBuilder->expr()->in($type . '.id', ':userIds'))
+            ->leftJoin($joinField, $type)
+            ->andWhere($this->queryBuilder->expr()->in($userIdField, ':userIds'))
             ->setParameter('userIds', $userIds);
 
         return $this;

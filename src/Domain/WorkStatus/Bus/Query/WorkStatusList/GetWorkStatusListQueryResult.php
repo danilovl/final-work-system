@@ -19,7 +19,5 @@ readonly class GetWorkStatusListQueryResult
     /**
      * @param WorkStatus[] $workStatuses
      */
-    public function __construct(
-        public array $workStatuses
-    ) {}
+    public function __construct(public array $workStatuses) {}
 }

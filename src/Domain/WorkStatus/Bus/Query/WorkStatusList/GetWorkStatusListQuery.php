@@ -18,9 +18,7 @@ use Symfony\Component\Messenger\Attribute\AsMessage;
 #[AsMessage('sync')]
 readonly class GetWorkStatusListQuery implements QueryInterface
 {
-    private function __construct(
-        public ?int $limit
-    ) {}
+    private function __construct(public ?int $limit) {}
 
     public static function create(?int $limit): self
     {

@@ -17,7 +17,5 @@ readonly class GetWorkStatusCountsByUsersQueryResult
     /**
      * @param array $counts
      */
-    public function __construct(
-        public array $counts
-    ) {}
+    public function __construct(public array $counts) {}
 }

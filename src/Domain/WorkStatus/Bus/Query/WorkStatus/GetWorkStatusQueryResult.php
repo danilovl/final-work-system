@@ -16,7 +16,5 @@ use App\Domain\WorkStatus\Entity\WorkStatus;
 
 readonly class GetWorkStatusQueryResult
 {
-    public function __construct(
-        public ?WorkStatus $workStatus
-    ) {}
+    public function __construct(public ?WorkStatus $workStatus) {}
 }
