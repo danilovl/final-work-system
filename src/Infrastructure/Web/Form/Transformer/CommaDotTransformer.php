@@ -37,7 +37,9 @@ class CommaDotTransformer implements DataTransformerInterface
         }
 
         if (!is_string($value) && !is_numeric($value)) {
-            throw new RuntimeException(sprintf('"%s" is not a valid type.', gettype($value)));
+            $message = sprintf('"%s" is not a valid type.', gettype($value));
+
+            throw new RuntimeException($message);
         }
 
         return str_replace(',', '.', (string) $value);

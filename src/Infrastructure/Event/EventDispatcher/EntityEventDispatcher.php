@@ -13,7 +13,11 @@
 namespace App\Infrastructure\Event\EventDispatcher;
 
 use Danilovl\AsyncBundle\Service\AsyncService;
-use App\Infrastructure\Event\EventDispatcher\GenericEvent\{EntityCreateEvent, EntityRemoveEvent, EntitySaveEvent};
+use App\Infrastructure\Event\EventDispatcher\GenericEvent\{
+    EntityCreateEvent,
+    EntityRemoveEvent,
+    EntitySaveEvent
+};
 use App\Infrastructure\Service\EventDispatcherService;
 use App\Infrastructure\Event\InfrastructureEvents;
 

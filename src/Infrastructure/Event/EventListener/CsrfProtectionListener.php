@@ -66,7 +66,8 @@ readonly class CsrfProtectionListener implements EventSubscriberInterface
         $tokenValue = is_string($token) ? $token : null;
         $csrfToken = new CsrfToken(self::TOKEN_ID, $tokenValue);
 
-        if (!$this->csrfTokenManager->isTokenValid($csrfToken)) {
+        $isTokenValid = $this->csrfTokenManager->isTokenValid($csrfToken);
+        if (!$isTokenValid) {
             throw new AccessDeniedHttpException('Invalid CSRF token.');
         }
     }

@@ -46,14 +46,17 @@ class ImportSqlCommand
 
             $this->validationFilePath($filePath);
 
-            $output->writeln(sprintf("Processing file '<info>%s</info>' ", $filePath));
+            $processingMessage = sprintf("Processing file '<info>%s</info>' ", $filePath);
+            $output->writeln($processingMessage);
+
             /** @var string $sql */
             $sql = file_get_contents($filePath);
 
             $stmt = $connection->prepare($sql);
             $stmt->executeStatement();
 
-            $output->writeln(sprintf('%s file was executed!', $filePath) . PHP_EOL);
+            $executedMessage = sprintf('%s file was executed!', $filePath) . PHP_EOL;
+            $output->writeln($executedMessage);
         }
 
         return Command::SUCCESS;

@@ -27,7 +27,9 @@ class AttributeHelper
         $attributes = $reflectionClass->getAttributes(Table::class);
 
         if (empty($attributes)) {
-            throw new RuntimeException(sprintf('Attribute %s not found.', Table::class));
+            $message = sprintf('Attribute %s not found.', Table::class);
+
+            throw new RuntimeException($message);
         }
 
         /** @var Table $attribute */

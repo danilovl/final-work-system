@@ -12,7 +12,10 @@
 
 namespace App\Infrastructure\Service;
 
-use App\Infrastructure\Constant\{AjaxJsonTypeConstant, FlashTypeConstant};
+use App\Infrastructure\Constant\{
+    AjaxJsonTypeConstant,
+    FlashTypeConstant
+};
 use App\Infrastructure\Exception\ConstantNotFoundException;
 use Symfony\Component\HttpFoundation\{
     JsonResponse,

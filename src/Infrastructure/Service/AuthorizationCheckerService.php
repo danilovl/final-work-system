@@ -25,7 +25,11 @@ readonly class AuthorizationCheckerService
         mixed $subject = null,
         string $message = 'Access Denied.'
     ): void {
-        if ($this->isGranted($attribute, $subject)) {
+        $isGranted = $this->isGranted(
+            attribute: $attribute,
+            subject: $subject
+        );
+        if ($isGranted) {
             return;
         }
 

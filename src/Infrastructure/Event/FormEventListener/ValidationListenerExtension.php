@@ -14,9 +14,9 @@ namespace App\Infrastructure\Event\FormEventListener;
 
 use App\Infrastructure\Constant\FormOperationTypeConstant;
 use Override;
-use Symfony\Component\Form\AbstractTypeExtension;
 use Symfony\Component\Form\Extension\Core\Type\FormType;
 use Symfony\Component\Form\{
+    AbstractTypeExtension,
     FormEvent,
     FormEvents,
     FormBuilderInterface
@@ -70,7 +70,8 @@ class ValidationListenerExtension extends AbstractTypeExtension
             }
 
             $propertyAccessor = PropertyAccess::createPropertyAccessor();
-            if ($propertyAccessor->isReadable($object, 'id') === false) {
+            $isIdReadable = $propertyAccessor->isReadable($object, 'id');
+            if ($isIdReadable === false) {
                 return;
             }
 

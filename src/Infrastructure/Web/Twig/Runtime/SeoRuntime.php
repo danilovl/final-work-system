@@ -48,13 +48,16 @@ class SeoRuntime
                 [$content] = $meta;
 
                 if (!empty($content)) {
-                    $html .= sprintf(self::META_CONTENT . "\n",
+                    $metaContentFormat = self::META_CONTENT . "\n";
+                    $html .= sprintf(
+                        $metaContentFormat,
                         $type,
                         $this->normalize($name),
                         $this->normalize($content)
                     );
                 } else {
-                    $html .= sprintf(self::META . "\n", $type, $this->normalize($name));
+                    $metaFormat = self::META . "\n";
+                    $html .= sprintf($metaFormat, $type, $this->normalize($name));
                 }
             }
         }

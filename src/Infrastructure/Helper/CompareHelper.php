@@ -12,7 +12,10 @@
 
 namespace App\Infrastructure\Helper;
 
-use App\Infrastructure\Constant\{CompareConstant, DateFormatConstant};
+use App\Infrastructure\Constant\{
+    CompareConstant,
+    DateFormatConstant
+};
 use DateTimeImmutable;
 
 class CompareHelper

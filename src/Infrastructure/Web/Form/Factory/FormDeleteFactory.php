@@ -33,7 +33,9 @@ readonly class FormDeleteFactory
     public function createDeleteForm(object $entity, string $route): FormInterface
     {
         if (!method_exists($entity, 'getId')) {
-            throw new RuntimeException(sprintf('Object "%s" does not contains method getId.', $entity::class));
+            $message = sprintf('Object "%s" does not contains method getId.', $entity::class);
+
+            throw new RuntimeException($message);
         }
 
         $action = $this->router->generate($route, [

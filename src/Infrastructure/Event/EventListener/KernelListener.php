@@ -107,8 +107,11 @@ readonly class KernelListener implements EventSubscriberInterface
         }
     }
 
-    private function findRelationProperty(object $sourceEntity, string $targetEntityClass, ?string $propertyName): ReflectionProperty
-    {
+    private function findRelationProperty(
+        object $sourceEntity,
+        string $targetEntityClass,
+        ?string $propertyName
+    ): ReflectionProperty {
         $sourceReflection = new ReflectionClass($sourceEntity);
 
         if ($propertyName !== null) {
@@ -164,10 +167,12 @@ readonly class KernelListener implements EventSubscriberInterface
         /** @var object|null $item */
         $item = array_find(
             $items,
-            static fn (mixed $item): bool => is_object($item) &&
-                is_a($item, $targetEntity::class) &&
-                method_exists($item, 'getId') &&
-                $item->getId() === $targetEntity->getId()
+            static function (mixed $item) use ($targetEntity): bool {
+                return is_object($item) &&
+                    is_a($item, $targetEntity::class) &&
+                    method_exists($item, 'getId') &&
+                    $item->getId() === $targetEntity->getId();
+            }
         );
 
         return $item;
@@ -180,9 +185,11 @@ readonly class KernelListener implements EventSubscriberInterface
 
         return array_any(
             $types,
-            static fn (mixed $namedType): bool => $namedType instanceof ReflectionNamedType &&
-                !$namedType->isBuiltin() &&
-                is_a($class, $namedType->getName(), true)
+            static function (mixed $namedType) use ($class): bool {
+                return $namedType instanceof ReflectionNamedType &&
+                    !$namedType->isBuiltin() &&
+                    is_a($class, $namedType->getName(), true);
+            }
         );
     }
 

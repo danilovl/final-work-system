@@ -34,7 +34,8 @@ class EmailEmbeddable implements Stringable
 
         $validator = new EmailValidator;
 
-        if (!$validator->isValid($email, new NoRFCWarningsValidation)) {
+        $isValid = $validator->isValid($email, new NoRFCWarningsValidation);
+        if (!$isValid) {
             throw new InvalidArgumentException;
         }
 

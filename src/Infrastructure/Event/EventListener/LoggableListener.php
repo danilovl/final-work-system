@@ -54,7 +54,8 @@ class LoggableListener extends \Gedmo\Loggable\LoggableListener
             return null;
         }
 
-        if ($config = $this->getConfiguration($om, $meta->getName())) {
+        $config = $this->getConfiguration($om, $meta->getName());
+        if ($config) {
             $logEntryClass = $this->getLogEntryClass($ea, $meta->getName());
             /** @var ClassMetadata $logEntryMeta */
             $logEntryMeta = $om->getClassMetadata($logEntryClass);
@@ -67,13 +68,15 @@ class LoggableListener extends \Gedmo\Loggable\LoggableListener
             $logEntry->setLoggedAt();
 
             if (LogEntryInterface::ACTION_CREATE === $action && $ea->isPostInsertGenerator($meta)) {
-                $this->pendingLogEntryInserts[spl_object_id($object)] = $logEntry;
+                $objectId = spl_object_id($object);
+                $this->pendingLogEntryInserts[$objectId] = $logEntry;
             } else {
                 /** @var string $identifier */
                 $identifier = $wrapped->getIdentifier();
                 $logEntry->setObjectId($identifier);
             }
             $newValues = [];
+
             if (LogEntryInterface::ACTION_REMOVE !== $action && isset($config['versioned'])) {
                 $newValues = $this->getObjectChangeSetData($ea, $object, $logEntry);
                 $logEntry->setData($newValues);
@@ -84,6 +87,7 @@ class LoggableListener extends \Gedmo\Loggable\LoggableListener
             }
 
             $version = 1;
+
             if (LogEntryInterface::ACTION_CREATE !== $action) {
                 $version = $ea->getNewVersion($logEntryMeta, $object);
                 if (empty($version)) {

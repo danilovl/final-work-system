@@ -12,7 +12,10 @@
 
 namespace App\Infrastructure\Messaging;
 
-use App\Infrastructure\Interfaces\Bus\{CommandBusInterface, CommandInterface};
+use App\Infrastructure\Interfaces\Bus\{
+    CommandBusInterface,
+    CommandInterface
+};
 use Symfony\Component\Messenger\{
     HandleTrait,
     MessageBusInterface

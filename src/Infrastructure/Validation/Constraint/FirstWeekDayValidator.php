@@ -13,7 +13,10 @@
 namespace App\Infrastructure\Validation\Constraint;
 
 use App\Infrastructure\Constant\CompareConstant;
-use App\Infrastructure\Helper\{CompareHelper, DateHelper};
+use App\Infrastructure\Helper\{
+    CompareHelper,
+    DateHelper
+};
 use App\Infrastructure\Service\TranslatorService;
 use DateTimeImmutable;
 use Override;
@@ -43,7 +46,12 @@ class FirstWeekDayValidator extends ConstraintValidator
         }
 
         $startWeekTest = DateHelper::actualWeekStartByDate(clone $value);
-        if (!CompareHelper::compareDateTime(first: $value, second: $startWeekTest, condition: CompareConstant::NOT_EQUAL)) {
+        $isNotWeekStart = CompareHelper::compareDateTime(
+            first: $value,
+            second: $startWeekTest,
+            condition: CompareConstant::NOT_EQUAL
+        );
+        if (!$isNotWeekStart) {
             return;
         }
 

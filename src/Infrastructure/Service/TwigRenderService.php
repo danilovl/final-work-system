@@ -38,6 +38,7 @@ readonly class TwigRenderService
         ?Response $response = null
     ): Response {
         $content = $this->twig->render($view, $parameters);
+
         if ($response === null) {
             $response = new Response;
         }

@@ -35,7 +35,9 @@ class DateTimeType extends ScalarType
     public function serialize($value): string
     {
         if (!$value instanceof DateTimeInterface) {
-            throw new InvariantViolation('DateTime is not an instance of DateTimeInterface: ' . Utils::printSafe($value));
+            $message = 'DateTime is not an instance of DateTimeInterface: ' . Utils::printSafe($value);
+
+            throw new InvariantViolation($message);
         }
 
         return $value->format(DateFormatConstant::DATABASE->value);
@@ -47,7 +49,9 @@ class DateTimeType extends ScalarType
     #[Override]
     public function parseValue($value): ?DateTimeInterface
     {
-        return DateTimeImmutable::createFromFormat(DateFormatConstant::DATABASE->value, $value) ?: null;
+        $dateTime = DateTimeImmutable::createFromFormat(DateFormatConstant::DATABASE->value, $value);
+
+        return $dateTime ?: null;
     }
 
     #[Override]
