@@ -24,7 +24,10 @@ use App\Domain\Work\Helper\WorkDeadlineHelper;
 use App\Domain\WorkStatus\Constant\WorkStatusConstant;
 use Danilovl\ParameterBundle\Interfaces\ParameterServiceInterface;
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\Work\Bus\Query\WorksByAuthorStatus\{GetWorksByAuthorStatusQuery, GetWorksByAuthorStatusQueryResult};
+use App\Domain\Work\Bus\Query\WorksByAuthorStatus\{
+    GetWorksByAuthorStatusQuery,
+    GetWorksByAuthorStatusQueryResult
+};
 
 class WorkDeadlineNotifyWidget extends BaseWidget
 {
@@ -39,7 +42,8 @@ class WorkDeadlineNotifyWidget extends BaseWidget
     public function render(): ?string
     {
         $user = $this->userService->getUser();
-        if (!UserRoleHelper::isAuthor($user)) {
+        $isAuthor = UserRoleHelper::isAuthor($user);
+        if (!$isAuthor) {
             return null;
         }
 

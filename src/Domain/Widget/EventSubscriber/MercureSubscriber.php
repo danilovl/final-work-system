@@ -59,8 +59,10 @@ readonly class MercureSubscriber implements EventSubscriberInterface
         foreach ($participants as $participant) {
             $participantUser = $participant->getUser();
 
+            $topic = 'unread-conversation-message-widget/' . $this->hashidsService->encode($participantUser->getId());
+
             $update = new Update(
-                'unread-conversation-message-widget/' . $this->hashidsService->encode($participantUser->getId()),
+                $topic,
                 (string) json_encode([
                     'content' => $this->unreadConversationMessageWidget->renderForUser($participantUser)
                 ]),
@@ -82,8 +84,10 @@ readonly class MercureSubscriber implements EventSubscriberInterface
         foreach ($systemEventRecipients as $systemEventRecipient) {
             $user = $systemEventRecipient->getRecipient();
 
+            $topic = 'unread-system-event-widget/' . $this->hashidsService->encode($user->getId());
+
             $update = new Update(
-                'unread-system-event-widget/' . $this->hashidsService->encode($user->getId()),
+                $topic,
                 (string) json_encode([
                     'content' => $this->unreadSystemEventWidget->renderForUser($user)
                 ]),

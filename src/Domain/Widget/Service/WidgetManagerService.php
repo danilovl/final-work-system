@@ -15,9 +15,9 @@ namespace App\Domain\Widget\Service;
 use App\Infrastructure\Exception\InvalidArgumentException;
 use Webmozart\Assert\Assert;
 use App\Domain\Widget\Interfaces\{
+    WidgetInterface,
     WidgetManagerInterface
 };
-use App\Domain\Widget\Interfaces\WidgetInterface;
 use Psr\Container\ContainerInterface;
 
 class WidgetManagerService implements WidgetManagerInterface
@@ -31,7 +31,9 @@ class WidgetManagerService implements WidgetManagerInterface
     public function addWidget(string $name, string $serviceName): void
     {
         if (isset($this->widgets[$name])) {
-            throw new InvalidArgumentException(sprintf('Widget "%s" is already registered', $name));
+            $message = sprintf('Widget "%s" is already registered', $name);
+
+            throw new InvalidArgumentException($message);
         }
 
         $this->widgets[$name] = $serviceName;
@@ -42,12 +44,16 @@ class WidgetManagerService implements WidgetManagerInterface
         Assert::allString($widgets);
 
         if (isset($this->widgetsGroup[$name])) {
-            throw new InvalidArgumentException(sprintf('Widget group "%s" is already registered', $name));
+            $message = sprintf('Widget group "%s" is already registered', $name);
+
+            throw new InvalidArgumentException($message);
         }
 
         foreach ($widgets as $widget) {
             if (!isset($this->widgets[$widget])) {
-                throw new InvalidArgumentException(sprintf('Widget "%s" not registered', $name));
+                $message = sprintf('Widget "%s" not registered', $name);
+
+                throw new InvalidArgumentException($message);
             }
         }
 
@@ -74,7 +80,9 @@ class WidgetManagerService implements WidgetManagerInterface
             return $widgetService;
         }
 
-        throw new InvalidArgumentException(sprintf('Widget "%s" not registered', $name));
+        $message = sprintf('Widget "%s" not registered', $name);
+
+        throw new InvalidArgumentException($message);
     }
 
     /**
@@ -92,7 +100,9 @@ class WidgetManagerService implements WidgetManagerInterface
             return $widgets;
         }
 
-        throw new InvalidArgumentException(sprintf('Widget group "%s" not registered', $name));
+        $message = sprintf('Widget group "%s" not registered', $name);
+
+        throw new InvalidArgumentException($message);
     }
 
     public function replaceWidgetGroup(string $name, array $widgets): void
@@ -100,12 +110,16 @@ class WidgetManagerService implements WidgetManagerInterface
         Assert::allString($widgets);
 
         if (!isset($this->widgetsGroup[$name])) {
-            throw new InvalidArgumentException(sprintf('Widget group "%s" is not exist', $name));
+            $message = sprintf('Widget group "%s" is not exist', $name);
+
+            throw new InvalidArgumentException($message);
         }
 
         foreach ($widgets as $widget) {
             if (!isset($this->widgets[$widget])) {
-                throw new InvalidArgumentException(sprintf('Widget "%s" not registered', $name));
+                $message = sprintf('Widget "%s" not registered', $name);
+
+                throw new InvalidArgumentException($message);
             }
         }
 

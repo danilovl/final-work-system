@@ -55,6 +55,7 @@ class MenuWidget extends BaseWidget implements ResetInterface
             $roles = $item['roles'] ?? null;
 
             $access = $roles === null;
+
             if ($roles !== null) {
                 foreach ($roles as $role) {
                     $access = $this->security->isGranted($role, $this->user);
@@ -74,6 +75,7 @@ class MenuWidget extends BaseWidget implements ResetInterface
             $label = $item['label'] ?? null;
             if ($label !== null) {
                 $transParameters = [];
+
                 if (isset($item['transchoice'])) {
                     $transParameters = ['%count%' => $item['transchoice']];
                 }
@@ -83,6 +85,7 @@ class MenuWidget extends BaseWidget implements ResetInterface
 
             $path = $item['path'] ?? null;
             $pathOption = $item['path_option'] ?? [];
+
             if ($path !== null) {
                 $menu->setUri($this->router->generate($path, $pathOption));
             }
