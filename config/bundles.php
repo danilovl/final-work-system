@@ -34,4 +34,5 @@ return [
     Danilovl\CacheResponseBundle\CacheResponseBundle::class => ['all' => true],
     Danilovl\HashidsBundle\HashidsBundle::class => ['all' => true],
     App\AppBundle::class => ['all' => true],
+    Danilovl\ObjectDtoMapper\ObjectDtoMapperBundle::class => ['all' => true],
 ];

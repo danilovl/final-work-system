@@ -37,6 +37,9 @@
     "danilovl/hashids-bundle": {
         "version": "v1.7.0"
     },
+    "danilovl/object-dto-mapper": {
+        "version": "v2.1.2"
+    },
     "danilovl/object-to-array-transform-bundle": {
         "version": "v3.0.5"
     },
