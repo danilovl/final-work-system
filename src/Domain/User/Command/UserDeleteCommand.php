@@ -52,7 +52,8 @@ class UserDeleteCommand
         $user = $this->userFacade->findByUsername($username);
 
         if ($user === null) {
-            $io->success(sprintf('User with username "%s" not found', $username));
+            $message = sprintf('User with username "%s" not found', $username);
+            $io->success($message);
 
             return Command::SUCCESS;
         }

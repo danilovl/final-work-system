@@ -64,10 +64,11 @@ class UserFormFactory
                 }
 
                 $formClass = UserEditForm::class;
+                $action = $this->router->generate('user_edit_ajax', [
+                    'id' => $this->hashidsService->encode($user->getId())
+                ]);
                 $parameters = [
-                    'action' => $this->router->generate('user_edit_ajax', [
-                        'id' => $this->hashidsService->encode($user->getId())
-                    ]),
+                    'action' => $action,
                     'method' => Request::METHOD_POST,
                 ];
 

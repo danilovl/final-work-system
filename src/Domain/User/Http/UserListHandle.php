@@ -34,8 +34,14 @@ use Symfony\Component\HttpFoundation\{
     Request,
     Response
 };
-use App\Domain\Work\Bus\Query\WorksByUsersSupervisorStatus\{GetWorksByUsersSupervisorStatusQuery, GetWorksByUsersSupervisorStatusQueryResult};
-use App\Domain\WorkStatus\Bus\Query\WorkStatusCountsByUsers\{GetWorkStatusCountsByUsersQuery, GetWorkStatusCountsByUsersQueryResult};
+use App\Domain\Work\Bus\Query\WorksByUsersSupervisorStatus\{
+    GetWorksByUsersSupervisorStatusQuery,
+    GetWorksByUsersSupervisorStatusQueryResult
+};
+use App\Domain\WorkStatus\Bus\Query\WorkStatusCountsByUsers\{
+    GetWorkStatusCountsByUsersQuery,
+    GetWorkStatusCountsByUsersQueryResult
+};
 
 readonly class UserListHandle
 {

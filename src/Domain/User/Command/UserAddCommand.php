@@ -79,11 +79,13 @@ class UserAddCommand
         )]
         ?string $roles = null
     ): int {
-        if (!$this->validInteractInputArguments($username, $password, $email, $firstName, $lastName, $roles)) {
+        $isValidInputArguments = $this->validInteractInputArguments($username, $password, $email, $firstName, $lastName, $roles);
+        if (!$isValidInputArguments) {
             $io->title('Add user command');
 
             if ($username !== null) {
-                $io->text(' > <info>Username</info>: ' . $username);
+                $usernameText = ' > <info>Username</info>: ' . $username;
+                $io->text($usernameText);
             } else {
                 /** @var string $username */
                 $username = $io->ask('Username', null, function (mixed $value): string {
@@ -92,7 +94,8 @@ class UserAddCommand
             }
 
             if ($email !== null) {
-                $io->text(' > <info>Email</info>: ' . $email);
+                $emailText = ' > <info>Email</info>: ' . $email;
+                $io->text($emailText);
             } else {
                 /** @var string $email */
                 $email = $io->ask('Email', null, function (mixed $value) {
@@ -101,7 +104,8 @@ class UserAddCommand
             }
 
             if ($password !== null) {
-                $io->text(' > <info>Password</info>: ' . str_repeat('*', mb_strlen($password)));
+                $passwordText = ' > <info>Password</info>: ' . str_repeat('*', mb_strlen($password));
+                $io->text($passwordText);
             } else {
                 /** @var string $password */
                 $password = $io->askHidden('Password (your type will be hidden)', function (mixed $value): string {
@@ -110,7 +114,8 @@ class UserAddCommand
             }
 
             if ($firstName !== null) {
-                $io->text(' > <info>First Name</info>: ' . $firstName);
+                $firstNameText = ' > <info>First Name</info>: ' . $firstName;
+                $io->text($firstNameText);
             } else {
                 /** @var string $firstName */
                 $firstName = $io->ask('First Name', null, function (mixed $value): string {
@@ -119,7 +124,8 @@ class UserAddCommand
             }
 
             if ($lastName !== null) {
-                $io->text(' > <info>Last Name</info>: ' . $lastName);
+                $lastNameText = ' > <info>Last Name</info>: ' . $lastName;
+                $io->text($lastNameText);
             } else {
                 /** @var string $lastName */
                 $lastName = $io->ask('Last Name', null, function (mixed $value): string {
@@ -128,7 +134,8 @@ class UserAddCommand
             }
 
             if ($roles !== null) {
-                $io->text(' > <info>Roles(ROLE_USER,ROLE_ADMIN)</info>: ' . $roles);
+                $rolesText = ' > <info>Roles(ROLE_USER,ROLE_ADMIN)</info>: ' . $roles;
+                $io->text($rolesText);
             } else {
                 /** @var string $roles */
                 $roles = $io->ask('Roles', null, function (mixed $value): string {
@@ -143,18 +150,23 @@ class UserAddCommand
         if ($username === null) {
             throw new RuntimeException('Username cannot be null');
         }
+
         if ($password === null) {
             throw new RuntimeException('Password cannot be null');
         }
+
         if ($email === null) {
             throw new RuntimeException('Email cannot be null');
         }
+
         if ($firstName === null) {
             throw new RuntimeException('First name cannot be null');
         }
+
         if ($lastName === null) {
             throw new RuntimeException('Last name cannot be null');
         }
+
         if ($roles === null) {
             throw new RuntimeException('Roles cannot be null');
         }
@@ -176,17 +188,18 @@ class UserAddCommand
 
         $this->entityManager->persistAndFlush($user);
 
-        $io->success(sprintf('User was successfully created: %s (%s)', $user->getUsername(), $user->getEmail()));
+        $successMessage = sprintf('User was successfully created: %s (%s)', $user->getUsername(), $user->getEmail());
+        $io->success($successMessage);
 
         $event = $stopwatch->stop('add-user-command');
+
         if ($output->isVerbose()) {
-            $io->comment(
-                sprintf('New user database id: %d / Elapsed time: %.2f ms / Consumed memory: %.2f MB',
-                    $user->getId(),
-                    $event->getDuration(),
-                    $event->getMemory() / (1_024 ** 2)
-                )
+            $comment = sprintf('New user database id: %d / Elapsed time: %.2f ms / Consumed memory: %.2f MB',
+                $user->getId(),
+                $event->getDuration(),
+                $event->getMemory() / (1_024 ** 2)
             );
+            $io->comment($comment);
         }
 
         return Command::SUCCESS;
@@ -202,7 +215,9 @@ class UserAddCommand
         $user = $this->userFacade->findByUsername($username);
 
         if ($user !== null) {
-            throw new RuntimeException(sprintf('There is already a user registered with the "%s" username.', $username));
+            $message = sprintf('There is already a user registered with the "%s" username.', $username);
+
+            throw new RuntimeException($message);
         }
 
         $this->validator->validateUsername($username);

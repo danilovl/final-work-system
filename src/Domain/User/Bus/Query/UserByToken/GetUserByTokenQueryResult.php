@@ -16,7 +16,5 @@ use App\Domain\User\Entity\User;
 
 readonly class GetUserByTokenQueryResult
 {
-    public function __construct(
-        public ?User $user
-    ) {}
+    public function __construct(public ?User $user) {}
 }

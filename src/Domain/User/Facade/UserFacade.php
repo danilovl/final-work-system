@@ -25,9 +25,7 @@ use Doctrine\ORM\{
 
 readonly class UserFacade
 {
-    public function __construct(
-        private UserRepository $userRepository
-    ) {}
+    public function __construct(private UserRepository $userRepository) {}
 
     public function findById(int $id): ?User
     {

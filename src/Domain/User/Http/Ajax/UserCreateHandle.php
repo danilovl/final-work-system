@@ -12,7 +12,10 @@
 
 namespace App\Domain\User\Http\Ajax;
 
-use App\Infrastructure\Constant\{AjaxJsonTypeConstant, FlashTypeConstant};
+use App\Infrastructure\Constant\{
+    AjaxJsonTypeConstant,
+    FlashTypeConstant
+};
 use App\Application\Helper\FormValidationMessageHelper;
 use App\Infrastructure\Interfaces\Bus\CommandBusInterface;
 use App\Infrastructure\Service\RequestService;

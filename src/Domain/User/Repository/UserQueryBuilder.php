@@ -62,19 +62,23 @@ class UserQueryBuilder extends BaseQueryBuilder
 
             foreach ($words as $idx => $word) {
                 $param = 'search_word_' . $idx;
+                $placeholder = ':' . $param;
+                $searchWord = '%' . $word . '%';
 
                 $andX->add($expr->orX(
-                    $expr->like('user.username', ':' . $param),
-                    $expr->like('user.firstname', ':' . $param),
-                    $expr->like('user.lastname', ':' . $param)
+                    $expr->like('user.username', $placeholder),
+                    $expr->like('user.firstname', $placeholder),
+                    $expr->like('user.lastname', $placeholder)
                 ));
-                $this->queryBuilder->setParameter($param, '%' . $word . '%');
+                $this->queryBuilder->setParameter($param, $searchWord);
             }
             $this->queryBuilder->andWhere($andX);
         } else {
+            $searchValue = '%' . $search . '%';
+
             $this->queryBuilder
                 ->andWhere('user.username LIKE :search OR user.firstname LIKE :search OR user.lastname LIKE :search')
-                ->setParameter('search', '%' . $search . '%');
+                ->setParameter('search', $searchValue);
         }
 
         return $this;
@@ -129,7 +133,8 @@ class UserQueryBuilder extends BaseQueryBuilder
 
         foreach ($roles as $role) {
             $param = sprintf('role_%d', $role);
-            $orX->add($expr->like('user.roles', ':' . $param));
+            $placeholder = ':' . $param;
+            $orX->add($expr->like('user.roles', $placeholder));
             $this->queryBuilder->setParameter($param, "%$role%");
         }
 

@@ -19,7 +19,10 @@ use App\Domain\User\Bus\Query\UserList\{
     GetUserListQuery,
     GetUserListQueryResult
 };
-use Symfony\Component\HttpFoundation\{JsonResponse, Request};
+use Symfony\Component\HttpFoundation\{
+    JsonResponse,
+    Request
+};
 use App\Domain\User\DTO\Api\Output\{
     UserListOutput,
     UserListItemDTO
@@ -28,7 +31,10 @@ use App\Domain\User\DTO\Api\UserDTO;
 use App\Domain\User\Service\UserService;
 use App\Domain\Work\Constant\WorkUserTypeConstant;
 use App\Domain\Work\DTO\Api\WorkDTO;
-use App\Domain\Work\Bus\Query\WorksByUsersSupervisorStatus\{GetWorksByUsersSupervisorStatusQuery, GetWorksByUsersSupervisorStatusQueryResult};
+use App\Domain\Work\Bus\Query\WorksByUsersSupervisorStatus\{
+    GetWorksByUsersSupervisorStatusQuery,
+    GetWorksByUsersSupervisorStatusQueryResult
+};
 
 readonly class UserListHandle
 {

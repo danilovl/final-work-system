@@ -14,9 +14,9 @@ namespace App\Domain\User\Factory;
 
 use App\Application\Factory\Model\BaseModelFactory;
 use App\Application\Helper\{
-    FunctionHelper
+    FunctionHelper,
+    HashHelper
 };
-use App\Application\Helper\HashHelper;
 use App\Infrastructure\Service\EntityManagerService;
 use App\Domain\User\Entity\User;
 use App\Domain\User\Model\UserModel;

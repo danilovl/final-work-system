@@ -16,7 +16,5 @@ use Doctrine\ORM\QueryBuilder;
 
 readonly class GetUserSearchQueryBuilderQueryResult
 {
-    public function __construct(
-        public QueryBuilder $queryBuilder
-    ) {}
+    public function __construct(public QueryBuilder $queryBuilder) {}
 }

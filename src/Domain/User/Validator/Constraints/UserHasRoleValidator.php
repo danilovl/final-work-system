@@ -14,7 +14,10 @@ namespace App\Domain\User\Validator\Constraints;
 
 use App\Domain\User\Facade\UserFacade;
 use Stringable;
-use Symfony\Component\Validator\{Constraint, ConstraintValidator};
+use Symfony\Component\Validator\{
+    Constraint,
+    ConstraintValidator
+};
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class UserHasRoleValidator extends ConstraintValidator

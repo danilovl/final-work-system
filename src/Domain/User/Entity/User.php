@@ -339,7 +339,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, LegacyP
 
         $roles = array_merge($roles, $this->additionRoles);
 
-        return array_values(array_unique($roles));
+        $uniqueRoles = array_unique($roles);
+
+        return array_values($uniqueRoles);
     }
 
     public function setRoles(array $roles): self

@@ -18,9 +18,7 @@ use Symfony\Component\Messenger\Attribute\AsMessage;
 #[AsMessage('sync')]
 readonly class GetUserQuery implements QueryInterface
 {
-    private function __construct(
-        public int $id
-    ) {}
+    private function __construct(public int $id) {}
 
     public static function create(int $id): self
     {
