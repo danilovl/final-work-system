@@ -434,7 +434,8 @@ abstract class BaseApiTestCase extends WebTestCase
     protected function getIds(array $items, string|int ...$path): array
     {
         $ids = [];
-        foreach ($this->getList($items, ...$path) as $item) {
+        $list = $this->getList($items, ...$path);
+        foreach ($list as $item) {
             $ids[] = $this->getInt($item, 'id');
         }
 

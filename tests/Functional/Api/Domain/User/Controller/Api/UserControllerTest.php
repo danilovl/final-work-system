@@ -132,7 +132,8 @@ class UserControllerTest extends BaseApiTestCase
         $ids = $this->getIds($data, 'result');
         $this->assertContains($studentId, $ids);
 
-        foreach ($this->getList($data, 'result') as $user) {
+        $users = $this->getList($data, 'result');
+        foreach ($users as $user) {
             $roles = $this->getArray($user, 'roles');
             $this->assertContains('ROLE_STUDENT', $roles);
         }

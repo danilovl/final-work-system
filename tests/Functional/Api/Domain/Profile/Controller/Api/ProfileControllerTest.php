@@ -156,7 +156,7 @@ class ProfileControllerTest extends BaseApiTestCase
         $this->assertStudentPasswordUnchanged();
     }
 
-    public function testChangePasswordInvalidCurrentPasswordTranslated(): void
+    public function testChangePasswordErrorTranslated(): void
     {
         $data = $this->requestApi(
             method: Request::METHOD_PUT,

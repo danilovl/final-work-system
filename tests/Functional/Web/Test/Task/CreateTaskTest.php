@@ -49,6 +49,7 @@ class CreateTaskTest extends WebTestCase
         $form['task[description]'] = 'Task description ' . rand(1, 100);
         $client->submit($form);
 
-        $this->assertResponseRedirects('/en/work/detail/' . $workId);
+        $expectedUrl = '/en/work/detail/' . $workId;
+        $this->assertResponseRedirects($expectedUrl);
     }
 }

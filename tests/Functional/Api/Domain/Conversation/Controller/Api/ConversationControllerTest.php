@@ -30,7 +30,7 @@ class ConversationControllerTest extends BaseApiTestCase
         $this->assertSame($conversationId, $id);
     }
 
-    public function testConversationWorkWithoutConversationNotFound(): void
+    public function testConversationWorkNotFound(): void
     {
         $work = $this->createWork($this->uniqueName('API no conversation'));
         $workId = $this->getInt($work, 'id');
@@ -185,7 +185,7 @@ class ConversationControllerTest extends BaseApiTestCase
         $this->assertFalse($isRead);
     }
 
-    public function testChangeMessageReadStatusMessageFromAnotherConversation(): void
+    public function testChangeReadStatusForeignMessage(): void
     {
         [, $conversationId] = $this->createConversation();
         [, $anotherConversationId] = $this->createConversation();

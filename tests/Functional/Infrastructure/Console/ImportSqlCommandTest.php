@@ -41,9 +41,10 @@ class ImportSqlCommandTest extends KernelTestCase
 
         $command = $application->find(ImportSqlCommand::COMMAND_NAME);
         $commandTester = new CommandTester($command);
-        $commandTester->execute([
+        $input = [
             'file' => [$this->sqlFilePath]
-        ]);
+        ];
+        $commandTester->execute($input);
 
         $commandTester->assertCommandIsSuccessful();
     }
@@ -57,9 +58,10 @@ class ImportSqlCommandTest extends KernelTestCase
 
         $command = $application->find(ImportSqlCommand::COMMAND_NAME);
         $commandTester = new CommandTester($command);
-        $commandTester->execute([
+        $input = [
             'file' => ['not-exist-file']
-        ]);
+        ];
+        $commandTester->execute($input);
     }
 
     public function testExecuteNotReadable(): void
@@ -73,9 +75,10 @@ class ImportSqlCommandTest extends KernelTestCase
 
         $command = $application->find(ImportSqlCommand::COMMAND_NAME);
         $commandTester = new CommandTester($command);
-        $commandTester->execute([
+        $input = [
             'file' => [$this->sqlFilePath]
-        ]);
+        ];
+        $commandTester->execute($input);
     }
 
     private function createSqlFile(): string
