@@ -21,9 +21,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 #[OA\Tag(name: 'Work Type')]
 readonly class WorkTypeController
 {
-    public function __construct(
-        private WorkTypeListHandle $workTypeListHandle
-    ) {}
+    public function __construct(private WorkTypeListHandle $workTypeListHandle) {}
 
     #[OA\Get(
         path: '/api/key/work-types',

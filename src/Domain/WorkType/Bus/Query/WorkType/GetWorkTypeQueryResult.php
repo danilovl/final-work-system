@@ -16,7 +16,5 @@ use App\Domain\WorkType\Entity\WorkType;
 
 readonly class GetWorkTypeQueryResult
 {
-    public function __construct(
-        public ?WorkType $workType
-    ) {}
+    public function __construct(public ?WorkType $workType) {}
 }
