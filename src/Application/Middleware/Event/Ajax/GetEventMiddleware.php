@@ -12,7 +12,10 @@
 
 namespace App\Application\Middleware\Event\Ajax;
 
-use App\Infrastructure\Constant\{DateFormatConstant, FlashTypeConstant};
+use App\Infrastructure\Constant\{
+    DateFormatConstant,
+    FlashTypeConstant
+};
 use App\Infrastructure\Helper\DateHelper;
 use App\Infrastructure\Service\TranslatorService;
 use Symfony\Component\HttpFoundation\{

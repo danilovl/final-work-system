@@ -30,6 +30,8 @@ class ObjectHelper
             $traits = array_merge($classUses, $traits);
         }
 
-        return array_values(array_unique($traits));
+        $uniqueTraits = array_unique($traits);
+
+        return array_values($uniqueTraits);
     }
 }

@@ -33,7 +33,11 @@ class IpHelper
     public static function isIpAllowed(string $ip, array $whiteList = []): bool
     {
         foreach ($whiteList as $ipRange) {
-            if (self::isIpInRange($ip, $ipRange)) {
+            $isInRange = self::isIpInRange(
+                ip: $ip,
+                range: $ipRange
+            );
+            if ($isInRange) {
                 return true;
             }
         }

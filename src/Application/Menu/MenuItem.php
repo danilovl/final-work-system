@@ -49,6 +49,7 @@ class MenuItem implements MenuItemInterface
         }
 
         $this->name = $name;
+
         if ($parent !== null) {
             $names = array_keys($parent->getChildren());
             $items = array_values($parent->getChildren());
