@@ -25,7 +25,10 @@ use Symfony\Component\HttpFoundation\{
     Request
 };
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\SystemEventRecipient\Bus\Query\SystemEventsQueryByStatus\{GetSystemEventsQueryByStatusQuery, GetSystemEventsQueryByStatusQueryResult};
+use App\Domain\SystemEventRecipient\Bus\Query\SystemEventsQueryByStatus\{
+    GetSystemEventsQueryByStatusQuery,
+    GetSystemEventsQueryByStatusQueryResult
+};
 
 readonly class SystemEventTypeEventsHandle
 {

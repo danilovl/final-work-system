@@ -18,7 +18,10 @@ use App\Domain\SystemEvent\Facade\SystemEventFacade;
 use App\Infrastructure\Interfaces\Bus\CommandBusInterface;
 use App\Domain\SystemEventRecipient\Bus\Command\ViewedAllSystemEventRecipient\ViewedAllSystemEventRecipientCommand;
 use App\Domain\User\Service\UserService;
-use Symfony\Component\HttpFoundation\{JsonResponse, Response};
+use Symfony\Component\HttpFoundation\{
+    JsonResponse,
+    Response
+};
 
 readonly class SystemEventViewedAllHandle
 {

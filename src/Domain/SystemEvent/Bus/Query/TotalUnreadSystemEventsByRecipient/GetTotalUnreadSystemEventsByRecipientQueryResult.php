@@ -14,7 +14,5 @@ namespace App\Domain\SystemEvent\Bus\Query\TotalUnreadSystemEventsByRecipient;
 
 readonly class GetTotalUnreadSystemEventsByRecipientQueryResult
 {
-    public function __construct(
-        public int $count
-    ) {}
+    public function __construct(public int $count) {}
 }

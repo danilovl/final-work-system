@@ -122,6 +122,7 @@ class EventSystemEventSubscriber extends BaseSystemEventSubscriber implements Ev
         $recipient = new SystemEventRecipient;
 
         $recipientUser = $event->getParticipantMust()->getUserMust();
+
         if ($eventComment->getOwner()->getId() !== $event->getOwner()->getId()) {
             $recipientUser = $event->getOwner();
         }
@@ -153,6 +154,7 @@ class EventSystemEventSubscriber extends BaseSystemEventSubscriber implements Ev
         $recipient = new SystemEventRecipient;
 
         $recipientUser = $event->getParticipantMust()->getUserMust();
+
         if ($eventComment->getOwner()->getId() !== $event->getOwner()->getId()) {
             $recipientUser = $event->getOwner();
         }

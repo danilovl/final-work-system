@@ -23,7 +23,10 @@ use App\Domain\User\Entity\User;
 use App\Domain\Work\Constant\WorkUserTypeConstant;
 use Override;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
-use App\Domain\Work\Bus\Query\ActiveAuthors\{GetActiveAuthorsQuery, GetActiveAuthorsQueryResult};
+use App\Domain\Work\Bus\Query\ActiveAuthors\{
+    GetActiveAuthorsQuery,
+    GetActiveAuthorsQueryResult
+};
 
 class DocumentSystemEventSubscriber extends BaseSystemEventSubscriber implements EventSubscriberInterface
 {
