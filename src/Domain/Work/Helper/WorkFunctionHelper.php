@@ -98,6 +98,7 @@ class WorkFunctionHelper
                 foreach ($categories as $category) {
 
                     $categoryName = $category->getName();
+
                     if ($category->getSorting()) {
                         $categoryName = $category->getSorting() . ': ' . $categoryName;
                         if (!isset($categoryGroupWithSorting[$categoryName])) {

@@ -42,8 +42,12 @@ class WorkVoter extends Voter
     }
 
     #[Override]
-    protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): bool
-    {
+    protected function voteOnAttribute(
+        string $attribute,
+        mixed $subject,
+        TokenInterface $token,
+        ?Vote $vote = null
+    ): bool {
         $user = $token->getUser();
         if (!$user instanceof User) {
             return false;

@@ -20,7 +20,5 @@ readonly class GetUserWorksQueryResult
     /**
      * @param ArrayCollection<int, Work> $works
      */
-    public function __construct(
-        public ArrayCollection $works
-    ) {}
+    public function __construct(public ArrayCollection $works) {}
 }

@@ -19,9 +19,7 @@ use Symfony\Component\Messenger\Attribute\AsMessage;
 #[AsMessage('sync')]
 readonly class GetWorkQueryBuilderBySupervisorQuery implements QueryInterface
 {
-    private function __construct(
-        public WorkRepositoryDTO $workRepositoryDTO
-    ) {}
+    private function __construct(public WorkRepositoryDTO $workRepositoryDTO) {}
 
     public static function create(WorkRepositoryDTO $workRepositoryDTO): self
     {

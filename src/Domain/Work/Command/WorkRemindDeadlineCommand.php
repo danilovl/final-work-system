@@ -32,7 +32,8 @@ class WorkRemindDeadlineCommand
 
     public function __invoke(SymfonyStyle $io): int
     {
-        if (!$this->parameterService->getBoolean('work_remind.enable')) {
+        $isWorkRemindEnable = $this->parameterService->getBoolean('work_remind.enable');
+        if (!$isWorkRemindEnable) {
             $io->error('Work reminder is not unable');
 
             return Command::FAILURE;
@@ -55,7 +56,8 @@ class WorkRemindDeadlineCommand
             $offset += self::LIMIT;
         }
 
-        $io->success(sprintf('Work deadline reminds create for %d works', $count));
+        $message = sprintf('Work deadline reminds create for %d works', $count);
+        $io->success($message);
 
         return Command::SUCCESS;
     }

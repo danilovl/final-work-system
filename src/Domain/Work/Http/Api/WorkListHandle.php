@@ -43,11 +43,13 @@ readonly class WorkListHandle
         if ($workSearchInput?->page !== null) {
             $request->query->set('page', (string) $workSearchInput->page);
         }
+
         if ($workSearchInput?->limit !== null) {
             $request->query->set('limit', (string) $workSearchInput->limit);
         }
 
         $searchParams = [];
+
         if ($workSearchInput !== null) {
             $searchParams = $workSearchInput->toArray();
             unset($searchParams[$type]);

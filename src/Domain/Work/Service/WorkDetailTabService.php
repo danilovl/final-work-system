@@ -29,10 +29,22 @@ use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Contracts\Service\ResetInterface;
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\Task\Bus\Query\TaskQueryByWork\{GetTaskQueryByWorkQuery, GetTaskQueryByWorkQueryResult};
-use App\Domain\Event\Bus\Query\EventQueryByWork\{GetEventQueryByWorkQuery, GetEventQueryByWorkQueryResult};
-use App\Domain\Media\Bus\Query\MediaQueryByWork\{GetMediaQueryByWorkQuery, GetMediaQueryByWorkQueryResult};
-use App\Domain\ConversationMessage\Bus\Query\ConversationMessageQueryByWorkUser\{GetConversationMessageQueryByWorkUserQuery, GetConversationMessageQueryByWorkUserQueryResult};
+use App\Domain\Task\Bus\Query\TaskQueryByWork\{
+    GetTaskQueryByWorkQuery,
+    GetTaskQueryByWorkQueryResult
+};
+use App\Domain\Event\Bus\Query\EventQueryByWork\{
+    GetEventQueryByWorkQuery,
+    GetEventQueryByWorkQueryResult
+};
+use App\Domain\Media\Bus\Query\MediaQueryByWork\{
+    GetMediaQueryByWorkQuery,
+    GetMediaQueryByWorkQueryResult
+};
+use App\Domain\ConversationMessage\Bus\Query\ConversationMessageQueryByWorkUser\{
+    GetConversationMessageQueryByWorkUserQuery,
+    GetConversationMessageQueryByWorkUserQueryResult
+};
 
 class WorkDetailTabService implements ResetInterface
 {

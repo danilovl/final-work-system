@@ -20,10 +20,22 @@ use Doctrine\Common\Collections\ArrayCollection;
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
 use App\Application\Exception\UserNotExistException;
 use App\Infrastructure\Exception\EntityNotFoundException;
-use App\Domain\User\Bus\Query\User\{GetUserQuery, GetUserQueryResult};
-use App\Domain\WorkType\Bus\Query\WorkType\{GetWorkTypeQuery, GetWorkTypeQueryResult};
-use App\Domain\WorkStatus\Bus\Query\WorkStatus\{GetWorkStatusQuery, GetWorkStatusQueryResult};
-use App\Domain\WorkCategory\Bus\Query\WorkCategories\{GetWorkCategoriesQuery, GetWorkCategoriesQueryResult};
+use App\Domain\User\Bus\Query\User\{
+    GetUserQuery,
+    GetUserQueryResult
+};
+use App\Domain\WorkType\Bus\Query\WorkType\{
+    GetWorkTypeQuery,
+    GetWorkTypeQueryResult
+};
+use App\Domain\WorkStatus\Bus\Query\WorkStatus\{
+    GetWorkStatusQuery,
+    GetWorkStatusQueryResult
+};
+use App\Domain\WorkCategory\Bus\Query\WorkCategories\{
+    GetWorkCategoriesQuery,
+    GetWorkCategoriesQueryResult
+};
 use App\Domain\WorkStatus\Entity\WorkStatus;
 use App\Domain\WorkType\Entity\WorkType;
 
@@ -51,6 +63,7 @@ readonly class WorkModelFactory
         }
 
         $workModel->deadline = new DateTimeImmutable($input->deadline);
+
         if ($input->deadlineProgram !== null) {
             $workModel->deadlineProgram = new DateTimeImmutable($input->deadlineProgram);
         }

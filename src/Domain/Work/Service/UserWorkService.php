@@ -14,9 +14,7 @@ namespace App\Domain\Work\Service;
 
 use App\Infrastructure\Exception\RuntimeException;
 use App\Domain\User\Entity\User;
-use App\Domain\Work\Constant\{
-    WorkUserTypeConstant
-};
+use App\Domain\Work\Constant\WorkUserTypeConstant;
 use App\Domain\Work\Entity\Work;
 use App\Domain\Work\Facade\WorkFacade;
 use App\Domain\WorkStatus\Constant\WorkStatusConstant;
@@ -162,7 +160,8 @@ class UserWorkService
         /** @var ArrayCollection<User> $userActiveSupervisors */
         $userActiveSupervisors = new ArrayCollection;
 
-        if (UserRoleHelper::isAuthor($user)) {
+        $isAuthor = UserRoleHelper::isAuthor($user);
+        if ($isAuthor) {
             $authorSupervisors = $this->getActiveSupervisor($user, WorkUserTypeConstant::AUTHOR->value);
 
             foreach ($authorSupervisors as $supervisor) {
@@ -172,7 +171,8 @@ class UserWorkService
             }
         }
 
-        if (UserRoleHelper::isOpponent($user)) {
+        $isOpponent = UserRoleHelper::isOpponent($user);
+        if ($isOpponent) {
             $opponentSupervisors = $this->getActiveSupervisor($user, WorkUserTypeConstant::OPPONENT->value);
 
             foreach ($opponentSupervisors as $supervisor) {
@@ -182,7 +182,8 @@ class UserWorkService
             }
         }
 
-        if (UserRoleHelper::isConsultant($user)) {
+        $isConsultant = UserRoleHelper::isConsultant($user);
+        if ($isConsultant) {
             $consultantSupervisors = $this->getActiveSupervisor($user, WorkUserTypeConstant::CONSULTANT->value);
 
             foreach ($consultantSupervisors as $supervisor) {

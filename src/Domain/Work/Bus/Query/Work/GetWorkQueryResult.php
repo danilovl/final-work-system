@@ -16,7 +16,5 @@ use App\Domain\Work\Entity\Work;
 
 readonly class GetWorkQueryResult
 {
-    public function __construct(
-        public ?Work $work
-    ) {}
+    public function __construct(public ?Work $work) {}
 }

@@ -82,7 +82,8 @@ class WorkService
 
         $now = new DateTimeImmutable;
         $d = $now->diff($work->getDeadlineProgram())->d;
+        $deadlineDiff = $now->diff($work->getDeadline());
 
-        return $now->diff($work->getDeadline())->invert ? -$d : $d;
+        return $deadlineDiff->invert ? -$d : $d;
     }
 }

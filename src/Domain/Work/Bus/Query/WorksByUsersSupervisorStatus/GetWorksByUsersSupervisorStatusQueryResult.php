@@ -19,7 +19,5 @@ readonly class GetWorksByUsersSupervisorStatusQueryResult
     /**
      * @param array<int, Work[]> $works
      */
-    public function __construct(
-        public array $works
-    ) {}
+    public function __construct(public array $works) {}
 }

@@ -16,7 +16,5 @@ use Doctrine\ORM\QueryBuilder;
 
 readonly class GetWorkQueryBuilderBySupervisorQueryResult
 {
-    public function __construct(
-        public QueryBuilder $queryBuilder
-    ) {}
+    public function __construct(public QueryBuilder $queryBuilder) {}
 }

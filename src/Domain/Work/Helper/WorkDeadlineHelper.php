@@ -20,8 +20,9 @@ class WorkDeadlineHelper
     public static function getDeadlineDays(Work $work): int
     {
         $now = new DateTimeImmutable;
-        $diff = (int) $work->getDeadline()->diff($now)->format('%a');
+        $deadlineDiff = $work->getDeadline()->diff($now);
+        $diff = (int) $deadlineDiff->format('%a');
 
-        return $work->getDeadline()->diff($now)->invert ? $diff : -$diff;
+        return $deadlineDiff->invert ? $diff : -$diff;
     }
 }

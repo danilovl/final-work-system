@@ -43,6 +43,7 @@ class ElasticaCascadeRemoveListener implements ResetInterface
         $connection = $eventArgs->getObjectManager()->getConnection();
 
         $conversationIds = [];
+
         if ($entity instanceof Work) {
             $workId = $entity->getId();
             /** @var list<int|string> $taskIds */
@@ -93,7 +94,8 @@ class ElasticaCascadeRemoveListener implements ResetInterface
     private function addIdentifiers(string $index, array $ids): void
     {
         foreach ($ids as $id) {
-            $this->identifiers[$index][(int) $id] = (string) $id;
+            $identifierKey = (int) $id;
+            $this->identifiers[$index][$identifierKey] = (string) $id;
         }
     }
 

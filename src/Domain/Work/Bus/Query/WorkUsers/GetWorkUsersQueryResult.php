@@ -19,7 +19,5 @@ readonly class GetWorkUsersQueryResult
     /**
      * @param User[] $users
      */
-    public function __construct(
-        public array $users
-    ) {}
+    public function __construct(public array $users) {}
 }

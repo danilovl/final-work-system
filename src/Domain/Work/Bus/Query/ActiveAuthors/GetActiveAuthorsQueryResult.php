@@ -20,7 +20,5 @@ readonly class GetActiveAuthorsQueryResult
     /**
      * @param ArrayCollection<int, User> $authors
      */
-    public function __construct(
-        public ArrayCollection $authors
-    ) {}
+    public function __construct(public ArrayCollection $authors) {}
 }

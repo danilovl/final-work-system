@@ -151,10 +151,13 @@ class WorkQueryBuilder extends BaseQueryBuilder
             default => throw new InvalidArgumentException('Unsupported work user type.')
         };
 
+        $joinField = 'work.' . $alias;
+        $userIdField = $alias . '.id';
+
         $this->queryBuilder
             ->addSelect($alias)
-            ->leftJoin('work.' . $alias, $alias)
-            ->andWhere($this->queryBuilder->expr()->in($alias . '.id', ':userIds'))
+            ->leftJoin($joinField, $alias)
+            ->andWhere($this->queryBuilder->expr()->in($userIdField, ':userIds'))
             ->setParameter('userIds', $userIds);
 
         return $this;

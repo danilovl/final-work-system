@@ -13,7 +13,10 @@
 namespace App\Domain\Work\Form\Factory;
 
 use App\Application\Constant\ControllerMethodConstant;
-use App\Infrastructure\Exception\{ConstantNotFoundException, RuntimeException};
+use App\Infrastructure\Exception\{
+    ConstantNotFoundException,
+    RuntimeException
+};
 use App\Domain\User\Entity\User;
 use App\Domain\Work\Entity\Work;
 use App\Domain\Work\Form\{
@@ -57,10 +60,11 @@ class WorkFormFactory
                     throw new RuntimeException('Work is null.');
                 }
 
+                $action = $this->router->generate('task_create_ajax', [
+                    'id' => $this->hashidsService->encode($work->getId())
+                ]);
                 $parameters = [
-                    'action' => $this->router->generate('task_create_ajax', [
-                        'id' => $this->hashidsService->encode($work->getId())
-                    ]),
+                    'action' => $action,
                     'method' => Request::METHOD_POST
                 ];
 
@@ -70,10 +74,11 @@ class WorkFormFactory
                     throw new RuntimeException('Work is null.');
                 }
 
+                $action = $this->router->generate('work_edit_ajax', [
+                    'id' => $this->hashidsService->encode($work->getId())
+                ]);
                 $parameters = array_merge($parameters, [
-                    'action' => $this->router->generate('work_edit_ajax', [
-                        'id' => $this->hashidsService->encode($work->getId())
-                    ]),
+                    'action' => $action,
                     'method' => Request::METHOD_POST
                 ]);
 

@@ -22,7 +22,10 @@ use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 use Override;
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\User\Bus\Query\UserSearchQueryBuilder\{GetUserSearchQueryBuilderQuery, GetUserSearchQueryBuilderQueryResult};
+use App\Domain\User\Bus\Query\UserSearchQueryBuilder\{
+    GetUserSearchQueryBuilderQuery,
+    GetUserSearchQueryBuilderQueryResult
+};
 
 class WorkSearchUsersAutocompleter extends OrmAutocompleter
 {
@@ -58,9 +61,11 @@ class WorkSearchUsersAutocompleter extends OrmAutocompleter
         $queryBuilder = $getUserSearchQueryBuilderQueryResult->queryBuilder;
 
         if (!empty($query->search)) {
+            $searchName = '%' . $query->search . '%';
+
             $queryBuilder
                 ->andWhere('user.firstname LIKE :name OR user.lastname LIKE :name')
-                ->setParameter('name', '%' . $query->search . '%');
+                ->setParameter('name', $searchName);
         }
 
         $queryBuilder

@@ -13,7 +13,10 @@
 namespace App\Domain\Work\Validator\Constraints;
 
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Component\Validator\{Constraint, ConstraintValidator};
+use Symfony\Component\Validator\{
+    Constraint,
+    ConstraintValidator
+};
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 class EntityExistsValidator extends ConstraintValidator

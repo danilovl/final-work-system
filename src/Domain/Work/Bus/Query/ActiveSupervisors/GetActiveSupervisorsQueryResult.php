@@ -20,7 +20,5 @@ readonly class GetActiveSupervisorsQueryResult
     /**
      * @param ArrayCollection<int, User> $supervisors
      */
-    public function __construct(
-        public ArrayCollection $supervisors
-    ) {}
+    public function __construct(public ArrayCollection $supervisors) {}
 }
