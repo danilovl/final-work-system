@@ -1,3 +1,0 @@
-resources:
-  App\Domain\Work\Entity\Work:
-  App\Domain\ApiUser\Entity\ApiUser:
