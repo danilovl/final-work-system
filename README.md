@@ -1,5 +1,6 @@
 [![phpunit|phpstan|cs-fixer](https://github.com/danilovl/final-work-system/actions/workflows/phpunit.yml/badge.svg)](https://github.com/danilovl/final-work-system/actions/workflows/phpunit.yml)
-[![cypress](https://github.com/danilovl/final-work-system/actions/workflows/cypress.yml/badge.svg)](https://github.com/danilovl/final-work-system/actions/workflows/cypress.yml)
+[![eslint|vue-tsc|build](https://github.com/danilovl/final-work-system/actions/workflows/frontend.yml/badge.svg)](https://github.com/danilovl/final-work-system/actions/workflows/frontend.yml)
+[![webtest](https://github.com/danilovl/final-work-system/actions/workflows/webtest.yml/badge.svg)](https://github.com/danilovl/final-work-system/actions/workflows/webtest.yml)
 [![playwright](https://github.com/danilovl/final-work-system/actions/workflows/playwright.yml/badge.svg)](https://github.com/danilovl/final-work-system/actions/workflows/playwright.yml)
 
 FinalWork web application
