@@ -23,7 +23,10 @@ use Symfony\Component\Security\Core\User\{
     UserProviderInterface
 };
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\ApiUser\Bus\Query\ApiUserByKey\{GetApiUserByKeyQuery, GetApiUserByKeyQueryResult};
+use App\Domain\ApiUser\Bus\Query\ApiUserByKey\{
+    GetApiUserByKeyQuery,
+    GetApiUserByKeyQueryResult
+};
 
 readonly class ApiKeyUserProvider implements UserProviderInterface
 {

@@ -42,7 +42,10 @@ use Symfony\Component\Security\Http\{
 };
 use Symfony\Component\Security\Http\Util\TargetPathTrait;
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\User\Bus\Query\UserByUsername\{GetUserByUsernameQuery, GetUserByUsernameQueryResult};
+use App\Domain\User\Bus\Query\UserByUsername\{
+    GetUserByUsernameQuery,
+    GetUserByUsernameQueryResult
+};
 
 class AppAuthenticator extends AbstractAuthenticator implements AuthenticationEntryPointInterface
 {
@@ -122,7 +125,8 @@ class AppAuthenticator extends AbstractAuthenticator implements AuthenticationEn
 
         $this->entityManagerService->flush();
 
-        if ($targetPath = $this->getTargetPath($request->getSession(), $firewallName)) {
+        $targetPath = $this->getTargetPath($request->getSession(), $firewallName);
+        if ($targetPath) {
             return new RedirectResponse($targetPath);
         }
 

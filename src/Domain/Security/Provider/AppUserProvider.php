@@ -23,7 +23,10 @@ use Symfony\Component\Security\Core\User\{
     PasswordAuthenticatedUserInterface
 };
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\User\Bus\Query\UserByUsername\{GetUserByUsernameQuery, GetUserByUsernameQueryResult};
+use App\Domain\User\Bus\Query\UserByUsername\{
+    GetUserByUsernameQuery,
+    GetUserByUsernameQueryResult
+};
 
 class AppUserProvider implements UserProviderInterface, PasswordUpgraderInterface
 {
