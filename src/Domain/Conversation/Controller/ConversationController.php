@@ -31,15 +31,21 @@ use Symfony\Component\HttpFoundation\{
     RedirectResponse
 };
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 readonly class ConversationController
 {
     public function __construct(
         private AuthorizationCheckerService $authorizationCheckerService,
+        #[Lazy]
         private ConversationCreateHandle $conversationCreateHandle,
+        #[Lazy]
         private ConversationListHandle $conversationListHandle,
+        #[Lazy]
         private ConversationDetailHandle $conversationDetailHandle,
+        #[Lazy]
         private ConversationCreateWorkHandle $conversationCreateWorkHandle,
+        #[Lazy]
         private ConversationLastMessageHandle $conversationLastMessageHandle
     ) {}
 

@@ -22,13 +22,17 @@ use App\Domain\Conversation\Http\Ajax\{
 };
 use App\Domain\ConversationMessage\Entity\ConversationMessage;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 readonly class ConversationController
 {
     public function __construct(
         private AuthorizationCheckerService $authorizationCheckerService,
+        #[Lazy]
         private ConversationChangeReadMessageStatusHandle $conversationChangeReadMessageStatusHandle,
+        #[Lazy]
         private ConversationReadAllHandle $conversationReadAllHandle,
+        #[Lazy]
         private ConversationDeleteHandle $conversationDeleteHandle
     ) {}
 

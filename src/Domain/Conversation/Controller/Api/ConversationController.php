@@ -43,19 +43,28 @@ use Symfony\Component\HttpKernel\Attribute\{
     MapQueryParameter,
     MapRequestPayload
 };
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 #[OA\Tag(name: 'Conversation')]
 readonly class ConversationController
 {
     public function __construct(
         private AuthorizationCheckerService $authorizationCheckerService,
+        #[Lazy]
         private ConversationWorkMessageListHandle $conversationWorkMessageListHandle,
+        #[Lazy]
         private ConversationWorkHandle $conversationWorkHandle,
+        #[Lazy]
         private ConversationListHandle $conversationListHandle,
+        #[Lazy]
         private ConversationDetailHandle $conversationDetailHandle,
+        #[Lazy]
         private ConversationMessageListHandle $conversationMessageListHandle,
+        #[Lazy]
         private ConversationCreateMessageHandle $conversationCreateMessageHandle,
+        #[Lazy]
         private ConversationChangeMessageReadStatusHandle $conversationChangeMessageReadStatusHandle,
+        #[Lazy]
         private ConversationChangeAllMessageToReadHandle $conversationChangeAllMessageToReadHandle
     ) {}
 
