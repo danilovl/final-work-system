@@ -26,14 +26,19 @@ use Symfony\Component\HttpFoundation\{
     Request,
     Response
 };
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 readonly class DocumentController
 {
     public function __construct(
         private AuthorizationCheckerService $authorizationCheckerService,
+        #[Lazy]
         private DocumentCreateHandle $documentCreateHandle,
+        #[Lazy]
         private DocumentEditHandle $documentEditHandle,
+        #[Lazy]
         private DocumentChangeActiveHandle $documentChangeActiveHandle,
+        #[Lazy]
         private DocumentDeleteHandle $documentDeleteHandle,
     ) {}
 

@@ -29,16 +29,23 @@ use Symfony\Component\HttpFoundation\{
     Response,
     BinaryFileResponse
 };
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 readonly class DocumentController
 {
     public function __construct(
         private AuthorizationCheckerService $authorizationCheckerService,
+        #[Lazy]
         private DocumentCreateHandle $documentCreateHandle,
+        #[Lazy]
         private DocumentDetailContentHandle $documentDetailContentHandle,
+        #[Lazy]
         private DocumentEditHandle $documentEditHandle,
+        #[Lazy]
         private DocumentListHandle $documentListHandle,
+        #[Lazy]
         private DocumentListOwnerHandle $documentListOwnerHandle,
+        #[Lazy]
         private DocumentDownloadHandle $documentDownloadHandle
     ) {}
 
