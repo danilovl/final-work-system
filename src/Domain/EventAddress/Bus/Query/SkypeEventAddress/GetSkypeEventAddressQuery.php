@@ -19,9 +19,7 @@ use Symfony\Component\Messenger\Attribute\AsMessage;
 #[AsMessage('sync')]
 readonly class GetSkypeEventAddressQuery implements QueryInterface
 {
-    private function __construct(
-        public User $user
-    ) {}
+    private function __construct(public User $user) {}
 
     public static function create(User $user): self
     {

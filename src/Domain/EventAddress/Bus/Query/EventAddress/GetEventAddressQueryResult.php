@@ -16,7 +16,5 @@ use App\Domain\EventAddress\Entity\EventAddress;
 
 readonly class GetEventAddressQueryResult
 {
-    public function __construct(
-        public ?EventAddress $eventAddress
-    ) {}
+    public function __construct(public ?EventAddress $eventAddress) {}
 }

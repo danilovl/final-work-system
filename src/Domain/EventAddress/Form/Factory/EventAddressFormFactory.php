@@ -13,7 +13,10 @@
 namespace App\Domain\EventAddress\Form\Factory;
 
 use App\Application\Constant\ControllerMethodConstant;
-use App\Infrastructure\Exception\{ConstantNotFoundException, RuntimeException};
+use App\Infrastructure\Exception\{
+    ConstantNotFoundException,
+    RuntimeException
+};
 use App\Domain\EventAddress\Entity\EventAddress;
 use App\Domain\EventAddress\Form\EventAddressForm;
 use App\Domain\EventAddress\Model\EventAddressModel;
@@ -56,10 +59,12 @@ class EventAddressFormFactory
                     throw new RuntimeException('Event address is null.');
                 }
 
+                $action = $this->router->generate('event_address_edit_ajax', [
+                    'id' => $this->hashidsService->encode($eventAddress->getId())
+                ]);
+
                 $parameters = [
-                    'action' => $this->router->generate('event_address_edit_ajax', [
-                        'id' => $this->hashidsService->encode($eventAddress->getId())
-                    ]),
+                    'action' => $action,
                     'method' => Request::METHOD_POST
                 ];
 
