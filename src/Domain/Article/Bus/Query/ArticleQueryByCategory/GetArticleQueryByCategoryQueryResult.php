@@ -16,7 +16,5 @@ use Doctrine\ORM\Query;
 
 readonly class GetArticleQueryByCategoryQueryResult
 {
-    public function __construct(
-        public Query $query
-    ) {}
+    public function __construct(public Query $query) {}
 }

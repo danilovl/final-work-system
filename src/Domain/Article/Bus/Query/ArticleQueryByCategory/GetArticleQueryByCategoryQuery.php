@@ -19,9 +19,7 @@ use Symfony\Component\Messenger\Attribute\AsMessage;
 #[AsMessage('sync')]
 readonly class GetArticleQueryByCategoryQuery implements QueryInterface
 {
-    private function __construct(
-        public ArticleCategory $articleCategory
-    ) {}
+    private function __construct(public ArticleCategory $articleCategory) {}
 
     public static function create(ArticleCategory $articleCategory): self
     {
