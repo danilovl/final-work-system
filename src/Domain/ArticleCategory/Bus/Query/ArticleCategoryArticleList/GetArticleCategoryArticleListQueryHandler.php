@@ -14,8 +14,14 @@ namespace App\Domain\ArticleCategory\Bus\Query\ArticleCategoryArticleList;
 
 use App\Infrastructure\Service\PaginatorService;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
-use App\Infrastructure\Interfaces\Bus\{QueryBusInterface, QueryHandlerInterface};
-use App\Domain\Article\Bus\Query\ArticleQueryByCategory\{GetArticleQueryByCategoryQuery, GetArticleQueryByCategoryQueryResult};
+use App\Infrastructure\Interfaces\Bus\{
+    QueryBusInterface,
+    QueryHandlerInterface
+};
+use App\Domain\Article\Bus\Query\ArticleQueryByCategory\{
+    GetArticleQueryByCategoryQuery,
+    GetArticleQueryByCategoryQueryResult
+};
 
 #[AsMessageHandler]
 readonly class GetArticleCategoryArticleListQueryHandler implements QueryHandlerInterface

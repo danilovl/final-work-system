@@ -16,9 +16,9 @@ use App\Application\Constant\VoterSupportConstant;
 use App\Infrastructure\Service\AuthorizationCheckerService;
 use App\Domain\ArticleCategory\Entity\ArticleCategory;
 use App\Domain\ArticleCategory\Http\{
-    ArticleCategoryArticleListHandle
+    ArticleCategoryArticleListHandle,
+    ArticleCategoryListHandle
 };
-use App\Domain\ArticleCategory\Http\ArticleCategoryListHandle;
 use Symfony\Component\HttpFoundation\{
     Request,
     Response
