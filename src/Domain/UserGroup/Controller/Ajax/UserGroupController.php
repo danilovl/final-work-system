@@ -22,12 +22,16 @@ use Symfony\Component\HttpFoundation\{
     Request,
     JsonResponse
 };
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 
 readonly class UserGroupController
 {
     public function __construct(
+        #[Lazy]
         private UserGroupCreateHandle $userGroupCreateHandle,
+        #[Lazy]
         private UserGroupEditHandle $userGroupEditHandle,
+        #[Lazy]
         private UserGroupDeleteHandle $userGroupDeleteHandle
     ) {}
 
