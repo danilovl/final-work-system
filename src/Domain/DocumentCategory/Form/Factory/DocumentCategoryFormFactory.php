@@ -56,10 +56,12 @@ class DocumentCategoryFormFactory
                     throw new RuntimeException('Media category is null.');
                 }
 
+                $action = $this->router->generate('document_category_edit_ajax', [
+                    'id' => $this->hashidsService->encode($mediaCategory->getId())
+                ]);
+
                 $parameters = [
-                    'action' => $this->router->generate('document_category_edit_ajax', [
-                        'id' => $this->hashidsService->encode($mediaCategory->getId())
-                    ]),
+                    'action' => $action,
                     'method' => Request::METHOD_POST
                 ];
 

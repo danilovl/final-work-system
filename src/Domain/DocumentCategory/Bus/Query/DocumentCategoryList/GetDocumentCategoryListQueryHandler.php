@@ -6,7 +6,10 @@ use Danilovl\ParameterBundle\Interfaces\ParameterServiceInterface;
 use App\Infrastructure\Service\PaginatorService;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 use App\Infrastructure\Interfaces\Bus\QueryBusInterface;
-use App\Domain\MediaCategory\Bus\Query\MediaCategoryQueryByOwner\{GetMediaCategoryQueryByOwnerQuery, GetMediaCategoryQueryByOwnerQueryResult};
+use App\Domain\MediaCategory\Bus\Query\MediaCategoryQueryByOwner\{
+    GetMediaCategoryQueryByOwnerQuery,
+    GetMediaCategoryQueryByOwnerQueryResult
+};
 
 #[AsMessageHandler]
 readonly class GetDocumentCategoryListQueryHandler
