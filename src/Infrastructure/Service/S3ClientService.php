@@ -16,6 +16,7 @@ use Aws\Result;
 use Aws\S3\Exception\S3Exception;
 use Aws\S3\S3Client;
 use Psr\Cache\CacheItemPoolInterface;
+use Symfony\Component\DependencyInjection\Attribute\Lazy;
 use Symfony\Contracts\Service\ResetInterface;
 
 class S3ClientService implements ResetInterface
@@ -28,6 +29,7 @@ class S3ClientService implements ResetInterface
     private array $existCache = [];
 
     public function __construct(
+        #[Lazy]
         private readonly S3Client $s3Client,
         private readonly CacheItemPoolInterface $appCache
     ) {}
