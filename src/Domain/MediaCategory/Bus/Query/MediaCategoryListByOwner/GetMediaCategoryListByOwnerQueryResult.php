@@ -19,7 +19,5 @@ readonly class GetMediaCategoryListByOwnerQueryResult
     /**
      * @param MediaCategory[] $mediaCategories
      */
-    public function __construct(
-        public array $mediaCategories
-    ) {}
+    public function __construct(public array $mediaCategories) {}
 }

@@ -18,9 +18,7 @@ use Symfony\Component\Messenger\Attribute\AsMessage;
 #[AsMessage('sync')]
 readonly class GetMediaCategoryListByOwnersQuery implements QueryInterface
 {
-    private function __construct(
-        public iterable $users
-    ) {}
+    private function __construct(public iterable $users) {}
 
     public static function create(iterable $users): self
     {
